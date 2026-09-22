@@ -37,6 +37,7 @@ paths:
   editorial_reviews: "editorial/reviews"
   challenge_set: "challenges/challenge_set.jsonl"
   challenge_results: "artifacts/challenge-results.jsonl"
+  routing_shadow_log: "artifacts/decision-router-shadow.jsonl"
 
 chunking:
   target_source_units: 1
@@ -230,6 +231,15 @@ retrieval:
 
 research_adapters:
   authority_schema: "source-authority-jsonl/v1"
+
+decision_router:
+  shadow_enabled: true
+  laya:
+    enabled: true
+    model: "english"
+    device: "cpu"
+    threshold: 0.5
+    excerpt_chars: 320
 
 execution:
   retry_failed_by_default: false

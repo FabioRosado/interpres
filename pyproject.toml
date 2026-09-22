@@ -41,6 +41,9 @@ dev = [
 review = [
     "aiohttp>=3.9",
 ]
+laya = [
+    "laya>=0.3.4,<0.4",
+]
 whitakers = [
     "whitakers-words @ git+https://github.com/blagae/whitakers_words.git",
 ]

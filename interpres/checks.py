@@ -10,8 +10,8 @@ from .tasks import task_profile_from_chunk
 WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ]+")
 ARABIC_RE = re.compile(r"(?<!\w)\d+(?!\w)")
 ROMAN_RE = re.compile(r"(?<![A-Za-z])[IVXLCDM]{2,}(?![A-Za-z])")
-CHECKS_VERSION = 9
-FINAL_CHECKS_VERSION = 6
+CHECKS_VERSION = 11
+FINAL_CHECKS_VERSION = 8
 MAX_AUTOMATIC_EDIT_WORDS = 48
 MAX_SOURCE_COPY_WORDS = 7
 LATIN_NEGATIONS = {"non", "nec", "neque", "nihil", "numquam", "nunquam", "nullus", "nemo"}
@@ -31,6 +31,13 @@ DEFAULT_ARCHAIC_RESIDUE = {
     "dost",
     "shalt",
     "wilt",
+    "ye",
+}
+PROPER_NAME_EXCLUDED_FUNCTION_WORDS = {
+    "thou",
+    "thee",
+    "thy",
+    "thine",
     "ye",
 }
 DEFAULT_REVERSE_MODERNIZATION_PAIRS = (
@@ -260,8 +267,14 @@ def _extract_proper_names(value: str) -> list[str]:
     names: list[str] = []
     for match in re.finditer(r"\b[A-Z][A-Za-z']{2,}\b", value):
         token = match.group(0)
+        if token.casefold() in PROPER_NAME_EXCLUDED_FUNCTION_WORDS:
+            continue
         prefix = value[: match.start()].rstrip()
-        sentence_initial = not prefix or prefix.endswith((".", "!", "?", "\n", '"'))
+        opens_quotation = prefix.endswith(('"', "“", "‘"))
+        sentence_prefix = prefix.rstrip("”’")
+        sentence_initial = opens_quotation or not sentence_prefix or sentence_prefix.endswith(
+            (".", "!", "?", "\n")
+        )
         if sentence_initial and token not in {
             "God",
             "Christ",

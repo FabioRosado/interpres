@@ -6,6 +6,7 @@ import time
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable
+from uuid import uuid4
 
 from glossary import (
     WhitakersWordsBackend,
@@ -23,6 +24,18 @@ from .checks import (
     run_final_draft_checks,
 )
 from .config import ModelSpec, PipelineConfig
+from .decision_router import (
+    DecisionRouter,
+    DeterministicDecisionRouter,
+    LayaDecisionRouter,
+    RoutingDecision,
+    actual_outcome_from_finalize,
+    append_shadow_log,
+    build_final_outcome_event,
+    build_routing_decision_event,
+    build_routing_error_event,
+    routing_context_from_records,
+)
 from .editorial import EditorialMemoryIndex
 from .evidence import EvidenceService, canonical_source_manifest
 from .prompts import (
@@ -280,6 +293,8 @@ class EvidenceFirstPipeline:
         provider: ModelProvider | None = None,
         model_profile: str = "production",
         progress_callback: Callable[[dict[str, Any]], None] | None = None,
+        decision_router: DecisionRouter | None = None,
+        decision_routers: list[DecisionRouter] | None = None,
     ):
         self.config = config
         self.cache = StageCache(config.path_value("cache"))
@@ -288,6 +303,35 @@ class EvidenceFirstPipeline:
         self.task = TaskProfile.from_config(config)
         self.model_profile = model_profile
         self.progress_callback = progress_callback
+        router_config = config.section("decision_router")
+        self.shadow_routing_enabled = bool(
+            router_config.get("shadow_enabled", False)
+            and config.project_id == "chrysostom-homilies"
+            and self.task.is_modernization
+        )
+        if self.shadow_routing_enabled:
+            if decision_routers is not None:
+                self.decision_routers = list(decision_routers)
+            elif decision_router is not None:
+                self.decision_routers = [decision_router]
+            else:
+                self.decision_routers = [DeterministicDecisionRouter()]
+                laya_config = router_config.get("laya")
+                if isinstance(laya_config, dict) and laya_config.get(
+                    "enabled", False
+                ):
+                    self.decision_routers.append(
+                        LayaDecisionRouter.from_config(laya_config)
+                    )
+            self.shadow_routing_log = config.path_value("routing_shadow_log")
+            self.shadow_run_id = f"routing-{uuid4().hex}"
+        else:
+            self.decision_routers = []
+            self.shadow_routing_log = None
+            self.shadow_run_id = None
+        self.decision_router = (
+            self.decision_routers[0] if self.decision_routers else None
+        )
         self.adjudicator_input_budget = config.section(
             "adjudicator_input_budget"
         )
@@ -312,6 +356,115 @@ class EvidenceFirstPipeline:
     def _progress(self, event: dict[str, Any]) -> None:
         if self.progress_callback is not None:
             self.progress_callback(event)
+
+    def _record_shadow_routing_decisions(
+        self,
+        *,
+        run_id: str | None,
+        chunk: dict[str, Any],
+        records: dict[str, dict[str, Any]],
+    ) -> list[RoutingDecision]:
+        if (
+            run_id is None
+            or not self.decision_routers
+            or self.shadow_routing_log is None
+        ):
+            return []
+        try:
+            context = routing_context_from_records(
+                chunk=chunk,
+                records=records,
+                project=self.config.project,
+            )
+        except Exception as exc:
+            self._progress(
+                {
+                    "event": "routing_shadow_error",
+                    "phase": "routing_decision",
+                    "chunk_id": chunk["chunk_id"],
+                    "error_type": type(exc).__name__,
+                }
+            )
+            return []
+
+        decisions: list[RoutingDecision] = []
+        for router in self.decision_routers:
+            try:
+                decision = router.decide(context)
+                append_shadow_log(
+                    self.shadow_routing_log,
+                    build_routing_decision_event(
+                        run_id=run_id,
+                        unit_id=chunk["chunk_id"],
+                        context=context,
+                        decision=decision,
+                    ),
+                )
+                decisions.append(decision)
+            except Exception as exc:
+                router_name = getattr(router, "name", type(router).__name__)
+                try:
+                    append_shadow_log(
+                        self.shadow_routing_log,
+                        build_routing_error_event(
+                            run_id=run_id,
+                            unit_id=chunk["chunk_id"],
+                            router=router_name,
+                            error=exc,
+                        ),
+                    )
+                except Exception:
+                    pass
+                self._progress(
+                    {
+                        "event": "routing_shadow_error",
+                        "phase": "routing_decision",
+                        "router": router_name,
+                        "chunk_id": chunk["chunk_id"],
+                        "error_type": type(exc).__name__,
+                    }
+                )
+        return decisions
+
+    def _record_shadow_final_outcome(
+        self,
+        *,
+        run_id: str | None,
+        chunk: dict[str, Any],
+        records: dict[str, dict[str, Any]],
+        decisions: list[RoutingDecision],
+    ) -> None:
+        if (
+            run_id is None
+            or not decisions
+            or self.shadow_routing_log is None
+        ):
+            return
+        try:
+            outcome = actual_outcome_from_finalize(
+                records["finalize"]["output"],
+                prosecutor_output=records["prosecutor_grounded"]["output"],
+                adjudicator_output=records["adjudicator"]["output"],
+            )
+            for decision in decisions:
+                append_shadow_log(
+                    self.shadow_routing_log,
+                    build_final_outcome_event(
+                        run_id=run_id,
+                        unit_id=chunk["chunk_id"],
+                        decision=decision,
+                        outcome=outcome,
+                    ),
+                )
+        except Exception as exc:
+            self._progress(
+                {
+                    "event": "routing_shadow_error",
+                    "phase": "final_outcome",
+                    "chunk_id": chunk["chunk_id"],
+                    "error_type": type(exc).__name__,
+                }
+            )
 
     @property
     def evidence(self) -> EvidenceService:
@@ -1621,6 +1774,7 @@ class EvidenceFirstPipeline:
         source_text = self.task.source_text(chunk)
         stop_index = STAGE_ORDER.index(through)
         records: dict[str, dict[str, Any]] = {}
+        shadow_decisions: list[RoutingDecision] = []
         self._progress({
             "event": "chunk_start",
             "chunk_id": chunk["chunk_id"],
@@ -1892,6 +2046,11 @@ class EvidenceFirstPipeline:
                     retry_failed=retry_failed,
                 )
                 records["deterministic_checks"] = result.record
+            shadow_decisions = self._record_shadow_routing_decisions(
+                run_id=self.shadow_run_id,
+                chunk=chunk,
+                records=records,
+            )
             if through == "deterministic_checks":
                 return self._summary(chunk, records)
 
@@ -2422,6 +2581,12 @@ class EvidenceFirstPipeline:
                     retry_failed=retry_failed,
                 )
                 records["finalize"] = result.record
+            self._record_shadow_final_outcome(
+                run_id=self.shadow_run_id,
+                chunk=chunk,
+                records=records,
+                decisions=shadow_decisions,
+            )
             summary = self._summary(chunk, records)
             self._progress({
                 "event": "chunk_complete",

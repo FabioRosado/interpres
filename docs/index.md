@@ -11,6 +11,7 @@
 - **[architecture.md](architecture.md)** — Generic engine concepts and trust boundaries
 - **[architecture-diagram.md](architecture-diagram.md)** — Visual diagrams (Mermaid)
 - **[jerome-implementation.md](jerome-implementation.md)** — Jerome-specific configuration
+- **[decision-router-shadow-mode.md](decision-router-shadow-mode.md)** — Advisory routing layer design and evaluation metrics
 
 ## Reference
 

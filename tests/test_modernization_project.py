@@ -190,6 +190,61 @@ class ModernizationProjectTest(unittest.TestCase):
         self.assertEqual(by_check["archaic_residue"]["provenance"]["kind"], "deterministic_preservation")
         self.assertEqual(by_check["historical_lexical_trap"]["provenance"]["kind"], "heuristic_review_signal")
 
+    def test_archaic_pronouns_are_not_proper_names_but_residue_still_warns(self):
+        source = (
+            'God asks, “Thou should remember Thee, Thy duty, Thine oath, and Ye all.” '
+            'Where, O Death, is thy victory?'
+        )
+        result = run_deterministic_checks(
+            self._modernization_chunk(source),
+            (
+                'God asks, “You should remember you, your duty, your oath, and you all.” '
+                'Where, O Death, is thy victory?'
+            ),
+            (
+                'God asks, “You should remember yourself, your duty, your oath, and all of you.” '
+                'Where, O Death, is your victory?'
+            ),
+        )
+        witness_a = [
+            item
+            for item in result["findings"]
+            if item.get("evidence", {}).get("witness") == "witness_a"
+        ]
+        proper_names = next(
+            item for item in witness_a if item["check"] == "proper_names"
+        )
+        residue = next(
+            item for item in witness_a if item["check"] == "archaic_residue"
+        )
+
+        self.assertEqual(proper_names["status"], "pass")
+        self.assertTrue(
+            {"Thou", "Thee", "Thy", "Thine", "Ye"}.isdisjoint(
+                proper_names["evidence"]["candidates"]
+            )
+        )
+        self.assertEqual(residue["status"], "warning")
+        self.assertEqual(residue["severity"], "medium")
+        self.assertEqual(residue["evidence"]["terms"], ["thy"])
+
+    def test_quotation_initial_word_is_not_a_proper_name(self):
+        source = 'He said, “Lay not up treasure.” Then the daughter of Sion rejoiced.'
+        result = run_deterministic_checks(
+            self._modernization_chunk(source),
+            'He said, “Do not store up treasure.” Then the daughter of Sion rejoiced.',
+            'He said, “Do not store up treasure.” Then the daughter of Zion rejoiced.',
+        )
+        proper_names = [
+            item for item in result["findings"] if item["check"] == "proper_names"
+        ]
+
+        self.assertNotIn("Lay", proper_names[0]["evidence"]["candidates"])
+        self.assertIn("Sion", proper_names[0]["evidence"]["candidates"])
+        self.assertEqual(proper_names[0]["status"], "pass")
+        self.assertEqual(proper_names[1]["status"], "warning")
+        self.assertEqual(proper_names[1]["evidence"]["missing"], ["Sion"])
+
     def test_modernization_direction_checks_reject_re_archaization(self):
         chunk = self._modernization_chunk(
             "For he says that God has made this manifest and will show mercy."
