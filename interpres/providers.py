@@ -10,7 +10,7 @@ from typing import Any
 
 from .config import ModelSpec, PipelineConfig
 
-OPENROUTER_CONTRACT_VERSION = 2
+OPENROUTER_CONTRACT_VERSION = 3
 
 
 @dataclass
@@ -233,7 +233,7 @@ class ModelProvider:
             "model": spec.model,
             "stream": False,
             "temperature": spec.temperature,
-            "max_tokens": spec.max_output_tokens,
+            "max_completion_tokens": spec.max_output_tokens,
             "reasoning": {
                 "enabled": True,
             }

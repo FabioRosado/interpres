@@ -475,7 +475,7 @@ def structural_prompt(
     numbered_sentences = "\n".join(
         f"S{index}: {sentence}" for index, (_, _, sentence) in enumerate(sentences, 1)
     )
-    return f"""You are a translation-blind Latin structural analyst for St Jerome.
+    return f"""You are a translation-blind Latin structural analyst.
 
 Analyze the TARGET LATIN independently. Surrounding context is read-only and
 is provided only to resolve referents or context-dependent ambiguity. Do not
@@ -490,7 +490,7 @@ may propose an analysis only in `unverified_analyses`, clearly marked
 unverified.
 
 This is syntax analysis, not research. Do not identify or attribute quotations,
-authors, books, Scripture passages, history, or Jerome parallels from memory.
+authors, books, Scripture passages, history, or parallels from memory.
 If an external attribution seems potentially relevant, put a short hypothesis
 in `unverified_analyses`; do not state it as fact.
 

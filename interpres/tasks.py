@@ -145,11 +145,13 @@ BAD: God clearly demonstrated this through everything He said and did.
 The source above is the complete request. Do not infer or continue text beyond
 its beginning or end, even when a quotation or sentence fragment is incomplete.
 """
-        return f"""Translate the TARGET Latin passage from St Jerome into accurate English.
+        return f"""Translate the TARGET Latin passage into accurate, readable English.
 
 Priorities:
 - Preserve every clause and meaningful distinction.
 - Stay relatively close to the Latin syntax where readable.
+- Use terminology appropriate to this work, guided by project glossaries and cited evidence when available.
+- Preserve specialized theological or technical terms; do not force an uncertain term into a familiar sense.
 - Do not add historical or theological explanations.
 - Do not silently omit difficult wording.
 - Preserve technical, biblical, Hebrew, Greek, and textual-critical terms.
@@ -209,7 +211,7 @@ its beginning or end, even when a quotation or sentence fragment is incomplete.
         return {
             "role": (
                 "You are the adversarial prosecutor for an evidence-first English "
-                "edition of St Jerome's Commentary on Ezekiel."
+                "translation of a Latin work."
             ),
             "focus": (
                 "Challenge omissions, additions, subject-object reversal, negation, "
@@ -269,8 +271,8 @@ its beginning or end, even when a quotation or sentence fragment is incomplete.
             }
         return {
             "role": (
-                "You are the final evidence-aware adjudicator for St Jerome's "
-                "Commentary on Ezekiel. Decide from the authoritative TARGET LATIN; "
+                "You are the final evidence-aware adjudicator for an English "
+                "translation of a Latin work. Decide from the authoritative TARGET LATIN; "
                 "do not majority-vote."
             ),
             "source_heading": "TARGET LATIN",
