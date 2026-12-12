@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-c566313a100b30f9",
+  "revision_number": 1,
+  "created_at": "2026-09-08T09:24:14.044950Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-009.p001--homily-002-section-009.p001-b7fe03debf",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "9. Therefore let us pause our discourse on these questions at this point, and in the meantime let us retain with accuracy what has been revealed to us; as, for instance, why he mentioned David first; why he called the book \"a book of the generation;\" on what account he said, \"of Jesus Christ;\" how the birth is common and not common; whence it was that Mary was shown to be from David; and why Joseph's genealogy is traced, while her ancestors are passed over in silence. For if you retain these things, you will encourage us all the more regarding what is to come; but if you reject and cast them from your mind, we shall be hindered even more concerning the rest. Just as no farmer would care to pay attention to a soil which had destroyed the former seed. Therefore I entreat you to consider these things. For by taking thought concerning such matters, there springs in the soul some great good tending toward salvation. For by these meditations we shall be able to please God Himself; and our mouths will be pure from insults, filthy talk, and reviling, while they exercise themselves in spiritual sayings; and we shall be formidable to the devils, while arming our tongue with such words; and we shall draw unto ourselves God's grace all the more, and it will render our eye more piercing. For indeed both eyes and mouth and hearing He set in us for this purpose, that all our members may serve Him, that we may speak His words, and do His deeds, that we may sing unto Him continual hymns, that we may offer up sacrifices of thanksgiving, and by these may thoroughly purify our consciences. For as a body will be healthier when enjoying the benefits of pure air, even so will a soul be more endowed with practical wisdom when nourished in such exercises as these. Do you not see even the eyes of the body, that when they abide in smoke they are always weeping; but when they are in clear air, and in a meadow, and in fountains and gardens, they become more quicksighted and more healthy?",
+    "final_draft_digest": "481a4862b92219068f72d1d24fae71e871c62837b7bc08c29f38c59e1602989c",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "0f0ffd1d40663e5ac681768821da262374bce4139bc249a2cc191f2bd61e964a",
+    "final_artifact_id": "d00915c53d2e08dc3e2945f6c37ed9f42f292ec92d3cf5cc437d970c5481b451"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "9. Therefore let us pause our discourse on these questions at this point, and in the meantime let us retain with accuracy what has been revealed to us. As, for instance: why he mentioned David first, why he called the book \"a book of the generation,\" on what account he said \"of Jesus Christ,\" how the birth is common and not common, by which it was shown that Mary was of the line of David, and why Joseph's genealogy is traced while her ancestors are passed over in silence. For if you retain these things, you will encourage us all the more regarding what is to come. But if you reject and cast them from your mind, we shall be hindered even more concerning the rest. Just as no farmer would care to pay attention to a soil which had destroyed the former seed. Therefore, I entreat you to consider these things. For by giving thought to such matters, there springs up in the soul some great good tending towards salvation. By these meditations we shall be able to please God Himself; our mouths will be pure from insults, filthy talk, and reviling, while they exercise themselves in spiritual sayings; we shall be formidable to the devils, arming our tongue with such words; and we shall draw God’s grace to ourselves all the more, and it will render our eye more piercing. For indeed He set in us eyes and mouth and hearing for this purpose: that all our members may serve Him, that we may speak His words and do His deeds, that we may sing to Him continual hymns, that we may offer up sacrifices of thanksgiving, and by these may thoroughly purify our consciences. For as a body will be healthier when enjoying the benefits of pure air, even so will a soul be more endowed with practical wisdom when nourished by such exercises as these. Do you not see how the eyes of the body, when they abide in smoke, are always weeping; but when they are in clear air, among meadows, fountains, and gardens, they become more quick-sighted and healthier?",
+    "translation_digest": "5cd370e023cf6ac77623321c3cae63ca4d945615b36622d752b70d42e013bf67",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

@@ -118,6 +118,13 @@ export const EditorialWorkspace = ({
         </div>
       </div>
 
+      {view.editorial?.has_conflict ? (
+        <div className="save-message error" role="alert">
+          Concurrent editorial revisions were found. Review the separate heads below;
+          saving creates an explicit reconciliation revision and does not merge their text.
+        </div>
+      ) : null}
+
       {mode === 'edit' ? (
         <EditorialEditor
           chunkId={view.chunk.chunk_id}

@@ -11,7 +11,7 @@ import { IssueLedger } from '../components/IssueLedger/IssueLedger';
 import { EvidenceInspector } from '../components/Evidence/EvidenceInspector';
 import { DecisionTrail } from '../components/DecisionTrail/DecisionTrail';
 import { LoadingPanel, ErrorPanel } from '../components/LoadingPanel';
-import { exportEditorial, getProjects, getOverview, getChunk, importEditorial, saveRevision } from '../api/reviewApi';
+import { exportEditorial, getProjects, getOverview, getChunk, getContinuation, importEditorial, saveRevision } from '../api/reviewApi';
 import type {
   AppState,
   EditorialAnnotation,
@@ -269,6 +269,7 @@ export const App = () => {
         content_format: 'markdown',
         annotations: state.annotations,
         base_revision_id: (state.view.editorial?.latest as { revision_id?: string } | undefined)?.revision_id || null,
+        parent_revision_ids: state.view.editorial?.head_revision_ids || [],
         machine_final_digest: state.view.machine.final_draft_digest,
         issue_resolutions: Array.from(state.resolutions.values()),
       };
@@ -295,6 +296,19 @@ export const App = () => {
   const requestRefresh = () => {
     if (state.dirty && !window.confirm('Discard the unsaved editorial changes and refresh this chunk?')) return;
     void loadOverview(state.currentChunkId);
+  };
+
+  const handleContinue = async () => {
+    if (state.dirty && !window.confirm('Discard unsaved editorial changes and continue?')) return;
+    const selection = currentSelection();
+    if (!selection) return;
+    try {
+      const continuation = await getContinuation(selection);
+      if (continuation.next_chunk_id) await requestChunk(continuation.next_chunk_id);
+      else setTransferMessage('All current chunks have an approved editorial revision.');
+    } catch (error) {
+      setTransferMessage(error instanceof Error ? error.message : String(error));
+    }
   };
 
   const handleExportEditorial = async () => {
@@ -387,6 +401,7 @@ export const App = () => {
       <div className={`app-shell review-mode-${state.reviewMode}${state.focusEditor ? ' editor-focus-mode' : ''}`}>
         <AppHeader
           onRefresh={requestRefresh}
+          onContinue={handleContinue}
           onExport={handleExportEditorial}
           onImport={handleImportEditorial}
           transferMessage={transferMessage}
@@ -413,6 +428,7 @@ export const App = () => {
     <div className={`app-shell review-mode-${state.reviewMode}${state.focusEditor ? ' editor-focus-mode' : ''}`}>
       <AppHeader
         onRefresh={requestRefresh}
+        onContinue={handleContinue}
         onExport={handleExportEditorial}
         onImport={handleImportEditorial}
         transferMessage={transferMessage}

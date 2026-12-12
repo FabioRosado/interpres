@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-27884ce40385f33c",
+  "revision_number": 1,
+  "created_at": "2026-09-05T21:01:34.200713Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-001.p001--homily-002-section-001.p001-f37999de9f",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "Homily II. Matt. I. 1. “The book of the generation of Jesus Christ, the Son of David, the Son of Abraham.” Do you indeed remember the charge, which we recently gave you, asking you to listen to all the things that are said with all silence and mystical quietness? For today we are to set foot within the holy vestibule, and so I have also reminded you of the charge. Since, if the Jews, when they were to approach “a mountain that burned, and fire, and blackness, and darkness, and tempest”—or rather when they were not so much as to approach, but both to see and to hear these things from afar—were commanded for three days before to abstain from their wives, and to wash their garments, and were in trembling and fear, both themselves and Moses with them; much more we, when we are to listen to such words, and are not to stand far from a smoking mountain, but to enter into Heaven itself, ought to show forth a greater self-denial; not washing our garments, but wiping clean the robe of our soul, and ridding ourselves of all mixture with worldly things. For it is not blackness that you shall see, nor smoke, nor tempest, but the King Himself sitting on the throne of that unspeakable glory, and angels, and archangels standing by Him, and the tribes of the saints, with those interminable myriads. For such is the city of God, having “the Church of the first-born, the spirits of the just, the general assembly of the angels, the blood of sprinkling,” whereby all are knit into one, and Heaven has received the things of earth, and earth the things of Heaven, and that peace has come which was of old longed for both by angels and by saints. Herein stands the trophy of the cross, glorious and conspicuous, the spoils won by Christ, the first-fruits of our nature, the booty of our King; all these, I say, we shall out of the Gospels know perfectly. If you follow in becoming quietness, we shall be able to lead you about everywhere, and to show where death is set forth crucified, and where sin is hanged up, and where are the many and wondrous offerings from this war, from this battle.",
+    "final_draft_digest": "d785f21c7b9847b14779d536e3d9e20ccee280acf36375d8875ad0f85cadb0d8",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "dcacffdf29db57efb7de49b1eafa5fa77ff9973e186b970ef3c88825c3ddcc50",
+    "final_artifact_id": "31219afe860070d7c8ee1fc5ff0e86d252d8818cc1aec4ad96a48edcbb8eb491"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "Homily II. Matt. I. 1. “The book of the generation of Jesus Christ, the Son of David, the Son of Abraham.” Do you indeed remember the charge, which we recently gave you, asking you to listen to all the things that are said with all silence and mystical quietness? For today we are to set foot within the holy vestibule, and so I have also reminded you of the charge. Since, if the Jews, when they were to approach “a mountain that burned, and fire, and blackness, and darkness, and tempest”— or rather when they were not so much as to approach, but both to see and to hear these things from afar — were commanded for three days before to abstain from their wives, and to wash their garments, and were in trembling and fear, both themselves and Moses with them. How much more, then, should we, when we are to listen to such words, and are not to stand far from a smoking mountain, but to enter into Heaven itself, ought to show forth a greater self-denial. Not washing our garments, but wiping clean the robe of our soul, and ridding ourselves of all mixture with worldly things. For it is not blackness that you shall see, nor smoke, nor tempest, but the King Himself sitting on the throne of that unspeakable glory, and angels, and archangels standing by Him, and the tribes of the saints, with those interminable myriads. For such is the city of God, having “the Church of the first-born, the spirits of the just, the general assembly of the angels, the blood of sprinkling,” through which all are knit into one. Heaven has received the things of earth, and earth the things of Heaven, and that peace has come which was longed of old for both by angels and by saints. Here stands the trophy of the cross, glorious and conspicuous: the spoils won by Christ, the first-fruits of our nature, the booty of our King. All these, I say, we shall know perfectly from the Gospels. If you follow with due quietness, we shall be able to lead you about everywhere, and show where death is set forth crucified, where sin is hanged up, and where are the many and wondrous offerings from this war, from this battle.",
+    "translation_digest": "29085be702a38478a23ab0fb9ae4b203da5b29f32bc760ea0529fbfba7c68bb3",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

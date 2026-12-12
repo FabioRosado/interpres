@@ -351,3 +351,4 @@ See [docs/index.md](docs/index.md) for all documentation, including:
 - [Architecture diagrams](docs/architecture-diagram.md) — visual explanations
 - [Command reference](docs/command-reference.md) — complete CLI reference
 - [Reviewer UI](docs/reviewer-ui.md) — human review workspace
+- [Local-first sync](docs/local-first-sync.md) — optional Automerge PC/Mac continuity with content-addressed review artifacts

@@ -218,6 +218,8 @@ export interface ChunkInfo {
   editorial?: {
     revision_count: number;
     state: string | null;
+    head_revision_ids?: string[];
+    has_conflict?: boolean;
     based_on_current_machine_final: boolean;
   };
 }
@@ -227,6 +229,9 @@ export interface EditorialState {
   storage_mode: string;
   machine_artifacts_immutable: boolean;
   latest: Record<string, unknown> | null;
+  heads: Record<string, unknown>[];
+  head_revision_ids: string[];
+  has_conflict: boolean;
   history: Record<string, unknown>[];
   revision_count: number;
   based_on_current_machine_final: boolean;
@@ -281,6 +286,16 @@ export interface ChunkOverview {
   profile: string;
   chunks: ChunkInfo[];
   artifact_errors: Record<string, unknown>[];
+}
+
+export interface Continuation {
+  project: string;
+  book: number;
+  complete?: boolean;
+  last_reviewed_chunk_id?: string | null;
+  next_chunk_id: string | null;
+  next_index?: number;
+  reason?: 'review_required' | 'editorial_conflict';
 }
 
 export interface ReviewProjectSummary {

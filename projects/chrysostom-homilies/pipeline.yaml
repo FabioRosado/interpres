@@ -245,3 +245,11 @@ execution:
   retry_failed_by_default: false
   save_raw_responses: true
   deterministic_temperature: 0.0
+
+sync:
+  enabled: true
+  transport: automerge
+  websocket_url: ws://interpres-pc:3030
+  storage_path: .interpres/automerge
+  blob_storage_path: .interpres/review-blobs
+  connect_timeout_seconds: 0.75

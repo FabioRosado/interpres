@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-2c228e5011cf5a20",
+  "revision_number": 1,
+  "created_at": "2026-09-01T20:44:11.910959Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-017.p001--homily-001-section-017.p001-4874efeac1",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "17. But though never before, now at any rate, let us do this. Yes, for we are on the point of entering into a city (if God permits) of gold, and more precious than any gold. Let us then mark her foundations, her gates consisting of sapphires and pearls; for indeed we have in Matthew an excellent guide. For through his gate we shall now enter in, and much diligence is required on our part. For should He see anyone not attentive, He casts him out of the city. Yes, for the city is most kingly and glorious; not as the cities with us, divided into a marketplace, and the royal courts; for there all is the court of the King. Let us open therefore the gates of our mind, let us open our ears, and with great trembling, when on the point of setting foot on the threshold, let us worship the King that is therein. For indeed the first approach has power straightway to confound the beholder. For the present we find the gates closed; but when we see them thrown open (for this is the solution of the difficulties), then we shall perceive the greatness of the splendor within. For there also, leading thee with the eyes of the Spirit, is one who offers to show you all, even this Publican; where the King sits, and who of His host stand by Him; where are the angels, where the archangels; and what place is set apart for the new citizens in this city, and what kind of way it is that leads thither, and what manner of portion they have received, who first were citizens therein, and those next after them, and such as followed these. And how many are the orders of these tribes, how many those of the senate, how many the distinctions of dignity. Let us not therefore with noise or tumult enter in, but with a mystical silence. For if in a theatre, when a great silence has been made, then the letters of the king are read, much more in this city must all be composed, and stand with soul and ear erect. For it is not the letters of any earthly master, but of the Lord of angels, which are on the point of being read.",
+    "final_draft_digest": "506464d83f0575f2c7140865bc6a1c2b599e19f059f841f9554e336e7f9c544d",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "248f7d807ed41dd0cf471c92678c3edccc40b708c4863fc55030906898717ccc",
+    "final_artifact_id": "281c91aca4933e851fd709994e9a6f00fa8d72198ea94f4bab1e3a2296dc16c3"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "17. But though never before, now at any rate, let us do this. Indeed, for we are on the point of entering into a city (if God permits) of gold, and more precious than any gold. Let us then mark her foundations, her gates consisting of sapphires and pearls; for indeed we have in Matthew an excellent guide. For through his gate we shall now enter in, and much diligence is required on our part. For should He see anyone not attentive, He casts him out of the city. Indeed, for the city is most kingly and glorious; not as the cities with us, divided into a marketplace, and the royal courts; for there all is the court of the King. Let us open therefore the gates of our mind, let us open our ears, and with great trembling, when on the point of setting foot on the threshold, let us worship the King who is within. For indeed the first approach has power immediately to confound the beholder. For the present we find the gates closed; but when we see them thrown open (for this is the solution of the difficulties), then we shall perceive the greatness of the splendour within. For there also, leading you with the eyes of the Spirit, is one who offers to show you all, even this Publican; where the King sits, and who of His host stand by Him; where are the angels, where the archangels; and what place is set apart for the new citizens in this city, and what kind of way it is that leads there, and what manner of portion they have received, who first were citizens in it, and those next after them, and such as followed these. And how many are the orders of these tribes, how many those of the senate, how many the distinctions of dignity. Let us not therefore with noise or tumult enter in, but with a mystical silence. For if in a theatre, when a great silence has been made, then the letters of the king are read, much more in this city must all be calm and stand with soul and ear erect. For it is not the letters of any earthly master, but of the Lord of angels, which are on the point of being read.",
+    "translation_digest": "ca842ba02ecb815d142572dd69b97aeef38c692ffa88e2dccc2aac8fe16b9935",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

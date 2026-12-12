@@ -14,6 +14,7 @@ from .cache import StageCache
 from .config import PipelineConfig
 from .editorial import EditorialRevisionStore, text_digest
 from .pipeline import STAGE_ORDER, active_dependency_lineage
+from .sync import AutomergeProjectSync
 
 REVIEW_SCHEMA_VERSION = "jerome-review-v2"
 
@@ -1137,10 +1138,22 @@ class ReviewRepository:
     book: int = 1
     profile: str = "production"
     revision_store: EditorialRevisionStore = field(init=False)
+    sync_client: AutomergeProjectSync | None = field(init=False, default=None)
 
     def __post_init__(self) -> None:
         self.revision_store = EditorialRevisionStore(
             self.config.path_value("editorial_reviews")
+        )
+        self.sync_client = AutomergeProjectSync.from_config(self.config)
+
+    def sync_now(self) -> dict[str, Any]:
+        if self.sync_client is None:
+            return {"enabled": False}
+        return self.sync_client.sync_once(
+            self.revision_store,
+            config=self.config,
+            book=self.book,
+            profile=self.profile,
         )
 
     @property
@@ -1278,6 +1291,7 @@ class ReviewRepository:
         }
 
     def list_chunks(self) -> dict[str, Any]:
+        sync_status = self.sync_now()
         chunks, chunk_errors = self._read_chunks()
         records_by_chunk, cache_errors = self._records_by_chunk()
         errors = chunk_errors + cache_errors
@@ -1303,6 +1317,8 @@ class ReviewRepository:
                 summary["editorial"] = {
                     "revision_count": editorial["revision_count"],
                     "state": _dict(latest.get("editorial")).get("state"),
+                    "head_revision_ids": editorial["head_revision_ids"],
+                    "has_conflict": editorial["has_conflict"],
                     "based_on_current_machine_final": editorial[
                         "based_on_current_machine_final"
                     ],
@@ -1324,9 +1340,43 @@ class ReviewRepository:
             "profile": self.profile,
             "chunks": items,
             "artifact_errors": errors,
+            "sync": sync_status,
         }
 
+    def next_reviewable_chunk(self) -> dict[str, Any] | None:
+        """Derive continuation from synchronized causal editorial state."""
+
+        listing = self.list_chunks()
+        last_reviewed = None
+        for index, chunk in enumerate(listing["chunks"]):
+            editorial = _dict(chunk.get("editorial"))
+            approved = (
+                editorial.get("revision_count", 0) > 0
+                and editorial.get("state") == "approved"
+                and editorial.get("has_conflict") is not True
+                and editorial.get("based_on_current_machine_final") is True
+            )
+            if approved:
+                last_reviewed = chunk.get("chunk_id")
+                continue
+            return {
+                "project": self.config.project_id,
+                "book": self.book,
+                "last_reviewed_chunk_id": last_reviewed,
+                "next_chunk_id": chunk.get("chunk_id"),
+                "next_index": index + 1,
+                "reason": (
+                    "editorial_conflict"
+                    if editorial.get("has_conflict") is True
+                    else "review_required"
+                ),
+                "chunk": chunk,
+                "sync": listing.get("sync", {"enabled": False}),
+            }
+        return None
+
     def get_chunk(self, chunk_id: str) -> dict[str, Any] | None:
+        sync_status = self.sync_now()
         chunks, chunk_errors = self._read_chunks()
         index = next(
             (position for position, item in enumerate(chunks) if item["chunk_id"] == chunk_id),
@@ -1347,6 +1397,7 @@ class ReviewRepository:
             chunk_id,
             machine_final_digest=view["machine"]["final_draft_digest"],
         )
+        view["sync"] = sync_status
         return view
 
     def save_editorial_revision(
@@ -1362,6 +1413,7 @@ class ReviewRepository:
             machine=view["machine"],
             issues=view["issues"]["items"],
         )
+        sync_status = self.sync_now()
         editorial = self.revision_store.state(
             int(view["chunk"].get("book") or self.book),
             chunk_id,
@@ -1371,6 +1423,7 @@ class ReviewRepository:
             "saved": True,
             "revision": revision,
             "editorial": editorial,
+            "sync": sync_status,
         }
 
     def export_editorial_revisions(self) -> dict[str, Any]:

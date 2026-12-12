@@ -1,0 +1,16 @@
+services:
+  interpres-sync:
+    build:
+      context: ./interpres/sync_runtime
+    image: interpres-automerge-sync:local
+    restart: unless-stopped
+    ports:
+      - "3030:3030"
+    environment:
+      PORT: "3030"
+      DATA_DIR: /data
+    volumes:
+      - interpres-sync-data:/data
+
+volumes:
+  interpres-sync-data:

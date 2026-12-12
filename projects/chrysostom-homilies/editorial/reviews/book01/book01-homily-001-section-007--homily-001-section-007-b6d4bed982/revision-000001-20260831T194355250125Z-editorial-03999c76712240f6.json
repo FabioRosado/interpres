@@ -1,0 +1,74 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-03999c76712240f6",
+  "revision_number": 1,
+  "created_at": "2026-08-31T19:43:55.249612Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-007--homily-001-section-007-b6d4bed982",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "7. Now Luke also tells us the reason why he proceeds to write: \"that you may hold,\" he says, \"the certainty of the words in which you have been instructed;\" that is, that being continually reminded you may hold fast to the certainty and abide in it. But as for John, he has himself kept silence regarding the reason; yet, (as tradition says, which has come down to us from the beginning, even from the Fathers,) neither did he come to write without purpose; but since it had been the care of the three to dwell upon the account of the dispensation, and the doctrines of the Godhead were near being left in silence, he, moved by Christ, then and not till then set himself to compose his Gospel. And this is manifest both from the history itself, and from the opening of his Gospel. For he does not begin like the rest from below, but from above, from the same point at which he was aiming, and it was with a view to this that he composed the whole book. And not in the beginning only, but throughout all the Gospel, he is more lofty than the rest. Of Matthew again it is said, that when those who from among the Jews had believed came to him, and besought him to leave to them in writing those same things, which he had spoken to them by word, he also composed his Gospel in the language of the Hebrews. And Mark too, in Egypt, is said to have done this self-same thing at the entreaty of the disciples. For this cause then Matthew, as writing to Hebrews, sought to show nothing more, than that He was from Abraham and David; but Luke, as discoursing to all in general, traces up the account higher, going on even to Adam. And the one begins with His generation, because nothing was so soothing to the Jew as to be told that Christ was the offspring of Abraham and David: the other does not do so, but mentions many other things, and then proceeds to the genealogy.",
+    "final_draft_digest": "1a5bf40995ad5dc89db4afb6fb4b4d547bfc4edddbd20fe32dd5b6ee19151a5e",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "9d18a8f927bdde1d303eb1db608bb310afdbb3dfc38b247f5347949548e248bb",
+    "final_artifact_id": "257f488f2a4942c2807d813dd2be5aad671d166fa17a5ac059ffe462ee8d2a0b"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "7. Now Luke also tells us the reason why he proceeds to write: \"that you may hold,\" he says, \"the certainty of the words in which you have been instructed;\" that is, that being continually reminded you may hold fast to the certainty and abide in it. But as for John, he has himself kept silent regarding the reason; yet, (as tradition says, which has come down to us from the beginning, even from the Fathers,) neither did he come to write without purpose; but since it had been the care of the three to dwell upon the account of the dispensation, and the doctrines of the Godhead were in danger of being left unspoken, he, moved by Christ, then and not till then set himself to compose his Gospel. And this is manifest both from the history itself, and from the opening of his Gospel. For he does not begin like the others from below, but from above, from the same point at which he was aiming, and it was with this view that he composed the whole book. And not at the beginning only, but throughout all the Gospel, he is more lofty than the rest. Of Matthew again it is said, that when those who from among the Jews had believed came to him, and besought him to leave to them in writing those same things, which he had spoken to them by word, he also composed his Gospel in the language of the Hebrews. And Mark too, in Egypt, is said to have done this self-same thing at the entreaty of the disciples. For this reason then Matthew, as writing to Hebrews, sought to show nothing more, than that He was from Abraham and David; but Luke, as discoursing to all in general, traces up the account higher, going on even to Adam. And the one begins with His generation, because nothing was so soothing to the Jew as to be told that Christ was the offspring of Abraham and David: the other does not do so, but mentions many other things, and then proceeds to the genealogy.",
+    "translation_digest": "a3298c2ca97860be0ab8c71289efc9a355d44736e693c4903d9917a0a3922df8",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": [
+      {
+        "issue_id": "deterministic:deterministic-4a33958fc2e5",
+        "origin": "deterministic",
+        "type": "archaic_residue",
+        "source_unit_ids": [],
+        "latin": null,
+        "outcome": "accepted_as_is",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-b2a52148c5e3",
+        "origin": "prosecutor",
+        "type": "archaic_residue",
+        "source_unit_ids": [],
+        "latin": "from amongst the Jews",
+        "outcome": "accepted_as_is",
+        "note": "accepted among",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "adjudicator:adjudicator-finding-332e3f193ff4",
+        "origin": "adjudicator",
+        "type": "archaic_residue",
+        "source_unit_ids": [],
+        "latin": "from amongst the Jews",
+        "outcome": "accepted_as_is",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "human_review:human-review-b42ff43c0579",
+        "origin": "human_review",
+        "type": null,
+        "source_unit_ids": [],
+        "latin": null,
+        "outcome": "accepted_as_is",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      }
+    ]
+  }
+}

@@ -56,7 +56,7 @@ where = ["."]
 include = ["interpres*"]
 
 [tool.setuptools.package-data]
-interpres = ["reviewer_ui/dist/*"]
+interpres = ["reviewer_ui/dist/*", "sync_runtime/*.mjs", "sync_runtime/package*.json"]
 
 [tool.ruff]
 line-length = 100

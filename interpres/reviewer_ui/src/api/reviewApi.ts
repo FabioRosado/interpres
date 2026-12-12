@@ -1,4 +1,4 @@
-import type { ChunkOverview, ReviewProjectCatalog, ReviewView, EditorialState } from '../app/types';
+import type { ChunkOverview, Continuation, ReviewProjectCatalog, ReviewView, EditorialState } from '../app/types';
 
 const API_BASE = '/api';
 
@@ -34,6 +34,10 @@ export async function getProjects(): Promise<ReviewProjectCatalog> {
 
 export async function getOverview(selection: ReviewSelection): Promise<ChunkOverview> {
   return requestJson<ChunkOverview>(`/chunks${selectionQuery(selection)}`);
+}
+
+export async function getContinuation(selection: ReviewSelection): Promise<Continuation> {
+  return requestJson<Continuation>(`/continue${selectionQuery(selection)}`);
 }
 
 export async function getChunk(chunkId: string, selection: ReviewSelection): Promise<ReviewView> {

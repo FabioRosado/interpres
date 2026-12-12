@@ -16,6 +16,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 from .config import ConfigurationError, PipelineConfig, load_config
 from .editorial import EditorialRevisionConflict, EditorialRevisionError
 from .review import ReviewRepository
+from .sync import SyncIntegrityError
 
 STATIC_ROOT = Path(__file__).with_name("reviewer_ui")
 DIST_ROOT = STATIC_ROOT / "dist"
@@ -141,13 +142,47 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
         if route == "/api/chunks":
             try:
                 repository = self._repository_from_query()
+                overview = repository.list_chunks()
+            except SyncIntegrityError as exc:
+                self._send_json(
+                    HTTPStatus.CONFLICT,
+                    {"error": "sync_integrity_error", "message": str(exc)},
+                )
+                return
             except (ConfigurationError, ValueError) as exc:
                 self._send_json(
                     HTTPStatus.BAD_REQUEST,
                     {"error": "invalid_project_selection", "message": str(exc)},
                 )
                 return
-            self._send_json(HTTPStatus.OK, repository.list_chunks())
+            self._send_json(HTTPStatus.OK, overview)
+            return
+        if route == "/api/continue":
+            try:
+                repository = self._repository_from_query()
+                continuation = repository.next_reviewable_chunk()
+            except SyncIntegrityError as exc:
+                self._send_json(
+                    HTTPStatus.CONFLICT,
+                    {"error": "sync_integrity_error", "message": str(exc)},
+                )
+                return
+            except (ConfigurationError, ValueError) as exc:
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"error": "invalid_project_selection", "message": str(exc)},
+                )
+                return
+            self._send_json(
+                HTTPStatus.OK,
+                continuation
+                or {
+                    "project": repository.config.project_id,
+                    "book": repository.book,
+                    "complete": True,
+                    "next_chunk_id": None,
+                },
+            )
             return
         if route == "/api/editorial/export":
             try:
@@ -172,7 +207,14 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
             # Handle /api/chunks/{id}/review-links
             if route.startswith("/api/chunks/") and route.endswith("/review-links"):
                 chunk_id = unquote(route[len("/api/chunks/") : -len("/review-links")])
-                view = repository.get_chunk(chunk_id)
+                try:
+                    view = repository.get_chunk(chunk_id)
+                except SyncIntegrityError as exc:
+                    self._send_json(
+                        HTTPStatus.CONFLICT,
+                        {"error": "sync_integrity_error", "message": str(exc)},
+                    )
+                    return
                 if view is None:
                     self._send_json(
                         HTTPStatus.NOT_FOUND,
@@ -183,7 +225,14 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
                 return
             # Handle /api/chunks/{id}
             chunk_id = unquote(route[len("/api/chunks/") :])
-            value = repository.get_chunk(chunk_id)
+            try:
+                value = repository.get_chunk(chunk_id)
+            except SyncIntegrityError as exc:
+                self._send_json(
+                    HTTPStatus.CONFLICT,
+                    {"error": "sync_integrity_error", "message": str(exc)},
+                )
+                return
             if value is None:
                 self._send_json(
                     HTTPStatus.NOT_FOUND,
@@ -275,6 +324,12 @@ class ReviewRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(
                     HTTPStatus.CONFLICT,
                     {"error": "revision_conflict", "message": str(exc)},
+                )
+                return
+            except SyncIntegrityError as exc:
+                self._send_json(
+                    HTTPStatus.CONFLICT,
+                    {"error": "sync_integrity_error", "message": str(exc)},
                 )
                 return
             except EditorialRevisionError as exc:

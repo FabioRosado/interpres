@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-8833b4abb1030d6e",
+  "revision_number": 1,
+  "created_at": "2026-09-07T20:49:13.127605Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-007.p001--homily-002-section-007.p001-534021f743",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "7. \"But whence is it manifest that He is of David?\" one may say. For if He was not sprung from a man, but from a woman only, and the Virgin has no genealogy traced, how shall we know that He was of David's race? Thus, there are two things inquired: both why His mother's genealogy is not recited, and wherefore it can be that Joseph is mentioned by them, who has no part in the birth; since the latter seems to be superfluous, and the former a defect. Of which then is it necessary to speak first? How the Virgin is of David. How then shall we know that she is of David? Hearken unto God, telling Gabriel to go unto \"a virgin betrothed to a man (whose name was Joseph), of the house and lineage of David.\" What now wouldest thou have plainer than this, when thou hast heard that the Virgin was of the house and lineage of David? Hence it is evident that Joseph also was of the same. Yes, for there was a law, which bade that it should not be lawful to take a wife from any other stock, but from the same tribe. And the patriarch Jacob also foretold that He should arise out of the tribe of Judah, saying on this wise: \"there shall not fail a ruler out of Judah, nor a governor out of his loins, until He come for whom it is appointed, and He is the expectation of the Gentiles.\" \"Well; this prophecy does indeed make it clear that He was of the tribe of Judah, but not also that He was of the family of David. Was there then in the tribe of Judah one family only, even that of David, or were there not also many others? And might it not happen for one to be of the tribe of Judah, but not also of the family of David?\" Nay, lest thou shouldest say this, the evangelist has removed this suspicion of thine, by saying, that He was \"of the house and lineage of David.\" And if thou wish to learn this from another reason besides, neither shall we be at a loss for another proof. For not only was it not allowed to take a wife out of another tribe, but not even from another lineage, that is, from another kindred. So that if either we connect with the Virgin the words, \"of the house and lineage of David,\" what hath been said stands good; or if with Joseph, by that fact this also is proved.",
+    "final_draft_digest": "827ce6a8349049292fafeb99b6f4a18cd912a5392fa5907bd8d6153c58742b2f",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "c250b0f5260f6d0143d7ba79f853134bbcc09cb83a36bf5b2b2c4dcee160f39a",
+    "final_artifact_id": "504671f96b8c75960a1b40debc63da6273d28a2dbe9b53420697f5743153e57c"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "7. \"But how is it manifest that He is of David?\" one may say. For if He was not sprung from a man, but from a woman only, and the Virgin's genealogy is not traced, how shall we know that He was of David's race? Thus, there are two things to be inquired into: both why His mother's genealogy is not recited, and why Joseph is mentioned by them, though he has no part in the birth, since the latter seems superfluous and the former a defect. Which, then, is it necessary to speak of first? How the Virgin is of David. How then shall we know that she is of David? Hear God telling Gabriel to go to \"a virgin betrothed to a man (whose name was Joseph), of the house and lineage of David.\" What could you have plainer than this, when you have heard that the Virgin was of the house and lineage of David? Hence it is evident that Joseph also was of the same. For there was a law which commanded that it should not be lawful to take a wife from any other stock, but from the same tribe. And the patriarch Jacob also foretold that He should arise out of the tribe of Judah, saying: \"there shall not fail a ruler out of Judah, nor a governor out of his loins, until He come for whom it is appointed, and He is the expectation of the Gentiles.\" Well, this prophecy does indeed make it clear that He was of the tribe of Judah, but not also that He was of the family of David. Was there then in the tribe of Judah one family only, that of David, or were there not also many others? And might it not happen that one should be of the tribe of Judah, but not also of the family of David? No, lest you should say this, the evangelist has removed this suspicion of yours by saying that He was \"of the house and lineage of David.\" And if you wish to learn this from another reason besides, neither shall we be at a loss for another proof. For not only was it not allowed to take a wife out of another tribe, but not even from another lineage, that is, from another kindred. So that if we connect with the Virgin the words \"of the house and lineage of David,\" what has been said stands good; or if with Joseph, by that fact this also is proved.",
+    "translation_digest": "e1314cc5219c5be520a7661fbe0d1da91ae29ebb26b327eeaa68e0a63f8f1c56",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

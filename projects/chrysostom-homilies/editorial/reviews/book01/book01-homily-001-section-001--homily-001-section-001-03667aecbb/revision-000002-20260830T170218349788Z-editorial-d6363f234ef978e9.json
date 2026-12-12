@@ -1,0 +1,74 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-d6363f234ef978e9",
+  "revision_number": 2,
+  "created_at": "2026-08-30T17:02:18.349788Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-001--homily-001-section-001-03667aecbb",
+  "base_revision_id": "editorial-519ae25a2f12f1eb",
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "Homily I. It were indeed meet for us not at all to require the aid of the written Word, but to exhibit a life so pure, that the grace of the Spirit should be instead of books to our souls, and that as these are inscribed with ink, even so should our hearts be with the Spirit. But, since we have utterly put away from us this grace, come, let us at any rate embrace the second best course. For that the former was better, God hath made manifest, both by His words, and by His doings. Since to Noah, and to Abraham, and to his offspring, and to Job, and to Moses too, He discoursed not by writings, but Himself by Himself, finding their mind pure. But after the whole people of the Hebrews had fallen into the very pit of wickedness, then and thereafter was a written word, and tables, and the admonition which is given by these. And this one may perceive was the case, not of the saints in the Old Testament only, but also of those in the New. For neither to the apostles did God give anything in writing, but instead of written words He promised that He would give them the grace of the Spirit: for \"He,\" says our Lord, \"shall bring all things to your remembrance.\" And that you may learn that this was far better, hear what He says by the Prophet: \"I will make a new covenant with you, putting my laws into their mind, and in their heart I will write them,\" and, \"they shall be all taught of God.\" And Paul too, pointing out the same superiority, said, that they had received a law \"not in tables of stone, but in fleshy tables of the heart.\" But since in process of time they made shipwreck, some with regard to doctrines, others as to life and manners, there was again need that they should be put in remembrance by the written word.",
+    "final_draft_digest": "4daee59edc7ce542f1e21c5907f35290b03ee27c65bb44415053d2498d733e96",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "5cc1e7ac895c0ef3089c5e36702ae25030dc07eec9565e68181c754b222041e9",
+    "final_artifact_id": "47235835679190910bccc16358049648644dbdafc0c4b74185550a238a6592b1"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "Homily I. It would indeed be fitting for us not at all to require the aid of the written Word, but rather to exhibit a life so pure, that the grace of the Spirit should serve instead of books to our souls, and that as these are inscribed with ink, even so should our hearts be with the Spirit. But, since we have utterly put away this grace from us, come, let us at any rate embrace the second best course. For that the former was better, God has made manifest, both by His words, and by His deeds. Since to Noah, and to Abraham, and to his offspring, and to Job, and to Moses too, He discoursed not by writings, but Himself by Himself, finding their mind pure. But after the whole people of the Hebrews had fallen into the very pit of wickedness, then and thereafter was a written word, and tables, and the admonition which is given by these. And this one may perceive was the case, not of the saints in the Old Testament only, but also of those in the New. For neither to the apostles did God give anything in writing, but instead of written words He promised that He would give them the grace of the Spirit: for \"He,\" says our Lord, \"shall bring all things to your remembrance.\" And that you may learn that this was far better, hear what He says by the Prophet: \"I will make a new covenant with you, putting my laws into their mind, and in their heart I will write them,\" and, \"they shall be all taught of God.\" And Paul too, pointing out the same superiority, said, that they had received a law \"not in tables of stone, but in fleshy tables of the heart.\" But since in process of time they made shipwreck, some with regard to doctrines, others as to life and manners, there was again need that they should be put in remembrance by the written word.",
+    "translation_digest": "c339929a3065bad133821e37f949f702fedc97317d3d3b0a122584ba810bd2b1",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": [
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-6d2a5986a77e",
+        "origin": "prosecutor",
+        "type": "archaic_residue",
+        "source_unit_ids": [],
+        "latin": "It were indeed meet",
+        "outcome": "resolved",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-3fcca819708f",
+        "origin": "prosecutor",
+        "type": "paraphrase",
+        "source_unit_ids": [],
+        "latin": "grace of the Spirit should be instead",
+        "outcome": "resolved",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-f4c044c2a609",
+        "origin": "prosecutor",
+        "type": "omission",
+        "source_unit_ids": [],
+        "latin": "utterly put away from us this grace",
+        "outcome": "resolved",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-16ce7615e56c",
+        "origin": "prosecutor",
+        "type": "reverse_modernization",
+        "source_unit_ids": [],
+        "latin": "God hath made manifest",
+        "outcome": "resolved",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      }
+    ]
+  }
+}

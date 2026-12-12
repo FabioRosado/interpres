@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-d403b7770731e5c5",
+  "revision_number": 1,
+  "created_at": "2026-09-01T20:31:59.636974Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-015--homily-001-section-015-93c8522ba3",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "15. But that we may not overload your memory by stringing many things together, let us pause our discourse for a time here. For it is enough for you to be thoroughly roused if you learn the questions only. But if you long for their solution also, this again depends on yourselves before we speak. For if I see you thoroughly awakened and longing to learn, I will endeavor to add the solution also; but if you are gaping and not attending, I will conceal both the difficulties and their solution in obedience to a divine law. For He says, \"Give not the holy things to the dogs, neither cast ye your pearls before swine, lest they trample them under their feet.\" But who is he that tramples them under foot? He who does not account these things precious and venerable. And who, it may be asked, is so wretched as not to esteem these things venerable and more precious than all? He who does not bestow on them so much leisure as on the harlot women in the theatres of Satan. For there the multitude pass the whole day and give up not a few of their domestic concerns for the sake of this unseasonable employment, and they retain with exactness whatever they have heard, and this though it be to the injury of their souls that they keep it. But here, where God is speaking, they will not bear to tarry even a little time. Therefore, let me warn you: we have nothing in common with Heaven, but our citizenship goes no further than words. And yet because of this, God has threatened even hell, not in order to cast us therein, but that He might persuade us to flee this grievous tyranny. But we do the opposite and run each day the way that leads thither, and while God is commanding us not only to hear but also to do what He says, we do not submit so much as to hearken. When then, I pray thee, are we to do what is commanded and to put our hand to the works, if we do not endure so much as to hear the words that relate to them, but are impatient and restless about the time we stay here, although it be exceedingly short?",
+    "final_draft_digest": "bb1c654b54e9d5090d76d817cfa27ad7db44bdbeca3e8065a6c6540b469c4297",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "4ad0832793a05ae3c8154328a39d93bf3bb93685518aeb328472ef2018b9aa46",
+    "final_artifact_id": "db246035b7cf911fef23d4ad6814378b69951a96fdee30269011fe95bfa9f665"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "15. But that we may not overload your memory by stringing many things together, let us pause our discourse here for a time. For it is enough for you to be thoroughly roused if you learn the questions only. But if you long for their solution also, this again depends on yourselves before we speak. For if I see you thoroughly awakened and longing to learn, I will endeavour to add the solution also; but if you are gaping and not attending, I will conceal both the difficulties and their solution in obedience to a divine law. For He says, \"Give not the holy things to the dogs, neither cast your pearls before swine, lest they trample them under their feet.\" But who is he that tramples them under foot? He who does not account these things precious and venerable. And who, it may be asked, is so wretched as not to esteem these things venerable and more precious than all? He who does not bestow on them so much leisure as on the harlot women in the theatres of Satan. For there the multitude pass the whole day and give up not a few of their domestic concerns for the sake of this unseasonable employment, and they retain with exactness whatever they have heard, and this though it be to the injury of their souls that they keep it. But here, where God is speaking, they will not bear to tarry even a little time. Therefore, let me warn you: we have nothing in common with Heaven, but our citizenship goes no further than words. And yet because of this, God has threatened even hell, not in order to cast us into it, but that He might persuade us to flee this grievous tyranny. But we do the opposite and run each day the way that leads there, and while God is commanding us not only to hear but also to do what He says, we do not submit even so much as to listen. When then, I pray you, are we to do what is commanded and to put our hand to the works, if we do not endure so much as to hear the words that relate to them, but are impatient and restless about the time we stay here, although it is exceedingly short?",
+    "translation_digest": "347be52040eb9789dae22fec80156f21f814b483c743d53813a9f2eb21de55b9",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

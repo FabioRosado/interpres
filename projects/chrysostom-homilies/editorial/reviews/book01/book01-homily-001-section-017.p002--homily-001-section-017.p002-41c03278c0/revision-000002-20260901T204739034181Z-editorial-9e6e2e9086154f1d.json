@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-9e6e2e9086154f1d",
+  "revision_number": 2,
+  "created_at": "2026-09-01T20:47:39.033177Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-017.p002--homily-001-section-017.p002-41c03278c0",
+  "base_revision_id": "editorial-4704fd345e86dafc",
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "If we would order ourselves in this way, the grace itself of the Spirit will lead us in great perfection, and we shall arrive at the very royal throne, and attain to all the good things, by the grace and love towards man of our Lord Jesus Christ, to whom be glory and might, together with the Father and the Holy Spirit, now and always, even forever and ever. Amen.",
+    "final_draft_digest": "4310ae19f8b0473caca37475cc414845d747792ee90049f57e9ef756d9bf849a",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "034e4c3b407d953bc38db4494b8b27149f57c2dcc1d4910ecd8a384d1cd613dd",
+    "final_artifact_id": "61880fccfc216449f7754b40a828bc93518821909e5411fd51395a1193bbaa90"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "If we would order ourselves in this way, the grace itself of the Spirit will lead us in great perfection, and we shall arrive at the very royal throne, and attain to all the good things, by the grace and love towards man of our Lord Jesus Christ, to whom be glory and might, together with the Father and the Holy Spirit, now and always, even forever and ever. Amen.",
+    "translation_digest": "4310ae19f8b0473caca37475cc414845d747792ee90049f57e9ef756d9bf849a",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

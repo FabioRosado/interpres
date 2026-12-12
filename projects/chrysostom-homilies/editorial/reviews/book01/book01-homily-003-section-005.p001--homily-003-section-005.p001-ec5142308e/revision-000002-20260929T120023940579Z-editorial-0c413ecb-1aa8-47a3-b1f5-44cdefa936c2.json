@@ -1,0 +1,32 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-0c413ecb-1aa8-47a3-b1f5-44cdefa936c2",
+  "revision_number": 2,
+  "created_at": "2026-09-29T12:00:23.940579Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-005.p001--homily-003-section-005.p001-ec5142308e",
+  "base_revision_id": "editorial-aea0e1c2-a695-4190-818e-90b2b38e452a",
+  "parent_revision_ids": [
+    "editorial-aea0e1c2-a695-4190-818e-90b2b38e452a"
+  ],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "5. Seest thou that it was not for few nor small causes that he brought to our remembrance the whole history concerning Judah? For this end he has mentioned Ruth also and Rahab, the one an alien, the other a harlot, that you may learn that He came to do away with all our ills. For He has come as a Physician, not as a Judge. Therefore in like manner as those of old took harlots for wives, even so God too espoused unto Himself the nature which had played the harlot: and this also prophets from the beginning declare to have taken place with respect to the Synagogue. But that spouse was ungrateful towards Him who had been a husband to her, whereas, the Church, when once delivered from the evils received from our fathers, continued to embrace the Bridegroom. See, for instance, what befell Ruth, how like it is to the things which belong to us. For she was both of a strange race, and reduced to the utmost poverty, yet Boaz when he saw her neither despised her poverty nor abhorred her mean birth, as Christ having received the Church, being both an alien and in much poverty, took her to be partaker of the great blessings. But even as Ruth, if she had not before left her father, and renounced household and race, country and kindred, would not have attained unto this alliance; so the Church too, having forsaken the customs which men had received from their fathers, then, and not before, became lovely to the Bridegroom. Of this therefore the prophet discourses unto her, and says, \"Forget thy people, and thy father's house, so shall the king have pleasure in thy beauty.\" This Ruth did too, and because of this she became a mother of kings, even as the Church did likewise. For of her David himself sprung. So then to shame them by all these things, and to prevail on them not to be high-minded, he has both composed the genealogy, and brought forward these women. Yes, for this last, through those who intervened, was parent to the great king, and of these David is not ashamed.",
+    "final_draft_digest": "a8939e4b1669ca7091609bf50eb125e991d2210319981b83944286a32cc19ad8",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "7c934eb11fb51247dfd3eb0c9193ce9d916bc6d426c59d0300323e7e218a90c1",
+    "final_artifact_id": "ac9852545509534f776a6c937c373842a99246f4bfb5f29ddcf48a603281eabf"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "5. Do you see that it was not for few or insignificant reasons that he brought to our remembrance the whole history concerning Judah? For this reason he has mentioned Ruth also and Rahab, the one a foreigner, the other a prostitute, that you may learn that He came to do away with all our evils. For He has come as a Physician, not as a Judge. Therefore, just as those of old took prostitutes for wives, so God too espoused to Himself the nature which had played the prostitute; and this also the prophets from the beginning declare to have taken place with respect to the Synagogue. But that spouse was ungrateful towards Him who had been a husband to her, whereas the Church, once delivered from the evils received from our fathers, continued to embrace the Bridegroom. See, for instance, what befell Ruth, how like it is to the things which belong to us. For she was both of a foreign race and reduced to the utmost poverty, yet Boaz, when he saw her, neither despised her poverty nor rejected her lowly birth; just as Christ, having received the Church, though she was both a foreigner and in great poverty, made her a partaker of the great blessings. But just as Ruth, if she had not first left her father and renounced household and race, country and kindred, would not have attained to this union, so the Church too, having forsaken the customs which men had received from their fathers, then, and not before, became lovely to the Bridegroom. Of this, therefore, the prophet speaks to her and says, “Forget your people and your father’s house, so shall the king have pleasure in your beauty.” This Ruth did too, and because of this she became a mother of kings, even as the Church did likewise. For from her David himself sprang. So then, to shame them by all these things and to prevail on them not to be proud, he has both composed the genealogy and brought forward these women. Yes, for Ruth, through those who came between, was an ancestor of the great king, and of these David is not ashamed.",
+    "translation_digest": "f52c22385742667715f8e17185fdb7b6515684163c97b6e9090ed426e3aeafe2",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

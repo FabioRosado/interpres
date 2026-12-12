@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-3b7363ff7af3c8b0",
+  "revision_number": 1,
+  "created_at": "2026-09-08T13:25:24.478134Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-010.p002--homily-002-section-010.p002-a50da83d71",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "Yes, this leads it on to anger; and the same kind of thing again makes it meek: a filthy expression is wont to kindle it to lust, and it is trained to temperance by speech full of gravity. But if a word merely has such great power, tell me, how is it you despise the Scriptures? And if an admonition can do such great things, far more when the admonitions are with the Spirit. Yes, for a word from the divine Scriptures, made to sound in the ear, does more than fire soften the hardened soul, and renders it fit for all good things.",
+    "final_draft_digest": "83a664f699d2e1c6059630022304ac5adc0c7d2ec0e8035c86d4008d65798a74",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "1d00471b4378c5be9f4f8497a3ee88687cd14eb29434a34de803e2ddba07c68a",
+    "final_artifact_id": "f7683c3f5e86083be9a5db8785221d74a871f5b3d0b8db44b48d9d7a20295780"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "Yes, this leads it to anger, and the same kind of thing can also make it meek. A filthy expression kindles it to lust, while speech full of gravity trains it to temperance. But if a mere word has such great power, tell me, how is it that you despise the Scriptures? And if an admonition can do such great things, how much more when the admonitions are accompanied by the Spirit? Yes, for a word from the divine Scriptures, made to sound in the ear, softens the hardened soul more than fire does and renders it fit for all good things.",
+    "translation_digest": "1ba59e6b0bd5d7816fd0a11c4d41148bba592e37a9d9d7819739d3c901a49a71",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

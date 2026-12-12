@@ -17,6 +17,7 @@
 
 - **[command-reference.md](command-reference.md)** — Complete CLI reference
 - **[reviewer-ui.md](reviewer-ui.md)** — Local reviewer/editor workspace
+- **[local-first-sync.md](local-first-sync.md)** — Optional Automerge synchronization, review-bundle transfer, deployment, and conflict model
 - **[research-evidence.md](research-evidence.md)** — Evidence contracts and retrieval
 - **[audit-schema.md](audit-schema.md)** — Audit trail format
 - **[data-and-licensing.md](data-and-licensing.md)** — Corpus provenance and licenses

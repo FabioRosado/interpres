@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-092b0a50a8a79e19",
+  "revision_number": 1,
+  "created_at": "2026-09-05T21:17:05.458225Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-001.p002--homily-002-section-001.p002-90a2199f52",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "You will see likewise the tyrant here bound, and the multitude of the captives following, and the citadel from which that unholy demon overran all things in time past. You will see the hiding places and the dens of the robber, broken up now and laid open, for even there also was our King present. But do not be weary, beloved, for if anyone were describing a visible war, and trophies, and victories, would you feel no satiety at all? Nay, you would not prefer either drink or meat to this history. But if that kind of narrative is welcome, much more is this. For consider what a thing it is to hear how, on the one side, God from Heaven, arising “out of the royal thrones, leaped down” to the earth, and even to hell itself, and stood in the battle array; and how the devil on the other hand set himself in array against Him; or rather not against God unveiled, but God hidden in man’s nature. And what is marvellous, you will see death destroyed by death, and curse extinguished by curse, and the dominion of the devil put down by those very things whereby he did prevail. Let us therefore rouse ourselves thoroughly, and let us not sleep, for lo, I see the gates opening to us; but let us enter in with all seemly order, and with trembling, setting foot straightway within the vestibule itself.",
+    "final_draft_digest": "e2169849a4a35d7fcf809ed893fe6e7ac5821397f17b99673e4241a416b71962",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "a9d51165e30000e5505bb2465b7d9b74aeb7294684c9b97caaa3c66880efa090",
+    "final_artifact_id": "e939ad0036b42327e25160d727d4d2d2602f0a72fcfbe39b1564848c7b36fd1e"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "You will see, likewise, the tyrant here bound, and the multitude of the captives following, and the citadel from which that unholy demon overran all things in time past. You will see the hiding places and the dens of the robber, broken up now and laid open, for even there also was our King present. But do not be weary, beloved, for if anyone were describing a visible war, and trophies, and victories, would you feel no satiety at all? No, you would not prefer either drink or meat to this history. But if that kind of narrative is welcome, much more is this. For consider what a thing it is to hear how, on the one side, God from Heaven, arising “out of the royal thrones, leaped down” to the earth, and even to hell itself, and stood in the battle array; and how the devil on the other hand set himself in array against Him; or rather not against God unveiled, but God hidden in man’s nature. And what is marvellous, you will see death destroyed by death, and curse extinguished by curse, and the dominion of the devil put down by those very things by which he prevailed. Let us therefore rouse ourselves thoroughly, and let us not sleep, for lo, I see the gates opening to us; but let us enter with all proper order, and with trembling, setting foot straightaway within the vestibule itself.",
+    "translation_digest": "48d4ac648ec6f841af46f35ecf37eff6d37f5928e6c9af5aaa8846f23f2a47f2",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

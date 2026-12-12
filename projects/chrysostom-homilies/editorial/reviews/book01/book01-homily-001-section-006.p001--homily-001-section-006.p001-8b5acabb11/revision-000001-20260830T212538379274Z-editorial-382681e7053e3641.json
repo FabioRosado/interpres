@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-382681e7053e3641",
+  "revision_number": 1,
+  "created_at": "2026-08-30T21:25:38.378491Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-006.p001--homily-001-section-006.p001-8b5acabb11",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "6. \"But the contrary,\" it may be said, \"has come to pass, for in many places they are convicted of discordance.\" Nay, this very thing is a very great evidence of their truth. For if they had agreed in all things exactly even to time, and place, and to the very words, none of our enemies would have believed but that they had met together, and had written what they wrote by some human compact; because such entire agreement as this comes not of simplicity. But now even that discordance which seems to exist in little matters delivers them from all suspicion, and speaks clearly in behalf of the character of the writers. But if there be anything touching times or places, which they have related differently, this nothing injures the truth of what they have said. And these things too, so far as God shall enable us, we will endeavor, as we proceed, to point out; requiring you, together with what we have mentioned, to observe, that in the chief heads, those which constitute our life and furnish out our doctrine, nowhere is any of them found to have disagreed, no not ever so little. But what are these points? Such as follow: That God became man, that He wrought miracles, that He was crucified, that He was buried, that He rose again, that He ascended, that He will judge, that He has given commandments tending to salvation, that He has brought in a law not contrary to the Old Testament, that He is a Son, that He is only-begotten, that He is a true Son, that He is of the same substance with the Father, and as many things as are like these; for touching these we shall find that there is in them a full agreement. And if amongst the miracles they have not all of them mentioned all, but one these, the other those, let not this trouble thee. For if on the one hand one had spoken of all, the number of the rest would have been superfluous; and if again all had written fresh things, and different one from another, the proof of their agreement would not have been manifest.",
+    "final_draft_digest": "1c6e262d67ebc0b96b98f8bd429dcefebb9108d6cbec10e9c5aaeffd5ce2f827",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "9b719b1be50358893326a19c033e23dc28f43f14a909c0179bcad14182c3841b",
+    "final_artifact_id": "21b4c724e4aaa2c7f6eeff5a16ab43a213c303572c0d0a579fdfcbf8c7ba2c22"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "6. \"But the contrary,\" it may be said, \"has come to pass, for in many places they are convicted of discordance.\" On the contrary, this very thing is strong evidence of their truth. For if they had agreed in all things exactly even to time, and place, and to the very words, none of our enemies would have believed that they had met together, and had written what they wrote by some human compact; because such entire agreement as this comes not of simplicity. But now even that discordance which seems to exist in little matters delivers them from all suspicion, and speaks clearly in behalf of the character of the writers. But if there is anything concerning times or places that they have related differently, this does not harm the truth of what they have said. And these things too, so far as God enables us, we will endeavour to point out as we proceed, asking you, in addition to what we have already mentioned, to observe that on the chief points—those which shape our life and form our doctrine—none of them is found to have disagreed in the slightest.  But what are these points? They are as follows: that God became man, that He performed miracles, that He was crucified, that He was buried, that He rose again, that He ascended, that He will judge, that He has given commandments leading to salvation, that He has introduced a law not contrary to the Old Testament, that He is the Son, that He is the Only-Begotten, that He is the true Son, that He is of the same substance as the Father, and other things like these; for on these points, we shall find that they are in full agreement. And if, among the miracles, they have not all mentioned every one, but one mentions some and another others, let this not trouble you. For if one had related them all, the others would have been superfluous; and if, on the other hand, they had all written entirely different things, their agreement would not have been evident.",
+    "translation_digest": "926676037f528a6ea116662ec51f1be93e3887b599ed8f44cde1d4c2b5d39b1f",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

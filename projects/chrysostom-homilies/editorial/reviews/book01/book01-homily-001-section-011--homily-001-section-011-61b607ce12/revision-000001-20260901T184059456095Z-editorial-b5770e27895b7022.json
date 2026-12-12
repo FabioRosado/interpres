@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-b5770e27895b7022",
+  "revision_number": 1,
+  "created_at": "2026-09-01T18:40:59.454560Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-011--homily-001-section-011-61b607ce12",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "11. And you cannot say that these things were easily received by all men because they were trifling and low; on the contrary, these doctrines are far higher than those. As for virginity, they never imagined even the name of it so much as in a dream, nor yet of voluntary poverty, nor of fasting, nor of any other of those things that are high. But we, who are of our part, not only exterminate lust, but chastise not only the act, but even an unchaste look, and insulting language, and disorderly laughter, and dress, and gait, and clamor; and we carry on our exactness even to the smallest things, and have filled the whole earth with the plant of virginity. And concerning God too, and the things in heaven, we persuade men to be wise with such knowledge as no one of those has at any time been able so much as to conceive in his mind. For how could they, who made images of beasts, and of monsters that crawl on the earth, and of other things still more vile? Yet these high doctrines were both accepted and believed, and they flourish every day and increase; but the others have passed away, and perished, having disappeared more easily than spiders' webs. And very naturally, for they were demons that published these things; wherefore besides their uncleanness, their obscurity is great, and the labor they require greater. For what could be more ridiculous than that \"republic,\" in which, besides what I have mentioned, the philosopher, when he has spent lines without number, that he may be able to show what justice is, has over and above this prolixity filled his discourse with much indistinctness? This, even if it did contain anything profitable, must needs be very useless for the life of man. For if the husbandman and the smith, the builder and the pilot, and every one who subsists by the labor of his hands, is to leave his trade, and his honest toils, and is to spend such and such a number of years in order to learn what justice is; before he has learnt he will often times be absolutely destroyed by hunger, and perish because of this justice, not having learnt anything else useful to be known, and having ended his life by a cruel death.",
+    "final_draft_digest": "4f1399e09c9ab007354ebbf3b397f68c69a7e2fb350f27fa4f7d19a225757baf",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "dcde2cb046c834f168be5f91603e5fa609e51268234fe2ba1bf5110802a6d062",
+    "final_artifact_id": "ccf568964f9a1d6604fe4db825d256f05797a3a992f0040248133481587849df"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "11. And you cannot say that these things were easily received by all men because they were trifling and low; on the contrary, these doctrines are far higher than those. As for virginity, they never imagined even the name of it so much as in a dream, nor yet of voluntary poverty, nor of fasting, nor of any other of those things that are high. But we, who are of our part, not only exterminate lust, but chastise not only the act, but even an unchaste look, and insulting language, and disorderly laughter, and dress, and gait, and clamor; and we carry on our exactness even to the smallest things, and have filled the whole earth with the plant of virginity. And concerning God too, and the things in heaven, we persuade men to be wise with such knowledge as no one of those has at any time been able so much as to conceive in his mind. For how could they, who made images of beasts, and of monsters that crawl on the earth, and of other things still more vile? Yet these high doctrines were both accepted and believed, and they flourish every day and increase; but the others have passed away, and perished, having disappeared more easily than spiders' webs. And very naturally, for they were demons that published these things; wherefore besides their uncleanness, their obscurity is great, and the labor they require greater. For what could be more ridiculous than that \"republic,\" in which, besides what I have mentioned, the philosopher, when he has spent lines without number, that he may be able to show what justice is, has over and above this prolixity filled his discourse with much indistinctness? This, even if it did contain anything profitable, must needs be very useless for the life of man. For if the husbandman and the smith, the builder and the pilot, and every one who subsists by the labor of his hands, is to leave his trade, and his honest toils, and is to spend such and such a number of years in order to learn what justice is; before he has learnt he will often times be absolutely destroyed by hunger, and perish because of this justice, not having learnt anything else useful to be known, and having ended his life by a cruel death.",
+    "translation_digest": "4f1399e09c9ab007354ebbf3b397f68c69a7e2fb350f27fa4f7d19a225757baf",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

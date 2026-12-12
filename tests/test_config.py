@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+import copy
 import os
 import tempfile
 import unittest
 from pathlib import Path
 
-from interpres.config import ConfigurationError, load_config, load_env_file
+from interpres.config import ConfigurationError, PipelineConfig, load_config, load_env_file
 
 
 class DotenvTest(unittest.TestCase):
@@ -80,6 +81,33 @@ class ProductionModelConfigTest(unittest.TestCase):
                 "max_base_replacement_ratio": 0.25,
             },
         )
+
+
+class SyncConfigTest(unittest.TestCase):
+    def test_sync_defaults_off_and_validates_websocket_url(self):
+        base = load_config()
+        self.assertFalse(base.sync["enabled"])
+        data = copy.deepcopy(base.data)
+        data["sync"] = {
+            "enabled": True,
+            "transport": "automerge",
+            "websocket_url": "ws://interpres-pc:3030",
+        }
+        configured = PipelineConfig(path=base.path, root=base.root, data=data)
+        self.assertTrue(configured.sync["enabled"])
+        self.assertEqual(configured.sync["storage_path"], ".interpres/automerge")
+        self.assertEqual(
+            configured.sync["blob_storage_path"], ".interpres/review-blobs"
+        )
+
+        data["sync"]["websocket_url"] = "https://not-a-websocket.example"
+        with self.assertRaises(ConfigurationError):
+            _ = PipelineConfig(path=base.path, root=base.root, data=data).sync
+
+        data["sync"]["websocket_url"] = "wss://interpres.example/sync"
+        data["sync"]["blob_url"] = "ftp://interpres.example/blobs"
+        with self.assertRaises(ConfigurationError):
+            _ = PipelineConfig(path=base.path, root=base.root, data=data).sync
 
 
 if __name__ == "__main__":

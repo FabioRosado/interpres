@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-c56c0c23-4c49-450e-9d11-b9fd4a486e20",
+  "revision_number": 1,
+  "created_at": "2026-09-27T10:24:43.576409Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-001.p002--homily-003-section-001.p002-afeb27c1ff",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "For if even he, who was both a just and wondrous man, required many things in order that he should receive that which had come to pass—an angel, and the vision in dreams, and the testimony from the prophets—how could the Jews, being both dull and depraved and of so unfriendly a spirit toward Him, have admitted this idea into their minds? For the strangeness and novelty thereof would surely greatly disturb them, and the fact that they had never so much as heard of such a thing having happened in the times of their forefathers. For as the man who was once persuaded that He is the Son of God would after that have no cause to doubt concerning this too; so he who was accounting Him to be a deceiver and an adversary of God, how could he but have been yet more offended by this and have been led on to the opposite notion? For this cause neither do the apostles at the first directly say this, but while they discourse much and often about His resurrection (forasmuch as there were examples of this in the times before, although not such as this), that He was born of a virgin they do not always say: nay, not even His mother herself ventured to utter this. See, for instance, what the Virgin says even to Himself: \"Behold, Your father and I have sought You.\" For if this suspicion had been entertained, neither would He any longer have been accounted to be the Son of David, and this opinion not being held, many other evils besides would have arisen. For this cause neither do the angels say these things to all, but to Mary only and Joseph; but when showing to the shepherds the glad tidings of that which was come to pass, they no longer added this.",
+    "final_draft_digest": "ec500680ff8a58fb5eff1b5b2b7fccf6a636c702f4808a96419955e5aade3b24",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "fda15bfebd7cdadaa111fce247f8a12a619bc6df7dd2bbbfece4536e0208072b",
+    "final_artifact_id": "410f05a02e88a23b23fdd9d0509345c1307cc0f40382f52928f6518f2433cc7e"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "For if even he, who was both a just and wondrous man, required many things in order that he should receive what had come to pass – an angel, a vision in dreams, and the testimony from the prophets – how could the Jews, being both dull and depraved and of so unfriendly a spirit towards Him, have admitted this idea into their minds? For its strangeness and novelty would surely have greatly disturbed them, as would the fact that they had never so much as heard of such a thing happening in the times of their forefathers. For as the man who was once persuaded that He is the Son of God would after that have no reason to doubt concerning this too, so he who accounted Him to be a deceiver and an adversary of God – how could he but have been yet more offended by this and led to the opposite notion? For this reason the apostles likewise do not say this directly at first. While they speak much and often of His resurrection – for there were examples of this in former times, although not such as this – they do not always say that He was born of a virgin. No, not even His mother herself ventured to utter this. See, for instance, what the Virgin says even to Himself: “Behold, your father and I have been looking for you anxiously.” For if this suspicion had been entertained, He would no longer have been accounted to be the Son of David; and this opinion not being held, many other evils besides would have arisen. For this reason the angels likewise do not say these things to all, but only to Mary and Joseph; but when announcing to the shepherds the glad tidings of what had come to pass, they no longer added this.",
+    "translation_digest": "9852b01bf81261e7df31e35460a8f5c8c3f1bdcd81db9b00484f47f3b4e7260c",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

@@ -7,6 +7,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import yaml
 
@@ -154,6 +155,63 @@ class PipelineConfig:
         if not isinstance(value, dict):
             raise ConfigurationError(f"{name} must be an object")
         return copy.deepcopy(value)
+
+    @property
+    def sync(self) -> dict[str, Any]:
+        """Validated optional local-first synchronization settings."""
+
+        raw = self.data.get("sync", {})
+        if raw is None:
+            raw = {}
+        if not isinstance(raw, dict):
+            raise ConfigurationError("sync must be an object")
+        enabled = raw.get("enabled", False)
+        if not isinstance(enabled, bool):
+            raise ConfigurationError("sync.enabled must be true or false")
+        transport = str(raw.get("transport") or "automerge")
+        if transport != "automerge":
+            raise ConfigurationError("sync.transport must be automerge")
+        websocket_url = raw.get("websocket_url")
+        if websocket_url is not None:
+            if not isinstance(websocket_url, str):
+                raise ConfigurationError("sync.websocket_url must be a string")
+            parsed = urlparse(websocket_url)
+            if parsed.scheme not in {"ws", "wss"} or not parsed.netloc:
+                raise ConfigurationError("sync.websocket_url must be a ws:// or wss:// URL")
+        blob_url = raw.get("blob_url")
+        if blob_url is not None:
+            if not isinstance(blob_url, str):
+                raise ConfigurationError("sync.blob_url must be a string")
+            parsed = urlparse(blob_url)
+            if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+                raise ConfigurationError("sync.blob_url must be an http:// or https:// URL")
+        storage_path = raw.get("storage_path", ".interpres/automerge")
+        if not isinstance(storage_path, str) or not storage_path.strip():
+            raise ConfigurationError("sync.storage_path must be a non-empty path")
+        blob_storage_path = raw.get("blob_storage_path", ".interpres/review-blobs")
+        if not isinstance(blob_storage_path, str) or not blob_storage_path.strip():
+            raise ConfigurationError("sync.blob_storage_path must be a non-empty path")
+        timeout = raw.get("connect_timeout_seconds", 0.75)
+        try:
+            timeout_value = float(timeout)
+        except (TypeError, ValueError) as exc:
+            raise ConfigurationError(
+                "sync.connect_timeout_seconds must be numeric"
+            ) from exc
+        if timeout_value <= 0 or timeout_value > 30:
+            raise ConfigurationError(
+                "sync.connect_timeout_seconds must be greater than 0 and at most 30"
+            )
+        return {
+            **copy.deepcopy(raw),
+            "enabled": enabled,
+            "transport": transport,
+            "websocket_url": websocket_url,
+            "blob_url": blob_url,
+            "storage_path": storage_path,
+            "blob_storage_path": blob_storage_path,
+            "connect_timeout_seconds": timeout_value,
+        }
 
     @property
     def project(self) -> dict[str, Any]:

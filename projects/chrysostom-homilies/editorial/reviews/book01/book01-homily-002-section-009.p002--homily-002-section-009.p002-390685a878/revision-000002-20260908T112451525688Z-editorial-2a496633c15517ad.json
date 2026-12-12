@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-2a496633c15517ad",
+  "revision_number": 2,
+  "created_at": "2026-09-08T11:24:51.524096Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-009.p002--homily-002-section-009.p002-390685a878",
+  "base_revision_id": "editorial-7dc9673c39cbe0b1",
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "Like this is the soul's eye also; for should it feed in the meadow of spiritual oracles, it will be clear and piercing, and quick of sight; but should it depart into the smoke of the things of this life, it will weep without end, and wail both now and hereafter. For indeed the things of this life are like smoke. On this account also one hath said, \"My days have failed like smoke.\" He indeed was referring to their shortness of duration, and to their unsubstantial nature, but I would say that we should take what is said, not in this sense alone, but also as to their turbid character. For nothing doth so hurt and dim the eye of the soul as the crowd of worldly anxieties and the swarm of desires. For these are the wood that feedeth this smoke. And as fire, when it lays hold of any damp and saturated fuel, kindles much smoke; so likewise this desire, so vehement and burning, when it lays hold of a soul that is (so to speak) damp and dissolute, produces also in its way abundance of smoke. For this cause there is need of the dew of the Spirit, and of that air, that it may extinguish the fire, and scatter the smoke, and give wings to our thoughts. For it cannot be that one weighed down with so great evils should soar up to heaven; it is well if being without impediment we can cleave our way thither; or rather it is not possible even so, unless we obtain the wing of the Spirit. Now if there be need both of an unencumbered mind, and of spiritual grace, that we may mount up to that height; what if there be none of these things, but we draw to ourselves whatever is opposite to them, even a satanical weight? how shall we be able to soar upwards, when dragged down by so great a load? For indeed, should any one attempt to weigh our words as it were in just balances; in ten thousand talents of worldly talk he will scarcely find an hundred pence of spiritual words, or rather, I should say, not even ten farthings.",
+    "final_draft_digest": "97cae1a1baefa25ba4d6d901a1fcd92fa8b14eabda8f7a7cd756eda958ad8e4d",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "f00ae93d0f39aae178aa676f704f6d486c63bbee95decd5c7110e1923f7a20b4",
+    "final_artifact_id": "8a8c9f069fa4ef8964c49893565189bba44ae49f1e73d91f65d1c36d294574cc"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "Like this also is the eye of the soul. For should it feed in the meadow of spiritual oracles, it will be clear and piercing, and quick of sight; but should it depart into the smoke of the things of this life, it will weep without end, and wail both now and hereafter. For indeed the things of this life are like smoke. On this account also one has said, “My days have failed like smoke.” He indeed was referring to their short duration and their unsubstantial nature, but I would say that we should take what is said not in this sense alone, but also with regard to their turbid character. For nothing so hurts and dims the eye of the soul as the crowd of worldly anxieties and the swarm of desires. For these are the wood that feeds this smoke. And as fire, when it lays hold of any damp and saturated fuel, kindles much smoke, so likewise this desire, so vehement and burning, when it lays hold of a soul that is, so to speak, damp and dissolute, produces in its own way an abundance of smoke. For this cause there is need of the dew of the Spirit, and of that air, that it may extinguish the fire, scatter the smoke, and give wings to our thoughts. For it cannot be that one weighed down with such great evils should soar up to heaven. It is well if, being without impediment, we can make our way there; or rather, it is not possible even so, unless we obtain the wing of the Spirit. Now if there is need both of an unencumbered mind and of spiritual grace that we may mount up to that height, what if there are none of these things, but we draw to ourselves whatever is opposed to them, even a satanical weight? How shall we be able to soar upwards when dragged down by so great a load? For indeed, should anyone attempt to weigh our words, as it were, in just balances, in ten thousand talents of worldly talk he will scarcely find a hundred pence of spiritual words – or rather, I should say, not even ten farthings.",
+    "translation_digest": "a63b3d44149c6ab9e9caca7d30953640d1c8e4049507344dadba165d651024f3",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

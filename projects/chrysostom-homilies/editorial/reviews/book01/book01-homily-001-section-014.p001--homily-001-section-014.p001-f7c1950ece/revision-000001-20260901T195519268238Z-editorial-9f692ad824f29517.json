@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-9f692ad824f29517",
+  "revision_number": 1,
+  "created_at": "2026-09-01T19:55:19.268238Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-014.p001--homily-001-section-014.p001-f7c1950ece",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "14. And this is because the questions are many and frequent. See, for instance, at once in the beginning of his Gospel, how many difficulties might be raised one after the other. As first, wherefore the genealogy of Joseph is traced, who was not the father of Christ. Secondly, whence may it be made manifest that He derives His origin from David, while the forefathers of Mary, who bore Him, are not known, for the Virgin's genealogy is not traced? Thirdly, on what account Joseph's genealogy is traced, when he had nothing to do with the birth; while with regard to the Virgin, who was the very mother, it is not shown of what fathers, or grandfathers, or ancestors, she is sprung. And along with these things, this is also worth inquiry, wherefore it can be that, when tracing the genealogy through the men, he has mentioned women also; and why since he determined upon doing this, he yet did not mention them all, but passing over the more eminent, such as Sarah, Rebecca, and as many as are like them, he has brought forward only those famed for some bad thing; as, for instance, if any was a harlot, or an adulteress, or a mother by an unlawful marriage, if any was a stranger or barbarian. For he has made mention of the wife of Uriah, and of Tamar, and of Rahab, and of Ruth, of whom one was of a strange race, another a harlot, another was defiled by her near kinsman, and with him not in the form of marriage, but by a stolen intercourse, when she had put on herself the mask of a harlot; and touching the wife of Uriah no one is ignorant, by reason of the notoriety of the crime. And yet the evangelist has passed by all the rest, and inserted in the genealogy these alone. Whereas, if women were to be mentioned, all ought to be so; if not all but some, then those famed in the way of virtue, not for evil deeds. See you how much care is required of us straightway in the first beginning? and yet the beginning seems to be plainer than the rest; to many perhaps even superfluous, as being a mere numbering of names. After this, another point again is worth inquiry; wherefore he has omitted three kings.",
+    "final_draft_digest": "b826265c57a9e6c9d89898d792ea1ad3ee3650e9f5ecf5959f0066ed576bba65",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "46dc493f6bb29250c20dacadf0153a24d6320fa08bb6d8a50ac332d7dd48011c",
+    "final_artifact_id": "d967865b3a2226f692edc8619941a187701636dc3d39e38b6020bed590f80313"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "14. And this is because the questions are many and frequent. See, for instance, at once in the beginning of his Gospel, how many difficulties might be raised one after the other. As first, why the genealogy of Joseph is traced, who was not the father of Christ. Secondly, by what means it may be made manifest that He derives His origin from David, while the forefathers of Mary, who bore Him, are not known, for the Virgin's genealogy is not traced? Thirdly, on what account Joseph's genealogy is traced, when he had nothing to do with the birth; while with regard to the Virgin, who was the very mother, it is not shown of what fathers, or grandfathers, or ancestors, she is sprung. And along with these things, this is also worth inquiry, how it can be that, when tracing the genealogy through the men, he has mentioned women also; and why, since he determined upon doing this, he yet did not mention them all, but passing over the more eminent, such as Sarah, Rebecca, and as many as are like them, he has brought forward only those famed for some bad thing; as, for instance, if any was a harlot, or an adulteress, or a mother by an unlawful marriage, if any was a stranger or barbarian. For he has made mention of the wife of Uriah, and of Tamar, and of Rahab, and of Ruth, of whom one was of a strange race, another a harlot, another was defiled by her near kinsman, and with him not in the form of marriage, but by a stolen intercourse, when she had put on herself the mask of a harlot; and touching the wife of Uriah no one is ignorant, by reason of the notoriety of the crime. And yet the evangelist has passed by all the rest, and inserted in the genealogy these alone. Whereas, if women were to be mentioned, all ought to be so; if not all but some, then those famed in the way of virtue, not for evil deeds. See you how much care is required of us straightway in the first beginning? and yet the beginning seems to be plainer than the rest; to many perhaps even superfluous, as being a mere numbering of names. After this, another point again is worth inquiry: why he has omitted three kings.",
+    "translation_digest": "cdb19c945451ddd457d5b96428879aed73c6b77303b51416ae459bd75aea6468",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

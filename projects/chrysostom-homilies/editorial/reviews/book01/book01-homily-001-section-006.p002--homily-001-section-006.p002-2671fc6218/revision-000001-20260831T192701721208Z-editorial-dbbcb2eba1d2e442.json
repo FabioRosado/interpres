@@ -1,0 +1,63 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-dbbcb2eba1d2e442",
+  "revision_number": 1,
+  "created_at": "2026-08-31T19:27:01.720700Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-006.p002--homily-001-section-006.p002-2671fc6218",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "corrected",
+    "final_draft": "For this reason they have both treated of many things in common, and each of them has also received and declared something of his own; that, on the one hand, he might not seem superfluous, and cast on the heap to no purpose; on the other, he might make our test of the truth of their affirmations perfect.",
+    "final_draft_digest": "cec1d8fde8a8b914add144a14dbf4b1886c455309c03f07389dc963204cda230",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "9bf136f688db979f4b178c9e3690f8d118c6113206474d1569e0c98ea26ecc42",
+    "final_artifact_id": "1e06199a2b891478ebbe01129dbe053cdaa19c8418ceeea4128d4f6b3a94fe71"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "For this reason they have both treated of many things in common, and each of them has also received and declared something of his own; that, on the one hand, he might not seem superfluous, and cast on the heap to no purpose; on the other, he might make our test of the truth of their affirmations perfect.",
+    "translation_digest": "cec1d8fde8a8b914add144a14dbf4b1886c455309c03f07389dc963204cda230",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": [
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-8209322edc8c",
+        "origin": "prosecutor",
+        "type": "archaic_residue",
+        "source_unit_ids": [],
+        "latin": "For this cause",
+        "outcome": "resolved",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-156ac219a998",
+        "origin": "prosecutor",
+        "type": "lexical",
+        "source_unit_ids": [],
+        "latin": "For this reason",
+        "outcome": "accepted_as_is",
+        "note": "for this reason is correct",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "adjudicator:adjudicator-finding-90bc79a47fba",
+        "origin": "adjudicator",
+        "type": "archaic_residue",
+        "source_unit_ids": [],
+        "latin": "For this reason",
+        "outcome": "deferred",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      }
+    ]
+  }
+}

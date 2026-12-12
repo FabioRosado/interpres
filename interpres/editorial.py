@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import threading
+import uuid
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -76,6 +77,7 @@ def _summary(revision: dict[str, Any]) -> dict[str, Any]:
     return {
         "revision_id": revision.get("revision_id"),
         "revision_number": revision.get("revision_number"),
+        "parent_revision_ids": _parent_revision_ids(revision),
         "created_at": revision.get("created_at"),
         "state": editorial.get("state"),
         "translation_digest": editorial.get("translation_digest"),
@@ -89,6 +91,71 @@ def _summary(revision: dict[str, Any]) -> dict[str, Any]:
             "final_draft_digest"
         ),
     }
+
+
+def _parent_revision_ids(revision: dict[str, Any]) -> list[str]:
+    parents = revision.get("parent_revision_ids")
+    if isinstance(parents, list):
+        return list(dict.fromkeys(str(item) for item in parents if item))
+    legacy = revision.get("base_revision_id")
+    return [str(legacy)] if legacy else []
+
+
+def _causal_heads(revisions: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+    values = list(revisions)
+    referenced = {
+        parent
+        for revision in values
+        for parent in _parent_revision_ids(revision)
+    }
+    return sorted(
+        [
+            revision
+            for revision in values
+            if str(revision.get("revision_id") or "") not in referenced
+        ],
+        key=lambda item: str(item.get("revision_id") or ""),
+    )
+
+
+def _deduplicate_revisions(
+    revisions: Iterable[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    by_id: dict[str, tuple[str, dict[str, Any]]] = {}
+    for revision in revisions:
+        revision_id = str(revision.get("revision_id") or "")
+        digest = canonical_digest(revision)
+        previous = by_id.get(revision_id)
+        if previous is not None and previous[0] != digest:
+            raise EditorialRevisionError(
+                f"Editorial revision {revision_id!r} has conflicting content"
+            )
+        by_id[revision_id] = (digest, revision)
+    return [item[1] for item in by_id.values()]
+
+
+def _validate_import_revision(
+    raw: dict[str, Any],
+) -> tuple[dict[str, Any], int, str, str, int]:
+    if raw.get("schema_version") != EDITORIAL_REVISION_SCHEMA_VERSION:
+        raise EditorialRevisionError("unsupported revision schema")
+    try:
+        revision_book = int(raw.get("book"))
+        chunk_id = _safe_chunk_id(str(raw.get("chunk_id") or ""))
+        revision_id = str(raw.get("revision_id") or "")
+        revision_number = int(raw.get("revision_number", 0))
+        created_at = str(raw.get("created_at") or "")
+    except (TypeError, ValueError) as exc:
+        raise EditorialRevisionError("invalid revision record") from exc
+    if (
+        not revision_id.startswith("editorial-")
+        or revision_number < 1
+        or not created_at
+        or not isinstance(raw.get("machine"), dict)
+        or not isinstance(raw.get("editorial"), dict)
+    ):
+        raise EditorialRevisionError("invalid revision record")
+    return raw, revision_book, chunk_id, revision_id, revision_number
 
 
 def _annotation_span_status(annotation: dict[str, Any], translation: str) -> str:
@@ -242,7 +309,7 @@ class EditorialRevisionStore:
             and int(value.get("book", -1)) == int(book)
         ]
         return sorted(
-            values,
+            _deduplicate_revisions(values),
             key=lambda item: (
                 int(item.get("revision_number", 0)),
                 str(item.get("created_at", "")),
@@ -271,7 +338,7 @@ class EditorialRevisionStore:
                 continue
             values.append(revision)
         return sorted(
-            values,
+            _deduplicate_revisions(values),
             key=lambda item: (
                 int(item.get("book", 0)),
                 str(item.get("chunk_id", "")),
@@ -305,43 +372,73 @@ class EditorialRevisionStore:
         revisions = package.get("revisions")
         if not isinstance(revisions, list) or len(revisions) > 10_000:
             raise EditorialRevisionError("Import revisions must be a bounded list")
-        imported = 0
+        selected: list[dict[str, Any]] = []
         skipped = 0
         errors: list[dict[str, Any]] = []
-        with self._lock:
-            existing_ids = {
-                str(item.get("revision_id"))
-                for item in self.all_revisions(book=book)
-                if item.get("revision_id")
-            }
-            for index, raw in enumerate(revisions):
-                if not isinstance(raw, dict):
-                    errors.append({"index": index, "message": "revision must be an object"})
-                    continue
-                if raw.get("schema_version") != EDITORIAL_REVISION_SCHEMA_VERSION:
-                    errors.append({"index": index, "message": "unsupported revision schema"})
-                    continue
+        for index, raw in enumerate(revisions):
+            if not isinstance(raw, dict):
+                errors.append({"index": index, "message": "revision must be an object"})
+                continue
+            try:
+                validated = _validate_import_revision(raw)
+            except EditorialRevisionError as exc:
+                errors.append({"index": index, "message": str(exc)})
+                continue
+            if book is not None:
                 try:
-                    revision_book = int(raw.get("book"))
-                    if book is not None and revision_book != int(book):
+                    if validated[1] != int(book):
                         skipped += 1
                         continue
-                    chunk_id = _safe_chunk_id(str(raw.get("chunk_id") or ""))
-                    revision_id = str(raw.get("revision_id") or "")
-                    revision_number = int(raw.get("revision_number", 0))
-                    created_at = str(raw.get("created_at") or "")
-                    if (
-                        not revision_id.startswith("editorial-")
-                        or revision_number < 1
-                        or not created_at
-                        or not isinstance(raw.get("machine"), dict)
-                        or not isinstance(raw.get("editorial"), dict)
-                    ):
-                        raise EditorialRevisionError("invalid revision record")
-                except (TypeError, ValueError, EditorialRevisionError) as exc:
-                    errors.append({"index": index, "message": str(exc)})
-                    continue
-                if revision_id in existing_ids:
+                except (TypeError, ValueError):
+                    pass
+            selected.append(raw)
+        result = self.import_revisions(selected)
+        return {
+            **result,
+            "skipped": result["skipped"] + skipped,
+            "errors": errors,
+            "revision_count": len(revisions),
+        }
+
+    def import_revisions(self, revisions: list[dict[str, Any]]) -> dict[str, Any]:
+        """Materialize append-only records after validating the whole batch."""
+
+        if len(revisions) > 10_000:
+            raise EditorialRevisionError("Import revisions must be a bounded list")
+        validated: list[tuple[dict[str, Any], int, str, str, int]] = []
+        incoming: dict[str, str] = {}
+        for raw in revisions:
+            if not isinstance(raw, dict):
+                raise EditorialRevisionError("revision must be an object")
+            validated_revision = _validate_import_revision(raw)
+            _, revision_book, chunk_id, revision_id, revision_number = (
+                validated_revision
+            )
+            digest = canonical_digest(raw)
+            if revision_id in incoming and incoming[revision_id] != digest:
+                raise EditorialRevisionError(
+                    f"Editorial revision {revision_id!r} has conflicting content"
+                )
+            incoming[revision_id] = digest
+            validated.append(
+                (raw, revision_book, chunk_id, revision_id, revision_number)
+            )
+
+        with self._lock:
+            existing = {
+                str(item.get("revision_id")): canonical_digest(item)
+                for item in self.all_revisions()
+                if item.get("revision_id")
+            }
+            for revision_id, digest in incoming.items():
+                if revision_id in existing and existing[revision_id] != digest:
+                    raise EditorialRevisionError(
+                        f"Editorial revision {revision_id!r} has conflicting content"
+                    )
+            imported = 0
+            skipped = 0
+            for raw, revision_book, chunk_id, revision_id, revision_number in validated:
+                if revision_id in existing:
                     skipped += 1
                     continue
                 directory = self.chunk_path(revision_book, chunk_id)
@@ -350,25 +447,24 @@ class EditorialRevisionStore:
                 path = directory / (
                     f"revision-{revision_number:06d}-{stamp}-{revision_id}.json"
                 )
-                try:
-                    with path.open("x", encoding="utf-8", newline="\n") as handle:
-                        json.dump(raw, handle, ensure_ascii=False, indent=2)
-                        handle.write("\n")
-                except FileExistsError:
-                    skipped += 1
-                    continue
-                existing_ids.add(revision_id)
+                with path.open("x", encoding="utf-8", newline="\n") as handle:
+                    json.dump(raw, handle, ensure_ascii=False, indent=2)
+                    handle.write("\n")
+                existing[revision_id] = incoming[revision_id]
                 imported += 1
         return {
             "imported": imported,
             "skipped": skipped,
-            "errors": errors,
+            "errors": [],
             "revision_count": len(revisions),
         }
 
     def latest(self, book: int, chunk_id: str) -> dict[str, Any] | None:
-        values = self.revisions(book, chunk_id)
-        return values[-1] if values else None
+        heads = self.heads(book, chunk_id)
+        return heads[0] if len(heads) == 1 else None
+
+    def heads(self, book: int, chunk_id: str) -> list[dict[str, Any]]:
+        return _causal_heads(self.revisions(book, chunk_id))
 
     def state(
         self,
@@ -378,12 +474,16 @@ class EditorialRevisionStore:
         machine_final_digest: str | None,
     ) -> dict[str, Any]:
         values = self.revisions(book, chunk_id)
-        latest = _resolved_revision(values[-1]) if values else None
+        heads = self.heads(book, chunk_id)
+        latest = _resolved_revision(heads[0]) if len(heads) == 1 else None
         return {
             "schema_version": EDITORIAL_REVISION_SCHEMA_VERSION,
             "storage_mode": "append_only_files",
             "machine_artifacts_immutable": True,
             "latest": latest,
+            "heads": [_resolved_revision(item) for item in heads],
+            "head_revision_ids": [item.get("revision_id") for item in heads],
+            "has_conflict": len(heads) > 1,
             "history": [_summary(item) for item in reversed(values)],
             "revision_count": len(values),
             "based_on_current_machine_final": bool(
@@ -486,32 +586,40 @@ class EditorialRevisionStore:
             )
 
         with self._lock:
-            previous = self.latest(book, chunk_id)
-            expected_base = previous.get("revision_id") if previous else None
+            heads = self.heads(book, chunk_id)
+            expected_parent_ids = sorted(
+                str(item.get("revision_id")) for item in heads if item.get("revision_id")
+            )
             supplied_base = payload.get("base_revision_id")
-            if supplied_base != expected_base:
-                raise EditorialRevisionConflict(
-                    "A newer editorial revision exists; reload before saving"
+            raw_parents = payload.get("parent_revision_ids")
+            if raw_parents is None:
+                supplied_parent_ids = [str(supplied_base)] if supplied_base else []
+            elif (
+                isinstance(raw_parents, list)
+                and len(raw_parents) <= 20
+                and all(isinstance(item, str) and item for item in raw_parents)
+            ):
+                supplied_parent_ids = sorted(set(raw_parents))
+            else:
+                raise EditorialRevisionError(
+                    "parent_revision_ids must be a bounded list of revision IDs"
                 )
-            revision_number = int(previous.get("revision_number", 0)) + 1 if previous else 1
+            if supplied_parent_ids != expected_parent_ids:
+                raise EditorialRevisionConflict(
+                    "Editorial heads changed; reload before saving or reconcile all heads"
+                )
+            revision_number = (
+                max(int(item.get("revision_number", 0)) for item in heads) + 1
+                if heads
+                else 1
+            )
             created_at = utc_now()
             annotations = _validate_annotations(
                 payload.get("annotations", []),
                 translation=translation,
                 created_at=created_at,
             )
-            identity = {
-                "book": int(book),
-                "chunk_id": chunk_id,
-                "revision_number": revision_number,
-                "created_at": created_at,
-                "base_revision_id": supplied_base,
-                "translation_digest": text_digest(translation),
-                "content_format": content_format,
-                "annotations": annotations,
-                "resolutions": resolutions,
-            }
-            revision_id = f"editorial-{canonical_digest(identity)[:16]}"
+            revision_id = f"editorial-{uuid.uuid4()}"
             revision = {
                 "schema_version": EDITORIAL_REVISION_SCHEMA_VERSION,
                 "revision_id": revision_id,
@@ -519,7 +627,11 @@ class EditorialRevisionStore:
                 "created_at": created_at,
                 "book": int(book),
                 "chunk_id": chunk_id,
-                "base_revision_id": supplied_base,
+                # Kept for older clients when there is exactly one parent.
+                "base_revision_id": (
+                    supplied_parent_ids[0] if len(supplied_parent_ids) == 1 else None
+                ),
+                "parent_revision_ids": supplied_parent_ids,
                 "machine": {
                     **machine,
                     "immutable": True,
@@ -553,10 +665,19 @@ class EditorialMemoryIndex:
         latest_by_issue: dict[tuple[int, str, str], dict[str, Any]] = {}
         if not self.root.exists():
             return []
-        for path in sorted(self.root.glob("book*/**/revision-*.json")):
-            revision = _read_revision(path)
-            if not revision:
+        grouped: dict[tuple[int, str], list[dict[str, Any]]] = {}
+        for revision in EditorialRevisionStore(self.root).all_revisions():
+            try:
+                key = (int(revision.get("book")), str(revision.get("chunk_id") or ""))
+            except (TypeError, ValueError):
                 continue
+            grouped.setdefault(key, []).append(revision)
+        revisions = [
+            heads[0]
+            for values in grouped.values()
+            if len(heads := _causal_heads(values)) == 1
+        ]
+        for revision in revisions:
             editorial = revision.get("editorial", {})
             if editorial.get("state") != "approved":
                 continue

@@ -27,6 +27,18 @@ def _json(value: Any) -> None:
     print(json.dumps(value, ensure_ascii=False, indent=2, default=str))
 
 
+def _publish_review_artifacts(
+    config: PipelineConfig, *, book: int, profile: str
+) -> None:
+    """Opportunistically publish newly completed review bundles after generation."""
+
+    if not config.sync["enabled"]:
+        return
+    from .review import ReviewRepository
+
+    ReviewRepository(config, book=book, profile=profile).sync_now()
+
+
 def _format_duration(milliseconds: Any) -> str:
     try:
         value = int(milliseconds)
@@ -603,6 +615,9 @@ def main(argv: list[str] | None = None) -> int:
             summary = {key: value for key, value in result.items() if key != "records"}
             overall.append(summary)
             _json(summary)
+        _publish_review_artifacts(
+            config, book=args.book, profile=args.profile
+        )
         return 1 if any(item["status"] == "incomplete" for item in overall) else 0
     if args.command == "refinalize":
         chunks = _select_chunks(load_chunks(config, args.book), args)
@@ -617,6 +632,9 @@ def main(argv: list[str] | None = None) -> int:
             result = pipeline.refinalize_chunk(chunk, force=args.force)
             results.append(result)
             _json(result)
+        _publish_review_artifacts(
+            config, book=args.book, profile=args.profile
+        )
         return 0
     if args.command == "validate-witnesses":
         chunks = _select_chunks(load_chunks(config, args.book), args)
@@ -675,6 +693,9 @@ def main(argv: list[str] | None = None) -> int:
             summary = {key: value for key, value in result.items() if key != "records"}
             overall.append(summary)
             _json(summary)
+        _publish_review_artifacts(
+            config, book=args.book, profile=args.profile
+        )
         return 1 if any(item["status"] == "incomplete" for item in overall) else 0
     if args.command == "benchmark-witness":
         chunks = _select_chunks(load_chunks(config, args.book), args)

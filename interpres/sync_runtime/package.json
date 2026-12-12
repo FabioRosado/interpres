@@ -1,0 +1,21 @@
+{
+  "name": "interpres-automerge-sync-runtime",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "server": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@automerge/automerge": "3.4.1",
+    "@automerge/automerge-repo": "2.4.0",
+    "@automerge/automerge-repo-network-websocket": "2.4.0",
+    "@automerge/automerge-repo-storage-nodefs": "2.4.0",
+    "ws": "8.21.3"
+  },
+  "overrides": {
+    "uuid": "11.1.1"
+  }
+}

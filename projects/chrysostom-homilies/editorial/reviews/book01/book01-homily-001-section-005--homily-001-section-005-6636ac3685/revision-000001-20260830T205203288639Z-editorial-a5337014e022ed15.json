@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-a5337014e022ed15",
+  "revision_number": 1,
+  "created_at": "2026-08-30T20:52:03.287632Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-005--homily-001-section-005-6636ac3685",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "5. And why could it have been that, when there were so many disciples, only two wrote from among the apostles, and two from among their followers? (For one who was a disciple of Paul, and another of Peter, together with Matthew and John, wrote the Gospels.) It was because they did nothing for vainglory, but all things for use. “What then? Was not one evangelist sufficient to tell all?” One indeed was sufficient; but if there be four that write, not at the same times, nor in the same places, neither after having met together and conversed with one another, and then they speak all things as it were out of one mouth, this becomes a very great demonstration of the truth.",
+    "final_draft_digest": "91953131c06cd8fa1457f7434668ddfaeae4e55bc580abf85176166a63eaa88f",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "c127947f1441c52e31a21380888148bf46e6d0fea4d3bfe1118c182f4ace2779",
+    "final_artifact_id": "0b839712f64c828827f41b35205ca56037f6819880280715fe42a2171a140cb9"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "5. And why could it have been that, when there were so many disciples, only two wrote from among the apostles, and two from among their followers? (For one who was a disciple of Paul, and another of Peter, together with Matthew and John, wrote the Gospels.) It was because they did nothing for vainglory, but all things for use. “What then? Was not one evangelist sufficient to tell all?” One indeed was sufficient; but if there are four who write, not at the same time, nor in the same places, neither after having met together and conversed with one another, and then they speak all things as it were out of one mouth, this becomes a very great demonstration of the truth.",
+    "translation_digest": "4271b61ff4a138d6878076da877f886fa6bd473b9b706448aa60d98500a0b0a6",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

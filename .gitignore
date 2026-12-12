@@ -39,3 +39,6 @@ dependencies/
 # projects/ contains configuration, challenges, and editorial data
 
 node_modules/
+
+# Durable per-device local-first state (never source-controlled)
+.interpres/
