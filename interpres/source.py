@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import xml.etree.ElementTree as ET
 from collections import defaultdict, deque
 from collections.abc import Iterable
 from pathlib import Path
@@ -346,6 +347,139 @@ def parse_source(
         "unmatched_footnote_definitions": {
             marker: list(values) for marker, values in footnotes.items() if values
         },
+    }
+
+
+CTS_TEI_NAMESPACE = "{http://www.tei-c.org/ns/1.0}"
+
+
+def parse_csel_cts_source(
+    source_text: str,
+    *,
+    book: int,
+    metadata: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Parse the CSEL-dev EpiDoc/CTS TEI structure into chapter-section units.
+
+    The CTS hierarchy is book → chapter → section. Section boundaries are
+    stable identifiers in this witness and avoid flattening Book VI into one
+    oversized source unit. Apparatus notes are excluded from running text.
+    """
+    try:
+        root = ET.fromstring(source_text)
+    except ET.ParseError as error:
+        raise SourceParseError(f"Invalid CSEL CTS TEI XML: {error}") from error
+
+    edition = root.find(f"{CTS_TEI_NAMESPACE}text/{CTS_TEI_NAMESPACE}body/{CTS_TEI_NAMESPACE}div[@type='edition']")
+    if edition is None:
+        raise SourceParseError("Could not find the CTS TEI edition division")
+    book_division = next(
+        (
+            child
+            for child in edition.findall(f"{CTS_TEI_NAMESPACE}div")
+            if child.get("type") == "textpart"
+            and child.get("subtype") == "book"
+            and child.get("n") == str(book)
+        ),
+        None,
+    )
+    if book_division is None:
+        raise SourceParseError(f"Could not find CSEL CTS book {book}")
+
+    def running_text(element: ET.Element) -> str:
+        fragments: list[str] = []
+
+        def visit(node: ET.Element) -> None:
+            if node.text:
+                fragments.append(node.text)
+            for child in node:
+                local_name = child.tag.removeprefix(CTS_TEI_NAMESPACE)
+                if local_name == "note":
+                    if child.tail:
+                        fragments.append(child.tail)
+                    continue
+                if local_name == "lb" and child.get("break") != "no":
+                    fragments.append(" ")
+                else:
+                    visit(child)
+                if child.tail:
+                    fragments.append(child.tail)
+
+        visit(element)
+        text = re.sub(r"\s+", " ", "".join(fragments)).strip()
+        return re.sub(r"\s+([,.;:!?])", r"\1", text)
+
+    units: list[dict[str, Any]] = []
+    clean_parts: list[str] = []
+    clean_offset = 0
+    chapters = [
+        child
+        for child in book_division.findall(f"{CTS_TEI_NAMESPACE}div")
+        if child.get("type") == "textpart" and child.get("subtype") == "chapter"
+    ]
+    for chapter in chapters:
+        chapter_number = chapter.get("n")
+        if not chapter_number:
+            raise SourceParseError("CSEL CTS chapter is missing its numbered identifier")
+        sections = [
+            child
+            for child in chapter.findall(f"{CTS_TEI_NAMESPACE}div")
+            if child.get("type") == "textpart" and child.get("subtype") == "section"
+        ]
+        if not sections:
+            raise SourceParseError(f"CSEL CTS chapter {chapter_number} has no sections")
+        for section in sections:
+            section_number = section.get("n")
+            if not section_number:
+                raise SourceParseError(
+                    f"CSEL CTS chapter {chapter_number} has an unnumbered section"
+                )
+            text = running_text(section)
+            if not text:
+                raise SourceParseError(
+                    f"CSEL CTS chapter {chapter_number}, section {section_number} is empty"
+                )
+            if clean_parts:
+                clean_offset += 2
+            start = clean_offset
+            clean_parts.append(text)
+            clean_offset += len(text)
+            unit_id = (
+                f"book{book:02d}-chapter-{int(chapter_number):03d}"
+                f"-section-{int(section_number):03d}"
+            )
+            units.append(
+                {
+                    "source_unit_id": unit_id,
+                    "canonical_parent_id": unit_id,
+                    "book": book,
+                    "page": None,
+                    "chapter_number": int(chapter_number),
+                    "section_number": int(section_number),
+                    "citation": f"{book}.{chapter_number}.{section_number}",
+                    "clean_start": start,
+                    "clean_end": clean_offset,
+                    "text": text,
+                    "fingerprint": _sha256_text(text),
+                    "annotation_ids": [],
+                }
+            )
+
+    if not chapters:
+        raise SourceParseError(f"CSEL CTS book {book} contains no numbered chapters")
+    clean_text = "\n\n".join(clean_parts)
+    return {
+        "schema_version": 1,
+        "book": book,
+        "heading": f"Book {book}",
+        "metadata": dict(metadata or {}),
+        "source_fingerprint": _sha256_text(source_text),
+        "clean_fingerprint": _sha256_text(clean_text),
+        "text": clean_text,
+        "source_units": units,
+        "page_markers": [],
+        "annotations": [],
+        "unmatched_footnote_definitions": {},
     }
 
 
@@ -1000,6 +1134,12 @@ def make_chunks(parsed: dict[str, Any], chunking: dict[str, Any]) -> list[dict[s
 
 def parse_configured_source(config: PipelineConfig, book: int) -> dict[str, Any]:
     source_path = config.source_path(book)
+    if config.source_format == "csel_cts_tei" and not source_path.is_file():
+        acquisition_url = config.section("source").get("metadata", {}).get("source_url")
+        instruction = f" Obtain the source from {acquisition_url}." if acquisition_url else ""
+        raise SourceParseError(
+            f"CSEL source file not found: {source_path}.{instruction}"
+        )
     if config.source_format == "homily_directory":
         source = config.section("source")
         raw_notes_path = source.get("notes_path")
@@ -1013,7 +1153,14 @@ def parse_configured_source(config: PipelineConfig, book: int) -> dict[str, Any]
             metadata=source.get("metadata", {}),
             notes_path=notes_path,
         )
-    parser = parse_homily_source if config.source_format == "homily_markdown" else parse_source
+    parsers = {
+        "homily_markdown": parse_homily_source,
+        "csel_cts_tei": parse_csel_cts_source,
+        "corpus-corporum": parse_source,
+    }
+    parser = parsers.get(config.source_format)
+    if parser is None:
+        raise SourceParseError(f"Unsupported source format: {config.source_format}")
     return parser(
         source_path.read_text(encoding="utf-8"),
         book=book,

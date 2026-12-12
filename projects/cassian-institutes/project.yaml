@@ -1,0 +1,19 @@
+project:
+  name: cassian-institutes
+  description: "John Cassian's De institutis coenobiorum, Book VI"
+  author: "Ioannes Cassianus"
+  work: "De institutis coenobiorum"
+  book: 6
+  source_edition: "Michael Petschenig (ed.), CSEL 17, Vienna: C. Gerold, 1888"
+  digital_witness: "Open Greek and Latin csel-dev CTS XML, urn:cts:latinLit:stoa0076c.stoa002.opp-lat2"
+  source_format: csel_cts_tei
+  source_path: book6.xml
+  source_license: "CC BY-SA 4.0 (digital witness)"
+  source_retrieval_revision: "2813e3a52b4206df0324299e5110e5bd0d95cee4"
+  source_status: "User obtains source locally; not committed"
+  english_reference: "Boniface Ramsey, trans. and annot., John Cassian: The Institutes (Ancient Christian Writers 58, 2000)"
+  english_reference_status: "Complete published translation includes Book VI; access and reproduction rights must be established by the human reviewer. No translation text is bundled or scored automatically."
+  terminology_status: "No reviewed Cassian-specific glossary included"
+  languages:
+    source: la
+    target: en

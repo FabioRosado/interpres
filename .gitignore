@@ -42,3 +42,7 @@ node_modules/
 
 # Durable per-device local-first state (never source-controlled)
 .interpres/
+# Local Python virtual environment
+.venv/
+# Third-party Cassian Latin source (user obtains under CC BY-SA 4.0)
+projects/cassian-institutes/book6.xml

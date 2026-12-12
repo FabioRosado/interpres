@@ -2,7 +2,12 @@ from __future__ import annotations
 
 import unittest
 
-from interpres.source import make_chunks, parse_source
+from interpres.source import (
+    SourceParseError,
+    make_chunks,
+    parse_csel_cts_source,
+    parse_source,
+)
 
 FIXTURE = """Download header
 LIBER PRIMUS.
@@ -110,6 +115,55 @@ class SourceParserTest(unittest.TestCase):
         self.assertGreater(len(chunks), 1)
         self.assertTrue(all(chunk["target_latin"].endswith(".") for chunk in chunks))
         self.assertTrue(all(".p" in chunk["source"]["source_unit_ids"][0] for chunk in chunks))
+
+
+class CselCtsSourceParserTest(unittest.TestCase):
+    FIXTURE = """<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+  <div type="edition">
+    <div n="5" subtype="book" type="textpart"><div n="1" subtype="chapter" type="textpart">
+      <div n="1" subtype="section" type="textpart"><p>Wrong book must not be read.</p></div>
+    </div></div>
+    <div n="6" subtype="book" type="textpart">
+      <div n="1" subtype="chapter" type="textpart">
+        <div n="1" subtype="section" type="textpart"><p>Prima <lb/> sententia <hi>fidelis</hi> est.<note>apparatus text</note></p></div>
+        <div n="2" subtype="section" type="textpart"><p>Secunda sententia manet.</p></div>
+      </div>
+      <div n="2" subtype="chapter" type="textpart">
+        <div n="1" subtype="section" type="textpart"><p>Tertia sententia manet.</p></div>
+      </div>
+    </div>
+  </div>
+</body></text></TEI>"""
+
+    def test_extracts_ordered_sections_only_from_requested_book(self):
+        parsed = parse_csel_cts_source(self.FIXTURE, book=6)
+
+        self.assertEqual(
+            [unit["citation"] for unit in parsed["source_units"]],
+            ["6.1.1", "6.1.2", "6.2.1"],
+        )
+        self.assertEqual(parsed["source_units"][0]["source_unit_id"], "book06-chapter-001-section-001")
+        self.assertEqual(
+            parsed["text"],
+            "Prima sententia fidelis est.\n\nSecunda sententia manet.\n\nTertia sententia manet.",
+        )
+        self.assertNotIn("apparatus text", parsed["text"])
+        self.assertNotIn("Wrong book", parsed["text"])
+
+    def test_rejects_malformed_xml_and_missing_book(self):
+        with self.assertRaisesRegex(SourceParseError, "Invalid CSEL CTS TEI XML"):
+            parse_csel_cts_source("<broken", book=6)
+        with self.assertRaisesRegex(SourceParseError, "Could not find CSEL CTS book 7"):
+            parse_csel_cts_source(self.FIXTURE, book=7)
+
+    def test_rejects_empty_section_instead_of_silently_dropping_it(self):
+        xml = self.FIXTURE.replace(
+            "Prima <lb/> sententia <hi>fidelis</hi> est.<note>apparatus text</note>",
+            "<note>apparatus only</note>",
+        )
+        with self.assertRaisesRegex(SourceParseError, "section 1 is empty"):
+            parse_csel_cts_source(xml, book=6)
 
 
 if __name__ == "__main__":

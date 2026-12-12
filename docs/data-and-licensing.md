@@ -8,6 +8,7 @@ This document records the provenance, copyright status, and redistribution polic
 |-------|--------|---------------------|------------------|-------------------|
 | Interpres source code | This repository | MIT | Yes | Yes |
 | Jerome Book I source | Corpus Corporum (mlat.uzh.ch) | Unknown digital edition license | **No** | No |
+| Cassian Book VI source | Open Greek and Latin csel-dev CTS/EpiDoc, based on Petschenig CSEL 17 (1888) | CC BY-SA 4.0 (digital witness) | Yes under license terms | No; user obtains locally |
 | Clementine Vulgate | vul-complete (GitHub) | Public domain text, MIT tooling | Text: yes; tooling: MIT | No (user obtains) |
 | CPDV | Following Imperfectly | Permission granted by owner | **With attribution** | No (user obtains) |
 | Whitaker's Words | blagae/whitakers_words | MIT | Yes | No (git dependency) |
@@ -22,6 +23,12 @@ This document records the provenance, copyright status, and redistribution polic
 The Latin text of Jerome's *Commentaria in Ezechielem* is in the public domain as a classical text. However, the specific digital transcription in Corpus Corporum may have its own licensing terms. We have not confirmed that redistribution is permitted.
 
 **Policy**: Do not commit corpus files. Users download from [Corpus Corporum](https://mlat.uzh.ch/browser/cps_2.HieStr.CoInEz) and place the file locally. The `scripts/bootstrap-jerome.py` script documents the acquisition steps.
+
+### Cassian / CSEL 17 digital witness
+
+The Cassian *Institutes*, Book VI project uses the Open Greek and Latin CTS/EpiDoc digital witness for Michael Petschenig's CSEL 17 edition (1888), pinned to csel-dev revision `2813e3a52b4206df0324299e5110e5bd0d95cee4`. The digital text is licensed CC BY-SA 4.0. Its source page describes it as OCR corrected by machine; it is not a fresh collation against the printed edition. The public-domain status of the 1888 print edition does not remove the digital witness's license obligations.
+
+**Policy**: Do not commit `projects/cassian-institutes/book6.xml`. Users obtain the pinned XML from the source URL and keep attribution/share-alike terms with any redistribution. Acquisition and processing instructions are in [the Cassian project README](../projects/cassian-institutes/README.md).
 
 ### Clementine Vulgate
 
