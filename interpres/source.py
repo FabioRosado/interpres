@@ -428,6 +428,44 @@ def parse_csel_cts_source(
         ]
         if not sections:
             raise SourceParseError(f"CSEL CTS chapter {chapter_number} has no sections")
+        chapter_number_int = int(chapter_number)
+
+        # CTS/EpiDoc may place chapter-opening prose directly in the chapter
+        # division before its numbered section divisions. Keep it as a
+        # separately traceable source unit while preserving its source order.
+        introduction_fragments: list[str] = [chapter.text or ""]
+        for child in chapter:
+            if child in sections:
+                break
+            introduction_fragments.append(running_text(child))
+            if child.tail:
+                introduction_fragments.append(child.tail)
+        introduction = re.sub(r"\s+", " ", "".join(introduction_fragments)).strip()
+        introduction = re.sub(r"\s+([,.;:!?])", r"\1", introduction)
+        if introduction:
+            if clean_parts:
+                clean_offset += 2
+            start = clean_offset
+            clean_parts.append(introduction)
+            clean_offset += len(introduction)
+            unit_id = f"book{book:02d}-chapter-{chapter_number_int:03d}-introduction"
+            units.append(
+                {
+                    "source_unit_id": unit_id,
+                    "canonical_parent_id": unit_id,
+                    "book": book,
+                    "page": None,
+                    "chapter_number": chapter_number_int,
+                    "section_number": None,
+                    "unit_type": "chapter_introduction",
+                    "citation": f"{book}.{chapter_number}.introduction",
+                    "clean_start": start,
+                    "clean_end": clean_offset,
+                    "text": introduction,
+                    "fingerprint": _sha256_text(introduction),
+                    "annotation_ids": [],
+                }
+            )
         for section in sections:
             section_number = section.get("n")
             if not section_number:
@@ -454,7 +492,7 @@ def parse_csel_cts_source(
                     "canonical_parent_id": unit_id,
                     "book": book,
                     "page": None,
-                    "chapter_number": int(chapter_number),
+                    "chapter_number": chapter_number_int,
                     "section_number": int(section_number),
                     "citation": f"{book}.{chapter_number}.{section_number}",
                     "clean_start": start,
@@ -924,6 +962,7 @@ def make_chunks(parsed: dict[str, Any], chunking: dict[str, Any]) -> list[dict[s
     max_chars = int(chunking.get("max_chars", 6500))
     context_units = int(chunking.get("context_units", 1))
     context_max = int(chunking.get("context_max_chars", 1800))
+    group_by_chapter = bool(chunking.get("group_by_chapter", False))
     if not (1 <= minimum <= target <= maximum):
         raise ValueError("chunking must satisfy 1 <= min <= target <= max")
 
@@ -932,9 +971,16 @@ def make_chunks(parsed: dict[str, Any], chunking: dict[str, Any]) -> list[dict[s
     chunks: list[dict[str, Any]] = []
     cursor = 0
     while cursor < len(units):
+        boundary_chapter = units[cursor].get("chapter_number") if group_by_chapter else None
         boundary_homily = units[cursor].get("homily_number")
         group_end = cursor + 1
-        if boundary_homily is None:
+        if group_by_chapter and boundary_chapter is not None:
+            while (
+                group_end < len(units)
+                and units[group_end].get("chapter_number") == boundary_chapter
+            ):
+                group_end += 1
+        elif boundary_homily is None:
             group_end = len(units)
         else:
             while (
@@ -943,7 +989,16 @@ def make_chunks(parsed: dict[str, Any], chunking: dict[str, Any]) -> list[dict[s
             ):
                 group_end += 1
         remaining = group_end - cursor
-        if remaining <= maximum:
+        if group_by_chapter and boundary_chapter is not None:
+            # Chapter grouping ignores the ordinary unit-count target: a
+            # chapter stays whole unless its source span exceeds the safety cap.
+            count = 1
+            while cursor + count < group_end:
+                span_chars = units[cursor + count]["clean_end"] - units[cursor]["clean_start"]
+                if span_chars > max_chars:
+                    break
+                count += 1
+        elif remaining <= maximum:
             count = remaining
         else:
             choices = list(range(minimum, maximum + 1))
@@ -976,6 +1031,9 @@ def make_chunks(parsed: dict[str, Any], chunking: dict[str, Any]) -> list[dict[s
 
         before_units = units[max(0, cursor - context_units) : cursor]
         after_units = units[cursor + count : cursor + count + context_units]
+        if group_by_chapter and boundary_chapter is not None:
+            before_units = [unit for unit in before_units if unit.get("chapter_number") == boundary_chapter]
+            after_units = [unit for unit in after_units if unit.get("chapter_number") == boundary_chapter]
         before = "\n\n".join(unit["text"] for unit in before_units)
         after = "\n\n".join(unit["text"] for unit in after_units)
         context_before = _context_text(before, context_max, before=True) if before else ""
@@ -1019,6 +1077,7 @@ def make_chunks(parsed: dict[str, Any], chunking: dict[str, Any]) -> list[dict[s
                 "clean_start": unit["clean_start"],
                 "clean_end": unit["clean_end"],
                 "page": unit.get("page"),
+                "chapter_number": unit.get("chapter_number"),
                 "homily_number": unit.get("homily_number"),
                 "section_number": unit.get("section_number"),
                 "section_number_explicit": unit.get("section_number_explicit"),
@@ -1034,6 +1093,7 @@ def make_chunks(parsed: dict[str, Any], chunking: dict[str, Any]) -> list[dict[s
                 "clean_start": unit["clean_start"],
                 "clean_end": unit["clean_end"],
                 "page": unit.get("page"),
+                "chapter_number": unit.get("chapter_number"),
                 "homily_number": unit.get("homily_number"),
                 "section_number": unit.get("section_number"),
                 "section_id": unit.get("section_id"),

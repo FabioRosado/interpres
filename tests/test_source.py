@@ -151,6 +151,34 @@ class CselCtsSourceParserTest(unittest.TestCase):
         self.assertNotIn("apparatus text", parsed["text"])
         self.assertNotIn("Wrong book", parsed["text"])
 
+    def test_extracts_chapter_opening_prose_before_sections_without_notes(self):
+        xml = self.FIXTURE.replace(
+            '<div n="1" subtype="chapter" type="textpart">\n'
+            '        <div n="1" subtype="section" type="textpart"><p>Prima',
+            '<div n="1" subtype="chapter" type="textpart">\n'
+            '        <p>Opening words <hi>before</hi> the sections.<note>apparatus</note></p>\n'
+            '        <div n="1" subtype="section" type="textpart"><p>Prima',
+            1,
+        )
+        parsed = parse_csel_cts_source(xml, book=6)
+
+        units = parsed["source_units"]
+        self.assertEqual(units[0]["source_unit_id"], "book06-chapter-001-introduction")
+        self.assertEqual(units[0]["citation"], "6.1.introduction")
+        self.assertEqual(units[0]["text"], "Opening words before the sections.")
+        self.assertEqual(
+            [unit["citation"] for unit in units[1:]], ["6.1.1", "6.1.2", "6.2.1"]
+        )
+        self.assertEqual(parsed["text"].count("Opening words before the sections."), 1)
+        self.assertNotIn("apparatus", parsed["text"])
+
+    def test_does_not_create_an_empty_chapter_introduction(self):
+        parsed = parse_csel_cts_source(self.FIXTURE, book=6)
+
+        self.assertFalse(
+            any(unit.get("unit_type") == "chapter_introduction" for unit in parsed["source_units"])
+        )
+
     def test_rejects_malformed_xml_and_missing_book(self):
         with self.assertRaisesRegex(SourceParseError, "Invalid CSEL CTS TEI XML"):
             parse_csel_cts_source("<broken", book=6)
@@ -163,6 +191,18 @@ class CselCtsSourceParserTest(unittest.TestCase):
             "<note>apparatus only</note>",
         )
         with self.assertRaisesRegex(SourceParseError, "section 1 is empty"):
+            parse_csel_cts_source(xml, book=6)
+
+    def test_rejects_chapter_without_numbered_sections(self):
+        xml = self.FIXTURE.replace(
+            '<div n="1" subtype="section" type="textpart"><p>Prima <lb/> sententia <hi>fidelis</hi> est.<note>apparatus text</note></p></div>',
+            "",
+        ).replace(
+            '<div n="2" subtype="section" type="textpart"><p>Secunda sententia manet.</p></div>',
+            "",
+        )
+
+        with self.assertRaisesRegex(SourceParseError, "chapter 1 has no sections"):
             parse_csel_cts_source(xml, book=6)
 
 

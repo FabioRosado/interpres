@@ -35,7 +35,7 @@ Run from the repository root. Provider configuration is copied from the existing
 interpres project list
 interpres project show cassian-institutes
 
-# Parse Book VI and create stable chapter/section units
+# Parse Book VI and create stable chapter/section units, retaining chapter-opening prose
 interpres preprocess cassian-institutes --book 6
 
 # Build local evidence indexes for this source
@@ -47,7 +47,7 @@ interpres run cassian-institutes --book 6 --chunk 1
 interpres review cassian-institutes --book 6
 ```
 
-Preprocessing uses CTS book → chapter → section boundaries; unit IDs include chapter and section numbers. It removes apparatus notes from running text and retains the Latin wording. Provider-free setup and preprocessing can establish structural compatibility, not transcription accuracy or translation quality.
+Preprocessing retains prose directly under each chapter before its numbered sections as a separate introduction unit. Chunks are grouped by chapter, including that chapter's introduction and sections; unusually long chapters may produce multiple chunks within the chapter. Chapter and section unit IDs remain stable, while chunk membership and derived chunk IDs may change. Reprocess Book VI before relying on existing chunk-linked caches or review artifacts. Apparatus notes are excluded from running text and the Latin wording is retained. Provider-free setup and preprocessing can establish structural compatibility, not transcription accuracy or translation quality.
 
 ## Terminology
 

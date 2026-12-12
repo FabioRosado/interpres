@@ -40,11 +40,12 @@ class CassianProjectConfigurationTest(unittest.TestCase):
         tei_fixture = """<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><div type="edition">
   <div n="6" subtype="book" type="textpart">
-    <div n="1" subtype="chapter" type="textpart">
+      <div n="1" subtype="chapter" type="textpart">
+        <p>Chapter one opens with a distinct introduction.</p>
       <div n="1" subtype="section" type="textpart"><p>Observatio prima servanda est.</p></div>
       <div n="2" subtype="section" type="textpart"><p>Oratio pura custoditur.</p></div>
     </div>
-    <div n="2" subtype="chapter" type="textpart">
+      <div n="2" subtype="chapter" type="textpart">
       <div n="1" subtype="section" type="textpart"><p>Silentium fratri prodest.</p></div>
       <div n="2" subtype="section" type="textpart"><p>Patientia cordis probatur.</p></div>
     </div>
@@ -71,15 +72,29 @@ class CassianProjectConfigurationTest(unittest.TestCase):
 
             parsed, chunks = preprocess_book(config, 6)
             first_chunk_ids = [chunk["chunk_id"] for chunk in chunks]
+            artifact_directory = artifact_root / "book06"
+            first_artifact_contents = {
+                filename: (artifact_directory / filename).read_bytes()
+                for filename in ("source.json", "source_units.jsonl", "chunks.jsonl")
+            }
             repeated_parsed, repeated_chunks = preprocess_book(config, 6)
+            self.assertEqual(
+                {
+                    filename: (artifact_directory / filename).read_bytes()
+                    for filename in first_artifact_contents
+                },
+                first_artifact_contents,
+            )
 
             expected_unit_ids = [
+                "book06-chapter-001-introduction",
                 "book06-chapter-001-section-001",
                 "book06-chapter-001-section-002",
                 "book06-chapter-002-section-001",
                 "book06-chapter-002-section-002",
             ]
             expected_latin = [
+                "Chapter one opens with a distinct introduction.",
                 "Observatio prima servanda est.",
                 "Oratio pura custoditur.",
                 "Silentium fratri prodest.",
@@ -87,7 +102,7 @@ class CassianProjectConfigurationTest(unittest.TestCase):
             ]
             self.assertEqual(
                 [unit["citation"] for unit in parsed["source_units"]],
-                ["6.1.1", "6.1.2", "6.2.1", "6.2.2"],
+                ["6.1.introduction", "6.1.1", "6.1.2", "6.2.1", "6.2.2"],
             )
             self.assertEqual(
                 [unit["source_unit_id"] for unit in parsed["source_units"]],
@@ -97,11 +112,11 @@ class CassianProjectConfigurationTest(unittest.TestCase):
             self.assertEqual(len(chunks), 2)
             self.assertEqual(
                 [chunk["source"]["source_unit_ids"] for chunk in chunks],
-                [expected_unit_ids[:2], expected_unit_ids[2:]],
+                [expected_unit_ids[:3], expected_unit_ids[3:]],
             )
             self.assertEqual([chunk["source_text"] for chunk in chunks], [
-                "\n\n".join(expected_latin[:2]),
-                "\n\n".join(expected_latin[2:]),
+                "\n\n".join(expected_latin[:3]),
+                "\n\n".join(expected_latin[3:]),
             ])
             self.assertTrue(all(chunk["source_text"].strip() for chunk in chunks))
             self.assertEqual(
@@ -109,7 +124,6 @@ class CassianProjectConfigurationTest(unittest.TestCase):
             )
             self.assertEqual(repeated_parsed["source_units"], parsed["source_units"])
 
-            artifact_directory = artifact_root / "book06"
             source_artifact = json.loads((artifact_directory / "source.json").read_text(encoding="utf-8"))
             units_artifact = [
                 json.loads(line)
@@ -145,6 +159,54 @@ class CassianProjectConfigurationTest(unittest.TestCase):
         self.assertIn("Boniface Ramsey", readme)
         self.assertIn("not a bundled benchmark", readme)
         self.assertIn("No Cassian-specific terminology guidance is asserted as reviewed", readme)
+        self.assertIn(
+            "separate introduction unit", readme,
+            "README should explain that chapter-opening prose is retained separately",
+        )
+        self.assertIn(
+            "Chunks are grouped by chapter", readme,
+            "README should explain the chapter-scoped chunk boundary",
+        )
+        self.assertIn(
+            "multiple chunks within the chapter", readme,
+            "README should explain oversized chapters split only within that chapter",
+        )
+        self.assertIn(
+            "Reprocess Book VI before relying on existing chunk-linked caches or review artifacts",
+            readme,
+            "README should explain the effect on existing chunk-linked artifacts",
+        )
+
+    def test_oversized_chapter_splits_with_introduction_only_in_first_chunk(self):
+        tei_fixture = """<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><div type="edition">
+  <div n="6" subtype="book" type="textpart">
+    <div n="1" subtype="chapter" type="textpart">
+      <p>Chapter introduction appears once.</p>
+      <div n="1" subtype="section" type="textpart"><p>First section has enough words.</p></div>
+      <div n="2" subtype="section" type="textpart"><p>Second section has enough words.</p></div>
+    </div>
+  </div>
+</div></body></text></TEI>"""
+        config = load_config(PROJECT_DIR / "pipeline.yaml")
+        with TemporaryDirectory() as temporary_directory:
+            source_path = Path(temporary_directory) / "chapter.xml"
+            source_path.write_text(tei_fixture, encoding="utf-8")
+            config.data["source"]["books"]["6"] = str(source_path)
+            config.data["paths"]["artifacts"] = str(Path(temporary_directory) / "artifacts")
+            config.data["chunking"].update({"max_chars": 55, "context_units": 0})
+
+            _, chunks = preprocess_book(config, 6)
+
+        self.assertEqual(len(chunks), 3)
+        memberships = [chunk["source"]["source_unit_ids"] for chunk in chunks]
+        self.assertEqual(memberships[0][0], "book06-chapter-001-introduction")
+        self.assertTrue(
+            all("chapter-001" in source_id for group in memberships for source_id in group)
+        )
+        self.assertEqual(
+            sum(source_id.endswith("introduction") for group in memberships for source_id in group),
+            1,
+        )
 
 
 if __name__ == "__main__":

@@ -45,6 +45,7 @@ chunking:
   max_chars: 6500
   context_units: 1
   context_max_chars: 1800
+  group_by_chapter: true
 
 providers:
   ollama:
