@@ -17,6 +17,7 @@ export const RevisionHistory = ({ history, revisionCount }: Props) => {
             <span>
               <b>Revision {(item.revision_number as number) || i + 1} · {(item.state as string) || 'unknown'}</b>
               <small> {(item.resolution_count as number) || 0} resolutions · {(item.reusable_resolution_count as number) || 0} reusable</small>
+              <small>{classificationSummary(item.change_classification_counts as Record<string, number> | undefined)}</small>
             </span>
             <small>{(item.created_at as string) || ''}</small>
           </div>
@@ -26,6 +27,21 @@ export const RevisionHistory = ({ history, revisionCount }: Props) => {
     </details>
   );
 };
+
+function classificationSummary(counts?: Record<string, number>): string {
+  if (!counts) return 'Change types unavailable · legacy revision';
+  const labels = [
+    ['translation_correction', 'meaning corrections'],
+    ['readability_improvement', 'readability improvements'],
+    ['both', 'both'],
+    ['unclassified', 'unclassified'],
+  ] as const;
+  const summary = labels
+    .map(([key, label]) => [label, Number(counts[key] || 0)] as const)
+    .filter(([, count]) => count > 0)
+    .map(([label, count]) => `${count} ${label}`);
+  return summary.length ? `Change types · ${summary.join(' · ')}` : 'No classified issue changes';
+}
 
 
 

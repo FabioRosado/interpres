@@ -103,6 +103,38 @@ def load_challenges(path: Path) -> list[dict[str, Any]]:
                     raise ValueError(f"Challenge {path}:{line_number} missing {field}")
             if "latin" not in case and "source_text" not in case:
                 raise ValueError(f"Challenge {path}:{line_number} missing source_text")
+            evaluation_target = case.get("evaluation_target")
+            if evaluation_target is not None:
+                expected_types = case["expected_error_types"]
+                if not isinstance(evaluation_target, dict):
+                    raise ValueError(
+                        f"Challenge {path}:{line_number} evaluation_target must be an object"
+                    )
+                if (
+                    not isinstance(evaluation_target.get("construction_id"), str)
+                    or not evaluation_target["construction_id"].strip()
+                    or not isinstance(evaluation_target.get("relationship"), str)
+                    or not evaluation_target["relationship"].strip()
+                    or evaluation_target.get("error_type") not in CHALLENGE_ERROR_TYPES
+                ):
+                    raise ValueError(
+                        f"Challenge {path}:{line_number} has an invalid evaluation_target"
+                    )
+                if not isinstance(expected_types, list) or not all(
+                    isinstance(item, str) for item in expected_types
+                ):
+                    raise ValueError(
+                        f"Challenge {path}:{line_number} expected_error_types must be a list"
+                    )
+                if not isinstance(case["clean"], bool):
+                    raise ValueError(
+                        f"Challenge {path}:{line_number} clean must be a boolean"
+                    )
+                if not case["clean"] and evaluation_target["error_type"] not in expected_types:
+                    raise ValueError(
+                        f"Challenge {path}:{line_number} expected_error_types must include "
+                        "the evaluation target error for a planted case"
+                    )
             cases.append(case)
     return cases
 
@@ -389,6 +421,38 @@ def run_challenges(
                 for error in all_detections
             }
         expected = set(case["expected_error_types"])
+        syntax_evaluation = None
+        evaluation_target = case.get("evaluation_target")
+        if isinstance(evaluation_target, dict):
+            target_error = evaluation_target.get("error_type")
+            reviewer_status = (reviewer or {}).get("status")
+            unresolved = (
+                bool(reviewer_error)
+                or reviewer_status == "unresolved"
+                or (full_pipeline and pipeline_result.get("status") == "incomplete")
+            )
+            if unresolved:
+                outcome = "unresolved"
+            elif case["clean"]:
+                if deterministic_only:
+                    outcome = (
+                        "deterministic_false_flag"
+                        if all_detections
+                        else "no_deterministic_flags"
+                    )
+                else:
+                    outcome = "false_flag" if all_detections else "control_passed"
+            else:
+                outcome = "detected" if target_error in all_detections else "missed"
+            syntax_evaluation = {
+                "construction_id": evaluation_target.get("construction_id"),
+                "relationship": evaluation_target.get("relationship"),
+                "expected_error_type": target_error,
+                "outcome": outcome,
+                "provider_mode": (
+                    "provider_free" if deterministic_only else "provider_backed"
+                ),
+            }
         results.append(
             {
                 "case_id": case["case_id"],
@@ -431,6 +495,7 @@ def run_challenges(
                     error: first_detected[error]
                     for error in sorted(expected & set(all_detections))
                 },
+                "syntax_evaluation": syntax_evaluation,
             }
         )
     path = config.path_value("challenge_results")

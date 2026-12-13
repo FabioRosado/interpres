@@ -11,6 +11,9 @@ interface Props {
 export const ResolutionCard = ({ issue, filter, isSelected, resolution, onChange, onSelect }: Props) => {
   const outcome = resolution?.outcome || 'deferred';
   const isResolved = outcome === 'resolved' || outcome === 'accepted_as_is';
+  const changeClassification = outcome === 'resolved'
+    ? resolution?.change_classification || 'unclassified'
+    : 'unclassified';
 
   if (filter === 'open' && isResolved) return null;
   if (filter === 'resolved' && !isResolved) return null;
@@ -29,7 +32,15 @@ export const ResolutionCard = ({ issue, filter, isSelected, resolution, onChange
         {!(issue.source_unit_ids || []).length && <p className="mapping-note">No persisted source-unit mapping is available for this issue.</p>}
         <div className="field">
           <span>Resolution</span>
-          <select value={outcome} onClick={(event) => event.stopPropagation()} onChange={(e) => onChange({ outcome: (e.target as HTMLSelectElement).value as IssueResolution['outcome'] })}>
+          <select value={outcome} onClick={(event) => event.stopPropagation()} onChange={(e) => {
+            const nextOutcome = (e.target as HTMLSelectElement).value as IssueResolution['outcome'];
+            onChange({
+              outcome: nextOutcome,
+              ...(nextOutcome !== 'resolved' || outcome !== 'resolved'
+                ? { change_classification: 'unclassified' }
+                : {}),
+            });
+          }}>
             <option value="deferred">Still open / defer</option>
             <option value="resolved">Resolved by editor</option>
             <option value="accepted_as_is">Reviewed · accept as is</option>
@@ -42,6 +53,22 @@ export const ResolutionCard = ({ issue, filter, isSelected, resolution, onChange
         <div className="field">
           <span>Reusable approved wording</span>
           <input type="text" value={resolution?.approved_english || ''} onClick={(event) => event.stopPropagation()} onInput={(event) => onChange({ approved_english: (event.currentTarget as HTMLInputElement).value })} placeholder="Approved English for this exact Latin phrase" disabled={!issue.reusable_eligible} />
+        </div>
+        <div className="field">
+          <span>Change type</span>
+          <select
+            aria-label="Change type"
+            value={changeClassification}
+            disabled={outcome !== 'resolved'}
+            onClick={(event) => event.stopPropagation()}
+            onChange={(event) => onChange({ change_classification: (event.currentTarget as HTMLSelectElement).value as IssueResolution['change_classification'] })}
+          >
+            <option value="unclassified">Not classified</option>
+            <option value="translation_correction">Translation correction · meaning</option>
+            <option value="readability_improvement">Readability improvement · English</option>
+            <option value="both">Both meaning and readability</option>
+          </select>
+          {outcome !== 'resolved' && <small>Classify an edit after marking this issue as resolved.</small>}
         </div>
         <label className="reuse-field" onClick={(event) => event.stopPropagation()}>
           <input type="checkbox" checked={resolution?.reusable || false} onChange={(event) => onChange({ reusable: (event.currentTarget as HTMLInputElement).checked })} disabled={!issue.reusable_eligible} />

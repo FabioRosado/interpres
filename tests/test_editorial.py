@@ -9,6 +9,7 @@ from interpres.config import PipelineConfig, load_config
 from interpres.editorial import (
     EditorialMemoryIndex,
     EditorialRevisionConflict,
+    EditorialRevisionError,
     EditorialRevisionStore,
     text_digest,
 )
@@ -146,6 +147,195 @@ class EditorialRevisionStoreTest(unittest.TestCase):
                     machine=self.machine(),
                     issues=self.issues(),
                 )
+
+    def test_issue_change_classification_persists_and_history_counts_mixed_edits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = EditorialRevisionStore(Path(directory))
+            payload = self.payload(state="draft")
+            payload["issue_resolutions"][0]["change_classification"] = "both"
+            payload["issue_resolutions"].append(
+                {
+                    "issue_id": "human_review:readability-1",
+                    "outcome": "resolved",
+                    "note": "Smooth the English without changing the Latin meaning.",
+                    "reusable": False,
+                    "approved_english": "",
+                    "change_classification": "readability_improvement",
+                }
+            )
+            issues = self.issues() + [
+                {
+                    "issue_id": "human_review:readability-1",
+                    "origin": "human_review",
+                    "type": "readability",
+                    "latin": "non venit",
+                    "source_unit_ids": ["u1"],
+                }
+            ]
+            revision = store.save(
+                book=1,
+                chunk_id="book01-test",
+                payload=payload,
+                machine=self.machine(),
+                issues=issues,
+            )
+
+            classifications = {
+                item["issue_id"]: item["change_classification"]
+                for item in revision["editorial"]["issue_resolutions"]
+            }
+            self.assertEqual(
+                classifications,
+                {
+                    "prosecutor:negation-1": "both",
+                    "human_review:readability-1": "readability_improvement",
+                },
+            )
+            history = store.state(
+                1,
+                "book01-test",
+                machine_final_digest=self.machine()["final_draft_digest"],
+            )["history"][0]
+            self.assertEqual(history["change_classification_counts"]["both"], 1)
+            self.assertEqual(
+                history["change_classification_counts"]["readability_improvement"],
+                1,
+            )
+            self.assertEqual(history["change_classification_counts"]["unclassified"], 0)
+
+    def test_missing_legacy_classification_is_unclassified_and_invalid_values_fail(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = EditorialRevisionStore(Path(directory))
+            payload = self.payload(state="draft")
+            revision = store.save(
+                book=1,
+                chunk_id="book01-test",
+                payload=payload,
+                machine=self.machine(),
+                issues=self.issues(),
+            )
+            self.assertEqual(
+                revision["editorial"]["issue_resolutions"][0]["change_classification"],
+                "unclassified",
+            )
+
+            invalid_payload = self.payload(state="draft")
+            invalid_payload["issue_resolutions"][0]["change_classification"] = [
+                "translation_correction"
+            ]
+            with self.assertRaisesRegex(EditorialRevisionError, "Invalid change classification"):
+                store.save(
+                    book=1,
+                    chunk_id="book01-invalid",
+                    payload=invalid_payload,
+                    machine=self.machine(),
+                    issues=self.issues(),
+                )
+
+            non_edit_payload = self.payload(state="draft")
+            non_edit_payload["issue_resolutions"][0]["outcome"] = "accepted_as_is"
+            non_edit_payload["issue_resolutions"][0][
+                "change_classification"
+            ] = "translation_correction"
+            with self.assertRaisesRegex(
+                EditorialRevisionError, "Change classifications require a resolved issue"
+            ):
+                store.save(
+                    book=1,
+                    chunk_id="book01-non-edit-classification",
+                    payload=non_edit_payload,
+                    machine=self.machine(),
+                    issues=self.issues(),
+                )
+
+            legacy_import = copy.deepcopy(revision)
+            legacy_import["revision_id"] = "editorial-legacy-import"
+            legacy_import["editorial"]["issue_resolutions"][0].pop(
+                "change_classification"
+            )
+            target = EditorialRevisionStore(Path(directory) / "imported")
+            imported = target.import_revisions([legacy_import])
+            self.assertEqual(imported["imported"], 1)
+            loaded = target.latest(1, "book01-test")
+            self.assertNotIn(
+                "change_classification",
+                loaded["editorial"]["issue_resolutions"][0],
+            )
+
+            # Legacy imported records remain readable even if they contain a
+            # classification on a non-edit outcome; history must not count it.
+            mislabeled_legacy = copy.deepcopy(revision)
+            mislabeled_legacy["revision_id"] = "editorial-legacy-non-edit"
+            resolution = mislabeled_legacy["editorial"]["issue_resolutions"][0]
+            resolution["outcome"] = "accepted_as_is"
+            resolution["change_classification"] = "translation_correction"
+            legacy_target = EditorialRevisionStore(Path(directory) / "legacy")
+            self.assertEqual(legacy_target.import_revisions([mislabeled_legacy])["imported"], 1)
+            history = legacy_target.state(
+                1,
+                "book01-test",
+                machine_final_digest=self.machine()["final_draft_digest"],
+            )["history"][0]
+            self.assertEqual(history["change_classification_counts"]["unclassified"], 1)
+            self.assertEqual(history["change_classification_counts"]["translation_correction"], 0)
+
+    def test_import_rejects_invalid_classification_without_partial_import(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = EditorialRevisionStore(Path(directory) / "source")
+            revision = source.save(
+                book=1,
+                chunk_id="book01-test",
+                payload=self.payload(state="approved"),
+                machine=self.machine(),
+                issues=self.issues(),
+            )
+            valid = copy.deepcopy(revision)
+            valid["revision_id"] = "editorial-valid-import"
+            invalid = copy.deepcopy(revision)
+            invalid["revision_id"] = "editorial-invalid-import"
+            invalid["editorial"]["issue_resolutions"][0]["change_classification"] = "style_only"
+            target = EditorialRevisionStore(Path(directory) / "target")
+            with self.assertRaisesRegex(EditorialRevisionError, "Invalid change classification"):
+                target.import_revisions([valid, invalid])
+            self.assertEqual(target.all_revisions(), [])
+
+    def test_legacy_non_edit_classification_is_cleared_on_resolved_save_and_reload(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = EditorialRevisionStore(Path(directory))
+            original = store.save(
+                book=1,
+                chunk_id="book01-legacy-transition",
+                payload=self.payload(state="draft"),
+                machine=self.machine(),
+                issues=self.issues(),
+            )
+            legacy = copy.deepcopy(original)
+            legacy["revision_id"] = "editorial-legacy-transition"
+            legacy["editorial"]["issue_resolutions"][0]["outcome"] = "accepted_as_is"
+            legacy["editorial"]["issue_resolutions"][0][
+                "change_classification"
+            ] = "translation_correction"
+            store = EditorialRevisionStore(Path(directory) / "legacy-import")
+            store.import_revisions([legacy])
+
+            latest = store.latest(1, "book01-legacy-transition")
+            payload = self.payload(
+                state="draft", base_revision_id=latest["revision_id"]
+            )
+            payload["issue_resolutions"][0]["change_classification"] = "unclassified"
+            saved = store.save(
+                book=1,
+                chunk_id="book01-legacy-transition",
+                payload=payload,
+                machine=self.machine(),
+                issues=self.issues(),
+            )
+
+            reloaded = store.latest(1, "book01-legacy-transition")
+            resolution = reloaded["editorial"]["issue_resolutions"][0]
+            self.assertEqual(resolution["outcome"], "resolved")
+            self.assertEqual(resolution["change_classification"], "unclassified")
+            self.assertEqual(saved["revision_id"], reloaded["revision_id"])
 
     def test_only_approved_opt_in_resolution_enters_editorial_memory(self):
         with tempfile.TemporaryDirectory() as directory:

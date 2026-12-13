@@ -19,6 +19,7 @@ export interface IssueResolution {
   note: string;
   reusable: boolean;
   approved_english: string;
+  change_classification?: 'unclassified' | 'translation_correction' | 'readability_improvement' | 'both';
 }
 
 export interface EditorialAnnotation {

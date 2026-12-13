@@ -18,6 +18,12 @@ EDITORIAL_MEMORY_POLICY_VERSION = 1
 SAFE_CHUNK_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$")
 REVISION_STATES = {"draft", "approved"}
 RESOLUTION_OUTCOMES = {"resolved", "accepted_as_is", "deferred"}
+CHANGE_CLASSIFICATIONS = {
+    "unclassified",
+    "translation_correction",
+    "readability_improvement",
+    "both",
+}
 CONTENT_FORMATS = {"plain_text", "markdown"}
 ANNOTATION_KINDS = {
     "editorial_note",
@@ -74,6 +80,19 @@ def _summary(revision: dict[str, Any]) -> dict[str, Any]:
         and item.get("outcome") == "resolved"
         and item.get("reusable") is True
     ]
+    classification_counts = {classification: 0 for classification in CHANGE_CLASSIFICATIONS}
+    for item in resolutions:
+        if not isinstance(item, dict):
+            continue
+        classification = item.get("change_classification", "unclassified")
+        # Older revisions may contain a classification on a deferred or
+        # accepted-as-is issue. Keep those records readable, but do not report
+        # them as edits in the fidelity/readability history.
+        if item.get("outcome") != "resolved":
+            classification = "unclassified"
+        elif not isinstance(classification, str) or classification not in CHANGE_CLASSIFICATIONS:
+            classification = "unclassified"
+        classification_counts[classification] += 1
     return {
         "revision_id": revision.get("revision_id"),
         "revision_number": revision.get("revision_number"),
@@ -87,6 +106,7 @@ def _summary(revision: dict[str, Any]) -> dict[str, Any]:
         else 0,
         "resolution_count": len(resolutions) if isinstance(resolutions, list) else 0,
         "reusable_resolution_count": len(reusable),
+        "change_classification_counts": classification_counts,
         "machine_final_digest": revision.get("machine", {}).get(
             "final_draft_digest"
         ),
@@ -155,6 +175,20 @@ def _validate_import_revision(
         or not isinstance(raw.get("editorial"), dict)
     ):
         raise EditorialRevisionError("invalid revision record")
+    resolutions = raw["editorial"].get("issue_resolutions", [])
+    if not isinstance(resolutions, list):
+        raise EditorialRevisionError("issue_resolutions must be a list")
+    for resolution in resolutions:
+        if not isinstance(resolution, dict):
+            raise EditorialRevisionError("Every issue resolution must be an object")
+        classification = resolution.get("change_classification")
+        if classification is not None and (
+            not isinstance(classification, str)
+            or classification not in CHANGE_CLASSIFICATIONS
+        ):
+            raise EditorialRevisionError(
+                f"Invalid change classification: {classification!r}"
+            )
     return raw, revision_book, chunk_id, revision_id, revision_number
 
 
@@ -552,6 +586,20 @@ class EditorialRevisionStore:
                 raise EditorialRevisionError(
                     f"Invalid outcome for {issue_id}: {outcome!r}"
                 )
+            change_classification = raw.get("change_classification", "unclassified")
+            if (
+                not isinstance(change_classification, str)
+                or change_classification not in CHANGE_CLASSIFICATIONS
+            ):
+                raise EditorialRevisionError(
+                    f"Invalid change classification for {issue_id}: "
+                    f"{change_classification!r}"
+                )
+            if outcome != "resolved" and change_classification != "unclassified":
+                raise EditorialRevisionError(
+                    "Change classifications require a resolved issue "
+                    f"({issue_id})"
+                )
             note = raw.get("note", "")
             if not isinstance(note, str) or len(note) > 20_000:
                 raise EditorialRevisionError(f"Invalid note for {issue_id}")
@@ -579,6 +627,7 @@ class EditorialRevisionStore:
                     "source_unit_ids": source_issue.get("source_unit_ids", []),
                     "latin": latin,
                     "outcome": outcome,
+                    "change_classification": change_classification,
                     "note": note.strip(),
                     "reusable": reusable,
                     "approved_english": approved_english,

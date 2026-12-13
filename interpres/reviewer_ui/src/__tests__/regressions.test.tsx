@@ -263,7 +263,101 @@ describe('context drawer and issue navigation', () => {
     );
     fireEvent.click(container.querySelector('.resolution-card summary') as HTMLElement);
     fireEvent.change(container.querySelector('.resolution-card select') as HTMLSelectElement, { target: { value: 'resolved' } });
-    expect(onResolutionChange).toHaveBeenCalledWith('issue-1', { outcome: 'resolved' });
+    expect(onResolutionChange).toHaveBeenCalledWith('issue-1', {
+      outcome: 'resolved',
+      change_classification: 'unclassified',
+    });
+    expect((screen.getByLabelText('Change type') as HTMLSelectElement).disabled).toBe(true);
     expect(screen.queryByText('Close Ledger')).toBeNull();
+  });
+
+  it('allows classifying resolved edits and clears the classification when reopened', () => {
+    const onResolutionChange = vi.fn();
+    const resolutions = new Map([
+      ['issue-1', {
+        issue_id: 'issue-1',
+        outcome: 'resolved' as const,
+        note: '',
+        reusable: false,
+        approved_english: '',
+        change_classification: 'translation_correction' as const,
+      }],
+    ]);
+    const { container } = render(
+      <IssueLedger
+        view={view}
+        selectedTarget={null}
+        resolutions={resolutions}
+        onResolutionChange={onResolutionChange}
+        onSelectTarget={vi.fn()}
+        docked
+      />,
+    );
+    fireEvent.click(screen.getByText('All'));
+    const changeType = screen.getByLabelText('Change type');
+    expect((changeType as HTMLSelectElement).disabled).toBe(false);
+    fireEvent.change(changeType, { target: { value: 'readability_improvement' } });
+    expect(onResolutionChange).toHaveBeenCalledWith('issue-1', { change_classification: 'readability_improvement' });
+
+    fireEvent.change(container.querySelector('.resolution-card select') as HTMLSelectElement, { target: { value: 'deferred' } });
+    expect(onResolutionChange).toHaveBeenCalledWith('issue-1', {
+      outcome: 'deferred',
+      change_classification: 'unclassified',
+    });
+
+    fireEvent.change(container.querySelector('.resolution-card select') as HTMLSelectElement, { target: { value: 'accepted_as_is' } });
+    expect(onResolutionChange).toHaveBeenCalledWith('issue-1', {
+      outcome: 'accepted_as_is',
+      change_classification: 'unclassified',
+    });
+  });
+
+  it('clears a legacy classification when a non-edit resolution becomes resolved', () => {
+    const onResolutionChange = vi.fn();
+    const resolutions = new Map([
+      ['issue-1', {
+        issue_id: 'issue-1',
+        outcome: 'accepted_as_is' as const,
+        note: '',
+        reusable: false,
+        approved_english: '',
+        change_classification: 'translation_correction' as const,
+      }],
+    ]);
+    const { container } = render(
+      <IssueLedger
+        view={view}
+        selectedTarget={null}
+        resolutions={resolutions}
+        onResolutionChange={onResolutionChange}
+        onSelectTarget={vi.fn()}
+        docked
+      />,
+    );
+    fireEvent.click(screen.getByText('All'));
+    fireEvent.change(container.querySelector('.resolution-card select') as HTMLSelectElement, {
+      target: { value: 'resolved' },
+    });
+    expect(onResolutionChange).toHaveBeenCalledWith('issue-1', {
+      outcome: 'resolved',
+      change_classification: 'unclassified',
+    });
+  });
+
+  it('shows legacy editorial history as unclassified and separates the two change types', async () => {
+    const { RevisionHistory } = await import('../components/EditorialWorkspace/RevisionHistory');
+    const { container } = render(
+      <RevisionHistory
+        revisionCount={2}
+        history={[
+          { revision_number: 1, state: 'approved', change_classification_counts: { unclassified: 1 } },
+          { revision_number: 2, state: 'draft', change_classification_counts: { translation_correction: 1, readability_improvement: 1, both: 0, unclassified: 0 } },
+        ]}
+      />,
+    );
+    fireEvent.click(screen.getByText('Revision history · 2'));
+    expect(container.textContent).toContain('1 unclassified');
+    expect(container.textContent).toContain('1 meaning corrections');
+    expect(container.textContent).toContain('1 readability improvements');
   });
 });
