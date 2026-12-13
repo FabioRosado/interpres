@@ -166,3 +166,14 @@
 .mode-switch, .layer-controls, .review-actions, .issue-navigation { display: flex; flex-wrap: wrap; gap: .35rem; }
 .review-actions { align-items: flex-end; }
 .review-actions .field { flex: 1 1 160px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -24,6 +24,11 @@ export const ChunkNavigator = ({
 }: Props) => {
   const [query, setQuery] = useState('');
   const selectedProject = projectCatalog.projects.find((project) => project.id === selectedProjectId) || projectCatalog.projects[0];
+  const labelCounts = new Map<string, number>();
+  for (const chunk of overview.chunks) {
+    const label = chunkLabel(chunk.chunk_id);
+    labelCounts.set(label, (labelCounts.get(label) || 0) + 1);
+  }
 
   const filtered = overview.chunks.filter((chunk) => {
     if (!query.trim()) return true;
@@ -59,7 +64,7 @@ export const ChunkNavigator = ({
       </div>
       <div className="sidebar-heading">
         <div>
-          <p className="eyebrow">Book {overview.book}</p>
+          <p className="eyebrow">Book {selectedBook}</p>
           <h2>Chunks</h2>
         </div>
         <span className="chunk-total">{overview.chunks.length}</span>
@@ -74,8 +79,10 @@ export const ChunkNavigator = ({
           onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
         />
       </div>
-      <nav className="chunk-list" aria-label="Available chunks">
+      <nav className="chunk-list" aria-label="Available chunks" aria-describedby="chunk-list-keyboard-help">
+        <span id="chunk-list-keyboard-help" className="visually-hidden">Use Tab to move through chunks and Enter or Space to select one.</span>
         {filtered.map((chunk) => {
+          const label = chunkLabel(chunk.chunk_id);
           const counts = chunk.counts;
           const issueCount = (counts.deterministic_findings || 0) + (counts.prosecutor_findings || 0) + (counts.unresolved_human_review || 0);
           const revisionCount = chunk.editorial?.revision_count || 0;
@@ -85,13 +92,14 @@ export const ChunkNavigator = ({
               key={chunk.chunk_id}
               className={`chunk-link${isActive ? ' active' : ''}`}
               onClick={() => onSelectChunk(chunk.chunk_id)}
+              aria-pressed={isActive}
               type="button"
               title={chunk.chunk_id}
             >
               <span className={`status-dot ${chunk.final_status}`} />
               <span>
                 <b>
-                  {chunk.chunk_id}
+                  {labelCounts.get(label) !== 1 ? `${label} · ${chunk.chunk_id}` : label}
                   {revisionCount ? <i className="editorial-dot" title={`${revisionCount} editorial revisions`} /> : null}
                 </b>
                 <small>PL {chunk.pl_start || '—'}–{chunk.pl_end || '—'} · {humanize(chunk.final_status)}</small>
@@ -105,6 +113,12 @@ export const ChunkNavigator = ({
     </aside>
   );
 };
+
+function chunkLabel(chunkId: string): string {
+  const match = chunkId.match(/book\d+-homily-(\d+)-section-(\d+)/i);
+  if (!match) return chunkId;
+  return `Homily ${Number(match[1])} · Section ${Number(match[2])}`;
+}
 
 function humanize(value: string): string {
   return value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());

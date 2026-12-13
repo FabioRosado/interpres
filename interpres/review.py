@@ -602,6 +602,7 @@ def build_review_view(
     *,
     navigation: dict[str, Any] | None = None,
     artifact_errors: Iterable[dict[str, Any]] = (),
+    include_diff: bool = True,
 ) -> dict[str, Any]:
     """Normalize one immutable audit into the stable reviewer UI contract."""
 
@@ -815,7 +816,7 @@ def build_review_view(
     )
     diff = (
         _text_diff(str(base_text), str(final_draft))
-        if isinstance(base_text, str) and isinstance(final_draft, str)
+        if include_diff and isinstance(base_text, str) and isinstance(final_draft, str)
         else []
     )
     final_source_mappings = _final_source_mappings(
@@ -1304,6 +1305,7 @@ class ReviewRepository:
                     self._audit(chunk, records_by_chunk.get(chunk["chunk_id"], [])),
                     navigation={"previous": previous_id, "next": next_id},
                     artifact_errors=errors,
+                    include_diff=False,
                 )
                 summary = dict(view["chunk"])
                 if summary.get("witness_mode") == "blocked":

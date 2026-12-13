@@ -9,6 +9,7 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest.mock import patch
 
 from interpres.cache import StageCache, canonical_digest
 from interpres.config import PipelineConfig, load_config
@@ -728,6 +729,23 @@ class ReviewRepositoryTest(unittest.TestCase):
             self.assertIsNotNone(view)
             after = [self.tree_digest(root) for root in roots]
             self.assertEqual(before, after)
+
+    def test_overview_defers_text_diff_while_detail_still_includes_it(self):
+        with tempfile.TemporaryDirectory() as directory:
+            config = self.config(directory)
+            self.write_fixture(config)
+            repository = ReviewRepository(config)
+
+            with patch(
+                "interpres.review._text_diff",
+                side_effect=AssertionError("overview should defer detail diff"),
+            ):
+                overview = repository.list_chunks()
+            self.assertEqual(len(overview["chunks"]), 1)
+
+            detail = repository.get_chunk(overview["chunks"][0]["chunk_id"])
+            self.assertIsNotNone(detail)
+            self.assertTrue(detail["final"]["diff"])
 
     def test_markdown_and_human_annotations_round_trip_append_only(self):
         with tempfile.TemporaryDirectory() as directory:
