@@ -362,8 +362,9 @@ def parse_csel_cts_source(
     """Parse the CSEL-dev EpiDoc/CTS TEI structure into chapter-section units.
 
     The CTS hierarchy is book → chapter → section. Section boundaries are
-    stable identifiers in this witness and avoid flattening Book VI into one
-    oversized source unit. Apparatus notes are excluded from running text.
+    stable identifiers in this witness and avoid flattening a book into one
+    oversized source unit. Notes and uncertain readings remain separate linked
+    annotations while only running text enters the canonical source string.
     """
     try:
         root = ET.fromstring(source_text)
@@ -386,8 +387,29 @@ def parse_csel_cts_source(
     if book_division is None:
         raise SourceParseError(f"Could not find CSEL CTS book {book}")
 
-    def running_text(element: ET.Element) -> str:
+    def running_text_with_annotations(
+        element: ET.Element,
+        *,
+        source_unit_id: str,
+        clean_start: int,
+        first_annotation_number: int = 1,
+    ) -> tuple[str, list[dict[str, Any]]]:
         fragments: list[str] = []
+        markers: list[tuple[str, dict[str, Any]]] = []
+
+        def add_marker(node: ET.Element, annotation_type: str) -> None:
+            marker = f"INTERPRES_ANNOTATION_{len(markers):06d}_END"
+            content = "".join(node.itertext()).strip()
+            annotation = {
+                "annotation_id": f"{source_unit_id}-ann-{first_annotation_number + len(markers):03d}",
+                "type": annotation_type,
+                "source_unit_id": source_unit_id,
+                "marker": node.tag.removeprefix(CTS_TEI_NAMESPACE),
+                "attributes": dict(node.attrib),
+                "content": content,
+            }
+            markers.append((marker, annotation))
+            fragments.append(marker)
 
         def visit(node: ET.Element) -> None:
             if node.text:
@@ -395,10 +417,16 @@ def parse_csel_cts_source(
             for child in node:
                 local_name = child.tag.removeprefix(CTS_TEI_NAMESPACE)
                 if local_name == "note":
-                    if child.tail:
-                        fragments.append(child.tail)
-                    continue
-                if local_name == "lb" and child.get("break") != "no":
+                    add_marker(child, "source_note")
+                elif local_name == "unclear":
+                    add_marker(child, "source_uncertainty")
+                    if child.text:
+                        fragments.append(child.text)
+                    for nested in child:
+                        visit(nested)
+                        if nested.tail:
+                            fragments.append(nested.tail)
+                elif local_name == "lb" and child.get("break") != "no":
                     fragments.append(" ")
                 else:
                     visit(child)
@@ -406,10 +434,34 @@ def parse_csel_cts_source(
                     fragments.append(child.tail)
 
         visit(element)
-        text = re.sub(r"\s+", " ", "".join(fragments)).strip()
-        return re.sub(r"\s+([,.;:!?])", r"\1", text)
+        marked_text = re.sub(r"\s+", " ", "".join(fragments)).strip()
+        marked_text = re.sub(r"\s+([,.;:!?])", r"\1", marked_text)
+        annotations: list[dict[str, Any]] = []
+        text = marked_text
+        for marker, annotation in markers:
+            marker_offset = text.find(marker)
+            if marker_offset < 0:
+                raise SourceParseError("Could not preserve a CSEL source annotation anchor")
+            annotation["_local_offset"] = marker_offset
+            if annotation["type"] == "source_uncertainty":
+                annotation["_local_end"] = marker_offset + len(annotation["content"])
+            annotations.append(annotation)
+            text = text[:marker_offset] + text[marker_offset + len(marker) :]
+        clean_text = re.sub(r"\s+", " ", text).strip()
+        clean_text = re.sub(r"\s+([,.;:!?])", r"\1", clean_text)
+        for annotation in annotations:
+            local_offset = annotation.pop("_local_offset")
+            normalized_prefix = re.sub(r"\s+", " ", text[:local_offset]).strip()
+            annotation["clean_offset"] = clean_start + len(normalized_prefix)
+            if "_local_end" in annotation:
+                annotation.pop("_local_end")
+                annotation["clean_end"] = annotation["clean_offset"] + len(
+                    re.sub(r"\s+", " ", annotation["content"]).strip()
+                )
+        return clean_text, annotations
 
     units: list[dict[str, Any]] = []
+    annotations: list[dict[str, Any]] = []
     clean_parts: list[str] = []
     clean_offset = 0
     chapters = [
@@ -433,22 +485,27 @@ def parse_csel_cts_source(
         # CTS/EpiDoc may place chapter-opening prose directly in the chapter
         # division before its numbered section divisions. Keep it as a
         # separately traceable source unit while preserving its source order.
-        introduction_fragments: list[str] = [chapter.text or ""]
+        introduction_element = ET.Element("chapter-introduction")
+        introduction_element.text = chapter.text
         for child in chapter:
             if child in sections:
                 break
-            introduction_fragments.append(running_text(child))
-            if child.tail:
-                introduction_fragments.append(child.tail)
-        introduction = re.sub(r"\s+", " ", "".join(introduction_fragments)).strip()
-        introduction = re.sub(r"\s+([,.;:!?])", r"\1", introduction)
+            introduction_element.append(child)
+        intro_id = f"book{book:02d}-chapter-{chapter_number_int:03d}-introduction"
+        intro_start = clean_offset + (2 if clean_parts else 0)
+        introduction, introduction_annotations = running_text_with_annotations(
+            introduction_element,
+            source_unit_id=intro_id,
+            clean_start=intro_start,
+        )
         if introduction:
             if clean_parts:
                 clean_offset += 2
             start = clean_offset
             clean_parts.append(introduction)
             clean_offset += len(introduction)
-            unit_id = f"book{book:02d}-chapter-{chapter_number_int:03d}-introduction"
+            unit_id = intro_id
+            annotations.extend(introduction_annotations)
             units.append(
                 {
                     "source_unit_id": unit_id,
@@ -463,7 +520,7 @@ def parse_csel_cts_source(
                     "clean_end": clean_offset,
                     "text": introduction,
                     "fingerprint": _sha256_text(introduction),
-                    "annotation_ids": [],
+                    "annotation_ids": [item["annotation_id"] for item in introduction_annotations],
                 }
             )
         for section in sections:
@@ -472,7 +529,16 @@ def parse_csel_cts_source(
                 raise SourceParseError(
                     f"CSEL CTS chapter {chapter_number} has an unnumbered section"
                 )
-            text = running_text(section)
+            unit_id = (
+                f"book{book:02d}-chapter-{int(chapter_number):03d}"
+                f"-section-{int(section_number):03d}"
+            )
+            section_start = clean_offset + (2 if clean_parts else 0)
+            text, section_annotations = running_text_with_annotations(
+                section,
+                source_unit_id=unit_id,
+                clean_start=section_start,
+            )
             if not text:
                 raise SourceParseError(
                     f"CSEL CTS chapter {chapter_number}, section {section_number} is empty"
@@ -482,10 +548,7 @@ def parse_csel_cts_source(
             start = clean_offset
             clean_parts.append(text)
             clean_offset += len(text)
-            unit_id = (
-                f"book{book:02d}-chapter-{int(chapter_number):03d}"
-                f"-section-{int(section_number):03d}"
-            )
+            annotations.extend(section_annotations)
             units.append(
                 {
                     "source_unit_id": unit_id,
@@ -499,7 +562,7 @@ def parse_csel_cts_source(
                     "clean_end": clean_offset,
                     "text": text,
                     "fingerprint": _sha256_text(text),
-                    "annotation_ids": [],
+                    "annotation_ids": [item["annotation_id"] for item in section_annotations],
                 }
             )
 
@@ -516,7 +579,7 @@ def parse_csel_cts_source(
         "text": clean_text,
         "source_units": units,
         "page_markers": [],
-        "annotations": [],
+        "annotations": annotations,
         "unmatched_footnote_definitions": {},
     }
 
@@ -1068,7 +1131,6 @@ def make_chunks(parsed: dict[str, Any], chunking: dict[str, Any]) -> list[dict[s
         first_short = unit_ids[0].removeprefix(f"book{parsed['book']:02d}-")
         last_short = unit_ids[-1].removeprefix(f"book{parsed['book']:02d}-")
         chunk_id = f"book{parsed['book']:02d}-{first_short}--{last_short}-{digest}"
-
         target_spans = [
             {
                 "role": "target",
@@ -1128,6 +1190,7 @@ def make_chunks(parsed: dict[str, Any], chunking: dict[str, Any]) -> list[dict[s
                 "chunk_id": chunk_id,
                 "id": chunk_id,
                 "book": parsed["book"],
+                "source_fingerprint": parsed["source_fingerprint"],
                 "source": {
                     **parsed.get("metadata", {}),
                     "project_id": parsed.get("project", {}).get("id"),

@@ -15,7 +15,9 @@ from interpres.prompts import (
     adjudicator_prompt,
     budgeted_adjudicator_prompt,
     budgeted_prosecutor_prompt,
+    grounded_prosecutor_prompt,
     prosecutor_prompt,
+    witness_prompt,
 )
 from interpres.providers import ProviderResponse
 from interpres.schemas import adjudication_schema
@@ -276,6 +278,50 @@ class EvidenceRequestingProvider(FakeProvider):
             used_model=spec.cache_identity(),
             attempts=[{"provider": "fake", "outcome": "complete"}],
             fallback_used=False,
+        )
+
+
+class EmptyGroundedRequestProvider(EvidenceRequestingProvider):
+    def chat(self, spec, prompt: str, *, json_mode: bool, response_schema=None):
+        if spec.role == "prosecutor" and "RETRIEVED EVIDENCE RECEIPTS" in prompt:
+            self.calls.append(spec.role)
+            self.prosecutor_calls += 1
+            return ProviderResponse(
+                content=json.dumps({
+                    "status": "requires_evidence",
+                    "summary": "The receipts do not settle the challenge.",
+                    "challenges": [],
+                    "evidence_requests": [],
+                }),
+                seconds=0.01,
+                used_model=spec.cache_identity(),
+                attempts=[{"provider": "fake", "outcome": "complete"}],
+                fallback_used=False,
+            )
+        return super().chat(
+            spec, prompt, json_mode=json_mode, response_schema=response_schema
+        )
+
+
+class MalformedGroundedRequestProvider(EmptyGroundedRequestProvider):
+    def chat(self, spec, prompt: str, *, json_mode: bool, response_schema=None):
+        if spec.role == "prosecutor" and "RETRIEVED EVIDENCE RECEIPTS" in prompt:
+            self.calls.append(spec.role)
+            self.prosecutor_calls += 1
+            return ProviderResponse(
+                content=json.dumps({
+                    "status": "requires_evidence",
+                    "summary": "A malformed request cannot be evaluated.",
+                    "challenges": [],
+                    "evidence_requests": [{"kind": "glossary"}],
+                }),
+                seconds=0.01,
+                used_model=spec.cache_identity(),
+                attempts=[{"provider": "fake", "outcome": "complete"}],
+                fallback_used=False,
+            )
+        return EvidenceRequestingProvider.chat(
+            self, spec, prompt, json_mode=json_mode, response_schema=response_schema
         )
 
 
@@ -1738,6 +1784,326 @@ class PipelineVerticalTest(unittest.TestCase):
             self.assertEqual(research["omitted_requests_count"], 1)
             self.assertEqual(grounded["status"], "unresolved")
             self.assertEqual(provider.prosecutor_calls, 1)
+
+    def test_grounded_requires_evidence_without_requests_becomes_auditable_unresolved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = load_config()
+            data = copy.deepcopy(base.data)
+            data["paths"]["cache"] = str(Path(directory) / "cache")
+            data["paths"]["concordance"] = str(Path(directory) / "concordance.jsonl")
+            data["source"]["books"] = {"1": str(Path(directory) / "book1.txt")}
+            data["paths"]["artifacts"] = str(Path(directory) / "artifacts")
+            (Path(directory) / "book1.txt").write_text(
+                "Header\nLIBER PRIMUS.\n----[page 0001A]----\nnon venit.\n",
+                encoding="utf-8",
+            )
+            config = PipelineConfig(path=base.path, root=base.root, data=data)
+            build_concordance(config, books=[1], include_lemmas=False)
+            build_retrieval_index(config)
+            provider = EmptyGroundedRequestProvider()
+            pipeline = EvidenceFirstPipeline(config, lexicon=FakeLexicon(), provider=provider)
+
+            result = pipeline.run_chunk(self.chunk(), through="prosecutor_grounded")
+            grounded_record = result["records"]["prosecutor_grounded"]
+            grounded = grounded_record["output"]
+
+            self.assertEqual(grounded_record["status"], "complete")
+            self.assertEqual(grounded["status"], "unresolved")
+            self.assertEqual(grounded["evidence_requests"], [])
+            self.assertEqual(
+                grounded["grounding_contract_correction"],
+                {
+                    "from_status": "requires_evidence",
+                    "to_status": "unresolved",
+                    "reason": "bounded_grounding_round_cannot_issue_new_requests",
+                },
+            )
+
+    def test_grounded_malformed_evidence_request_remains_a_validation_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = load_config()
+            data = copy.deepcopy(base.data)
+            data["paths"]["cache"] = str(Path(directory) / "cache")
+            data["paths"]["concordance"] = str(Path(directory) / "concordance.jsonl")
+            data["source"]["books"] = {"1": str(Path(directory) / "book1.txt")}
+            data["paths"]["artifacts"] = str(Path(directory) / "artifacts")
+            (Path(directory) / "book1.txt").write_text(
+                "Header\nLIBER PRIMUS.\n----[page 0001A]----\nnon venit.\n",
+                encoding="utf-8",
+            )
+            config = PipelineConfig(path=base.path, root=base.root, data=data)
+            build_concordance(config, books=[1], include_lemmas=False)
+            build_retrieval_index(config)
+            provider = MalformedGroundedRequestProvider()
+            result = EvidenceFirstPipeline(
+                config, lexicon=FakeLexicon(), provider=provider
+            ).run_chunk(self.chunk(), through="prosecutor_grounded")
+
+            grounded_record = result["records"]["prosecutor_grounded"]
+            self.assertEqual(result["failed_stage"], "prosecutor_grounded")
+            self.assertEqual(grounded_record["status"], "failed")
+            self.assertIn("evidence request", grounded_record["error"]["message"])
+            self.assertNotIn(
+                "grounding_contract_correction", grounded_record.get("output") or {}
+            )
+
+    def test_source_annotations_reach_review_prompt_but_not_blind_witness(self):
+        chunk = self.chunk()
+        chunk["annotations"] = [{
+            "annotation_id": "book01-test-ann-001",
+            "type": "source_note",
+            "content": "editorial-only wording",
+            "source_unit_id": "book01-test",
+            "clean_offset": 0,
+        }]
+        prompt = budgeted_prosecutor_prompt(
+            chunk,
+            {"sentences": [], "intrinsic_ambiguity": [], "context_dependent": [], "unverified_analyses": []},
+            {"flags": []},
+            {"findings": []},
+            "He did not come.",
+            "He has not come.",
+            max_evidence_requests=2,
+            budget={"max_prompt_utf8_bytes": 44000, "max_request_utf8_bytes": 44000, "max_estimated_prompt_tokens": 16000, "estimator_bytes_per_token": 2.75},
+        )
+        self.assertIsNotNone(prompt.prompt)
+        self.assertIn("editorial-only wording", prompt.prompt)
+        witness = witness_prompt(chunk)
+        self.assertIn("non venit", witness)
+        self.assertNotIn("editorial-only wording", witness)
+
+    def test_source_annotations_reach_adjudicator_prompt_as_editorial_context(self):
+        chunk = self.chunk()
+        chunk["annotations"] = [{
+            "annotation_id": "book01-test-ann-001",
+            "type": "source_uncertainty",
+            "marker": "unclear",
+            "attributes": {"reason": "damage"},
+            "content": "uncertain reading",
+            "source_unit_id": "book01-test",
+            "clean_offset": 4,
+            "clean_end": 4,
+        }]
+        result = budgeted_adjudicator_prompt(
+            chunk,
+            "Witness A.",
+            "Witness B.",
+            {"sentences": [], "intrinsic_ambiguity": [], "context_dependent": [], "unverified_analyses": []},
+            {"flags": []},
+            {"findings": []},
+            {"status": "no_issue_found", "challenges": [], "evidence_requests": []},
+            [],
+            response_schema=adjudication_schema(),
+            budget={
+                "max_prompt_utf8_bytes": 45000,
+                "max_request_utf8_bytes": 52000,
+                "max_estimated_prompt_tokens": 15000,
+                "estimator_bytes_per_token": 3.0,
+            },
+        )
+
+        self.assertTrue(result.fits, result.receipt)
+        self.assertIn("EDITORIAL SOURCE CONTEXT", result.prompt or "")
+        self.assertIn('"source_unit_id": "book01-test"', result.prompt or "")
+        self.assertIn('"reason": "damage"', result.prompt or "")
+        self.assertIn("uncertain reading", result.prompt or "")
+
+    def test_grounded_prosecutor_prompt_keeps_source_annotations_as_editorial_clues(self):
+        chunk = self.chunk()
+        chunk["annotations"] = [{
+            "annotation_id": "book01-test-ann-001",
+            "type": "source_note",
+            "marker": "note",
+            "attributes": {"type": "footnote"},
+            "content": "variant reading in the edition",
+            "source_unit_id": "book01-test",
+            "clean_offset": 4,
+        }]
+
+        prompt = grounded_prosecutor_prompt(
+            chunk,
+            {"status": "challenge", "challenges": [], "evidence_requests": []},
+            [],
+        )
+
+        self.assertIn("EDITORIAL SOURCE CONTEXT (not Cassian's running text or independent proof)", prompt)
+        self.assertIn("variant reading in the edition", prompt)
+        self.assertIn('"source_unit_id":"book01-test"', prompt)
+
+    def test_source_annotation_over_budget_fails_before_grounded_prosecutor_call(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = load_config()
+            data = copy.deepcopy(base.data)
+            data.setdefault("evidence", {})
+            data["evidence"]["prosecutor_research_rounds"] = 1
+            data["evidence"]["adjudicator_research_rounds"] = 0
+            data["paths"]["cache"] = str(Path(directory) / "cache")
+            data["paths"]["concordance"] = str(Path(directory) / "concordance.jsonl")
+            data["source"]["books"] = {"1": str(Path(directory) / "book1.txt")}
+            data["paths"]["artifacts"] = str(Path(directory) / "artifacts")
+            (Path(directory) / "book1.txt").write_text(
+                "Header\nLIBER PRIMUS.\n----[page 0001A]----\nnon venit.\n",
+                encoding="utf-8",
+            )
+            data["prosecutor_input_budget"] = {
+                "max_prompt_utf8_bytes": 9000,
+                "max_request_utf8_bytes": 8000,
+                "max_estimated_prompt_tokens": 4000,
+                "estimator_bytes_per_token": 2.75,
+            }
+            config = PipelineConfig(path=base.path, root=base.root, data=data)
+            build_concordance(config, books=[1], include_lemmas=False)
+            build_retrieval_index(config)
+            provider = EvidenceRequestingProvider()
+            chunk = self.chunk()
+            chunk["annotations"] = [{
+                "annotation_id": "book01-test-ann-001",
+                "type": "source_note",
+                "marker": "note",
+                "attributes": {"type": "footnote"},
+                "content": "critical apparatus " * 220,
+                "source_unit_id": "book01-test",
+                "clean_offset": 0,
+            }]
+
+            result = EvidenceFirstPipeline(
+                config, lexicon=FakeLexicon(), provider=provider
+            ).run_chunk(chunk, through="prosecutor_grounded")
+
+            self.assertEqual(
+                result["failed_stage"],
+                "prosecutor_grounded",
+                result["records"].get("prosecutor_grounded"),
+            )
+            failed = result["records"]["prosecutor_grounded"]
+            self.assertEqual(
+                failed["error"]["category"],
+                "grounded_prosecutor_input_budget_exceeded",
+            )
+            self.assertFalse(failed["output"]["input_budget"]["fits"])
+            self.assertEqual(
+                failed["output"]["input_budget"]["included"]["annotations"], 1
+            )
+            self.assertEqual(provider.prosecutor_calls, 1)
+            self.assertEqual(failed["provider_attempts"], [])
+            self.assertEqual(
+                failed["provenance"][-1]["provider_called"], False
+            )
+
+    def test_source_annotation_over_budget_fails_before_adjudicator_provider_call(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = load_config()
+            data = copy.deepcopy(base.data)
+            data.setdefault("evidence", {})
+            data["evidence"]["prosecutor_research_rounds"] = 0
+            data["evidence"]["adjudicator_research_rounds"] = 0
+            data["paths"]["cache"] = str(Path(directory) / "cache")
+            data["paths"]["concordance"] = str(Path(directory) / "missing.jsonl")
+            data["adjudicator_input_budget"] = {
+                "max_prompt_utf8_bytes": 5000,
+                "max_request_utf8_bytes": 7000,
+                "max_estimated_prompt_tokens": 1800,
+                "estimator_bytes_per_token": 3.0,
+            }
+            config = PipelineConfig(path=base.path, root=base.root, data=data)
+            provider = FakeProvider()
+            chunk = self.chunk()
+            chunk["annotations"] = [{
+                "annotation_id": "book01-test-ann-001",
+                "type": "source_note",
+                "content": "critical apparatus " * 500,
+                "source_unit_id": "book01-test",
+                "clean_offset": 0,
+            }]
+
+            result = EvidenceFirstPipeline(
+                config, lexicon=FakeLexicon(), provider=provider
+            ).run_chunk(chunk)
+
+            self.assertEqual(result["failed_stage"], "adjudicator_initial")
+            failed = result["records"]["adjudicator_initial"]
+            self.assertEqual(
+                failed["error"]["category"], "adjudicator_input_budget_exceeded"
+            )
+            self.assertFalse(failed["output"]["input_budget"]["fits"])
+            self.assertNotIn("adjudicator", provider.calls)
+            self.assertEqual(failed["provider_attempts"], [])
+
+    def test_source_annotation_over_budget_fails_before_prosecutor_provider_call(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = load_config()
+            data = copy.deepcopy(base.data)
+            data.setdefault("evidence", {})
+            data["evidence"]["prosecutor_research_rounds"] = 0
+            data["evidence"]["adjudicator_research_rounds"] = 0
+            data["paths"]["cache"] = str(Path(directory) / "cache")
+            data["paths"]["concordance"] = str(Path(directory) / "missing.jsonl")
+            data["prosecutor_input_budget"] = {
+                "max_prompt_utf8_bytes": 3000,
+                "max_request_utf8_bytes": 4000,
+                "max_estimated_prompt_tokens": 1500,
+                "estimator_bytes_per_token": 2.75,
+            }
+            config = PipelineConfig(path=base.path, root=base.root, data=data)
+            provider = FakeProvider()
+            chunk = self.chunk()
+            chunk["annotations"] = [{
+                "annotation_id": "book01-test-ann-001",
+                "type": "source_note",
+                "content": "critical apparatus " * 800,
+                "source_unit_id": "book01-test",
+                "clean_offset": 0,
+            }]
+
+            result = EvidenceFirstPipeline(
+                config, lexicon=FakeLexicon(), provider=provider
+            ).run_chunk(chunk, through="prosecutor_initial")
+
+            self.assertEqual(result["failed_stage"], "prosecutor_initial")
+            failed = result["records"]["prosecutor_initial"]
+            self.assertEqual(
+                failed["error"]["category"], "prosecutor_input_budget_exceeded"
+            )
+            self.assertFalse(failed["output"]["input_budget"]["fits"])
+            self.assertNotIn("prosecutor", provider.calls)
+            self.assertEqual(failed["provider_attempts"], [])
+
+    def test_annotation_only_source_change_reuses_blind_witness_results(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = load_config()
+            data = copy.deepcopy(base.data)
+            data["paths"]["cache"] = str(Path(directory) / "cache")
+            data["paths"]["concordance"] = str(Path(directory) / "concordance.jsonl")
+            data["source"]["books"] = {"1": str(Path(directory) / "book1.txt")}
+            data["paths"]["artifacts"] = str(Path(directory) / "artifacts")
+            (Path(directory) / "book1.txt").write_text(
+                "Header\nLIBER PRIMUS.\n----[page 0001A]----\nnon venit.\n",
+                encoding="utf-8",
+            )
+            config = PipelineConfig(path=base.path, root=base.root, data=data)
+            build_concordance(config, books=[1], include_lemmas=False)
+            build_retrieval_index(config)
+            provider = FakeProvider()
+            pipeline = EvidenceFirstPipeline(config, lexicon=FakeLexicon(), provider=provider)
+            original = self.chunk()
+            pipeline.run_chunk(original, through="prosecutor_initial")
+            first_witness_calls = provider.calls.count("witness_a")
+            first_prosecutor_calls = provider.calls.count("prosecutor")
+
+            updated = copy.deepcopy(original)
+            updated["annotations"] = [{
+                "annotation_id": "book01-test-ann-001",
+                "type": "source_note",
+                "content": "new note",
+                "source_unit_id": "book01-test",
+                "clean_offset": 0,
+            }]
+            pipeline.run_chunk(updated, through="prosecutor_initial")
+
+            self.assertEqual(provider.calls.count("witness_a"), first_witness_calls)
+            self.assertEqual(
+                provider.calls.count("prosecutor"), first_prosecutor_calls + 1
+            )
 
     def test_evidence_execution_error_fails_stage_and_preserves_receipt(self):
         with tempfile.TemporaryDirectory() as directory:

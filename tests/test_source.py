@@ -1,7 +1,12 @@
 from __future__ import annotations
 
 import unittest
+import json
+import tempfile
+from pathlib import Path
 
+from interpres.config import PipelineConfig, load_config
+from interpres.review import ReviewRepository
 from interpres.source import (
     SourceParseError,
     make_chunks,
@@ -151,6 +156,172 @@ class CselCtsSourceParserTest(unittest.TestCase):
         self.assertNotIn("apparatus text", parsed["text"])
         self.assertNotIn("Wrong book", parsed["text"])
 
+    def test_preserves_notes_and_uncertainty_as_linked_annotations(self):
+        xml = self.FIXTURE.replace(
+            "Prima <lb/> sententia <hi>fidelis</hi> est.<note>apparatus text</note>",
+            'Prima <lb/> sententia <hi>fidelis</hi><note type="footnote" n="7">cf. <title>Psalmus</title> I</note> est. <unclear reason="damage"/> <unclear>e</unclear>',
+        )
+        parsed = parse_csel_cts_source(xml, book=6)
+        first = parsed["source_units"][0]
+        linked = [
+            annotation
+            for annotation in parsed["annotations"]
+            if annotation["source_unit_id"] == first["source_unit_id"]
+        ]
+
+        self.assertEqual(
+            parsed["text"],
+            "Prima sententia fidelis est. e\n\nSecunda sententia manet.\n\nTertia sententia manet.",
+        )
+        self.assertEqual([item["type"] for item in linked], [
+            "source_note", "source_uncertainty", "source_uncertainty"
+        ])
+        self.assertEqual(linked[0]["content"], "cf. Psalmus I")
+        self.assertEqual(linked[0]["attributes"], {"type": "footnote", "n": "7"})
+        self.assertEqual(linked[0]["clean_offset"], first["clean_start"] + len("Prima sententia fidelis"))
+        self.assertEqual(linked[1]["clean_offset"], first["clean_start"] + len("Prima sententia fidelis est."))
+        self.assertEqual(linked[1]["content"], "")
+        self.assertEqual(linked[2]["content"], "e")
+        self.assertEqual(linked[2]["clean_end"], linked[2]["clean_offset"] + 1)
+        self.assertEqual(
+            first["annotation_ids"], [item["annotation_id"] for item in linked]
+        )
+
+        chunks = make_chunks(parsed, {
+            "target_source_units": 1,
+            "min_source_units": 1,
+            "max_source_units": 1,
+            "max_chars": 1000,
+            "context_units": 0,
+            "context_max_chars": 0,
+        })
+        self.assertEqual(
+            [item["annotation_id"] for item in chunks[0]["annotations"]],
+            [item["annotation_id"] for item in linked],
+        )
+        self.assertEqual(chunks[0]["annotations"][0]["content"], "cf. Psalmus I")
+        self.assertNotIn("apparatus text", chunks[0]["target_latin"])
+
+    def test_annotation_ids_and_chunk_artifacts_are_stable_and_source_linked(self):
+        original = self.FIXTURE.replace(
+            "Prima <lb/> sententia <hi>fidelis</hi> est.<note>apparatus text</note>",
+            'Prima <lb/> sententia <hi>fidelis</hi><note n="1">first</note>'
+            '<note n="2">second</note> est. <unclear/>',
+        )
+        parsed_once = parse_csel_cts_source(original, book=6)
+        parsed_twice = parse_csel_cts_source(original, book=6)
+        options = {
+            "target_source_units": 1,
+            "min_source_units": 1,
+            "max_source_units": 1,
+            "max_chars": 1000,
+            "context_units": 0,
+            "context_max_chars": 0,
+        }
+        chunks_once = make_chunks(parsed_once, options)
+        chunks_twice = make_chunks(parsed_twice, options)
+        self.assertEqual(parsed_once["annotations"], parsed_twice["annotations"])
+        self.assertEqual(chunks_once, chunks_twice)
+
+        first_unit = parsed_once["source_units"][0]
+        linked = [
+            item for item in parsed_once["annotations"]
+            if item["source_unit_id"] == first_unit["source_unit_id"]
+        ]
+        self.assertEqual([item["content"] for item in linked], ["first", "second", ""])
+        self.assertEqual([item["clean_offset"] for item in linked], [
+            first_unit["clean_start"] + len("Prima sententia fidelis"),
+            first_unit["clean_start"] + len("Prima sententia fidelis"),
+            first_unit["clean_start"] + len("Prima sententia fidelis est."),
+        ])
+        self.assertEqual(
+            [item["annotation_id"] for item in chunks_once[0]["annotations"]],
+            [item["annotation_id"] for item in linked],
+        )
+
+        changed_note = original.replace(">first</note>", ">revised</note>")
+        changed = parse_csel_cts_source(changed_note, book=6)
+        self.assertEqual(
+            [item["annotation_id"] for item in changed["annotations"]],
+            [item["annotation_id"] for item in parsed_once["annotations"]],
+        )
+        self.assertNotEqual(changed["annotations"], parsed_once["annotations"])
+        self.assertNotEqual(make_chunks(changed, options), chunks_once)
+
+    def test_csel_annotations_survive_chunk_artifact_and_review_loading(self):
+        xml = self.FIXTURE.replace(
+            "Prima <lb/> sententia <hi>fidelis</hi> est.<note>apparatus text</note>",
+            'Prima <lb/> sententia <hi>fidelis</hi><note type="footnote" n="7">cf. <title>Psalmus</title> I</note> est. <unclear reason="damage"/>',
+        )
+        parsed = parse_csel_cts_source(xml, book=6)
+        chunks = make_chunks(parsed, {
+            "target_source_units": 1,
+            "min_source_units": 1,
+            "max_source_units": 1,
+            "max_chars": 1000,
+            "context_units": 0,
+            "context_max_chars": 0,
+        })
+        first_chunk = chunks[0]
+
+        with tempfile.TemporaryDirectory() as directory:
+            base = load_config(
+                Path(__file__).resolve().parents[1]
+                / "projects" / "cassian-institutes" / "pipeline.yaml"
+            )
+            data = dict(base.data)
+            data["paths"] = dict(base.data["paths"])
+            data["paths"]["artifacts"] = str(Path(directory) / "artifacts")
+            data["paths"]["cache"] = str(Path(directory) / "cache")
+            data["paths"]["editorial_reviews"] = str(Path(directory) / "reviews.jsonl")
+            data["sync"] = {"enabled": False}
+            config = PipelineConfig(path=base.path, root=base.root, data=data)
+            chunks_path = config.path_value("artifacts") / "book06" / "chunks.jsonl"
+            chunks_path.parent.mkdir(parents=True)
+            chunks_path.write_text(
+                json.dumps(first_chunk, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
+
+            view = ReviewRepository(config, book=6).get_chunk(first_chunk["chunk_id"])
+
+        self.assertIsNotNone(view)
+        annotations = view["source"]["annotations"]
+        self.assertEqual([item["type"] for item in annotations], [
+            "source_note", "source_uncertainty"
+        ])
+        self.assertEqual(annotations[0]["content"], "cf. Psalmus I")
+        self.assertEqual(annotations[0]["attributes"], {"type": "footnote", "n": "7"})
+        self.assertEqual(annotations[1]["content"], "")
+        self.assertEqual(annotations[1]["attributes"], {"reason": "damage"})
+        self.assertTrue(all(item["source_unit_id"] == first_chunk["source_units"][0]["source_unit_id"] for item in annotations))
+        self.assertNotIn("Psalmus", view["source"]["target_latin"])
+
+    def test_local_cassian_book_six_annotation_counts_and_chunk_membership(self):
+        source_path = Path(__file__).resolve().parents[1] / "projects" / "cassian-institutes" / "book6.xml"
+        if not source_path.exists():
+            self.skipTest("local CSEL Book VI source is not present in this checkout")
+        parsed = parse_csel_cts_source(source_path.read_text(encoding="utf-8"), book=6)
+
+        self.assertEqual(sum(item["type"] == "source_note" for item in parsed["annotations"]), 25)
+        self.assertEqual(sum(item["type"] == "source_uncertainty" for item in parsed["annotations"]), 4)
+        self.assertEqual(
+            sum(item["type"] == "source_uncertainty" and not item["content"] for item in parsed["annotations"]),
+            3,
+        )
+        self.assertFalse(
+            any(item["content"] in parsed["text"] for item in parsed["annotations"] if item["type"] == "source_note")
+        )
+        chunks = make_chunks(parsed, {
+            "target_source_units": 1,
+            "min_source_units": 1,
+            "max_source_units": 1,
+            "max_chars": 10000,
+            "context_units": 0,
+            "context_max_chars": 0,
+        })
+        assigned = [item["annotation_id"] for chunk in chunks for item in chunk["annotations"]]
+        self.assertEqual(sorted(assigned), sorted(item["annotation_id"] for item in parsed["annotations"]))
+
     def test_extracts_chapter_opening_prose_before_sections_without_notes(self):
         xml = self.FIXTURE.replace(
             '<div n="1" subtype="chapter" type="textpart">\n'
@@ -171,6 +342,14 @@ class CselCtsSourceParserTest(unittest.TestCase):
         )
         self.assertEqual(parsed["text"].count("Opening words before the sections."), 1)
         self.assertNotIn("apparatus", parsed["text"])
+        self.assertEqual(
+            [(item["type"], item["source_unit_id"]) for item in parsed["annotations"][:1]],
+            [("source_note", "book06-chapter-001-introduction")],
+        )
+        self.assertEqual(
+            parsed["annotations"][0]["clean_offset"],
+            units[0]["clean_start"] + len("Opening words before the sections."),
+        )
 
     def test_does_not_create_an_empty_chapter_introduction(self):
         parsed = parse_csel_cts_source(self.FIXTURE, book=6)

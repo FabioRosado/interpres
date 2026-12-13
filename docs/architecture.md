@@ -46,6 +46,14 @@ Raw corpus text is transformed into processing units:
 2. **Chunk** — Group source units into processing chunks (target + context)
 3. **Artifacts** — Write `source.json`, `source_units.jsonl`, `chunks.jsonl`
 
+For CSEL TEI, notes and `<unclear>` markers are retained as linked source
+annotations, separate from canonical running text. Their TEI attributes and
+contents remain inspectable in the reviewer. A TEI note can contain a
+reference or textual apparatus; the parser does not infer its meaning, and the
+digital witness is not a fresh collation. Later review prompts may use this
+material as editorial context, never as an independent witness or proof. The
+blind translation witnesses continue to receive only the target text.
+
 ### Witnesses
 
 **Witnesses are independent AI translations of the target Latin.**

@@ -40,10 +40,11 @@ from .editorial import EditorialMemoryIndex
 from .evidence import EvidenceService, canonical_source_manifest
 from .prompts import (
     ADJUDICATOR_INPUT_BUDGET_POLICY_VERSION,
+    GROUNDED_PROSECUTOR_INPUT_BUDGET_POLICY_VERSION,
     PROSECUTOR_INPUT_BUDGET_POLICY_VERSION,
     budgeted_adjudicator_prompt,
+    budgeted_grounded_prosecutor_prompt,
     budgeted_prosecutor_prompt,
-    grounded_prosecutor_prompt,
     structural_prompt,
     witness_prompt,
 )
@@ -252,6 +253,15 @@ class ProsecutorInputBudgetError(RuntimeError):
         super().__init__(
             receipt.get("failure_reason")
             or "Prosecutor input exceeded its configured safe budget"
+        )
+        self.receipt = receipt
+
+
+class GroundedProsecutorInputBudgetError(RuntimeError):
+    def __init__(self, receipt: dict[str, Any]):
+        super().__init__(
+            receipt.get("failure_reason")
+            or "Grounded prosecutor input exceeded its configured safe budget"
         )
         self.receipt = receipt
 
@@ -556,6 +566,14 @@ class EvidenceFirstPipeline:
             inputs=inputs,
             dependencies=dependencies,
             model=model_identity,
+            # Witness cache identity is already fully represented by its exact
+            # prompt and stage inputs. The work-level fingerprint also covers
+            # TEI annotations, which these blind prompts intentionally omit.
+            source_identity_fingerprint=(
+                "witness-prompt-inputs-v1"
+                if stage in {"witness_a", "witness_b"}
+                else None
+            ),
         )
         existing = self.cache.load(stage, chunk["chunk_id"], cache_key)
         if existing and not force:
@@ -735,6 +753,33 @@ class EvidenceFirstPipeline:
                     {
                         "kind": "prosecutor_input_budget",
                         "policy_version": PROSECUTOR_INPUT_BUDGET_POLICY_VERSION,
+                        "provider_called": False,
+                    }
+                ],
+            )
+        except GroundedProsecutorInputBudgetError as exc:
+            record = stage_record(
+                stage=stage,
+                chunk_id=chunk["chunk_id"],
+                cache_key=cache_key,
+                cache_material=material,
+                pipeline_version=self.config.pipeline_version,
+                schema_version=self.config.schema_version,
+                prompt_version=self.config.prompt_version,
+                status="failed",
+                started_at=started,
+                output={"input_budget": exc.receipt},
+                error={
+                    "category": "grounded_prosecutor_input_budget_exceeded",
+                    "type": type(exc).__name__,
+                    "message": str(exc),
+                },
+                model=model_identity,
+                provider_attempts=[],
+                provenance=[
+                    {
+                        "kind": "grounded_prosecutor_input_budget",
+                        "policy_version": GROUNDED_PROSECUTOR_INPUT_BUDGET_POLICY_VERSION,
                         "provider_called": False,
                     }
                 ],
@@ -2204,20 +2249,71 @@ class EvidenceFirstPipeline:
                     else:
                         spec = self._model("prosecutor")
                         response_schema = prosecutor_schema()
-                        prompt = grounded_prosecutor_prompt(
-                            chunk, initial, prosecutor_evidence, self.task
+                        budgeted_prompt = budgeted_grounded_prosecutor_prompt(
+                            chunk,
+                            initial,
+                            prosecutor_evidence,
+                            response_schema=response_schema,
+                            budget=self.prosecutor_input_budget,
+                            task=self.task,
                         )
-                        prompt_digest = self._prompt_digest(prompt)
+                        prompt = budgeted_prompt.prompt
+                        prompt_digest = (
+                            self._prompt_digest(prompt) if prompt is not None else None
+                        )
+
+                        def validate_grounded_output(value: dict[str, Any]) -> dict[str, Any]:
+                            # The bounded grounding round cannot issue requests.
+                            # Repair only the observed contradictory status/list
+                            # pair; malformed requests and other invalid output
+                            # still pass through the ordinary strict validator.
+                            if (
+                                value.get("status") == "requires_evidence"
+                                and value.get("evidence_requests") == []
+                            ):
+                                value = dict(value)
+                                value["status"] = "unresolved"
+                                value["grounding_contract_correction"] = {
+                                    "from_status": "requires_evidence",
+                                    "to_status": "unresolved",
+                                    "reason": "bounded_grounding_round_cannot_issue_new_requests",
+                                }
+                            return validate_prosecutor(value, witness_gate=witness_gate)
+
                         operation = lambda: self._structured_call(
                             spec,
                             prompt,
-                            lambda value: validate_prosecutor(value, witness_gate=witness_gate),
+                            validate_grounded_output,
                             response_schema=response_schema,
                         )
+                        if not budgeted_prompt.fits or prompt is None:
+                            def grounded_budget_failure():
+                                raise GroundedProsecutorInputBudgetError(
+                                    budgeted_prompt.receipt
+                                )
+
+                            operation = grounded_budget_failure
+                        else:
+                            original_grounded_operation = operation
+
+                            def grounded_operation_with_budget_receipt():
+                                output, raw, actual_model, attempts, provenance = (
+                                    original_grounded_operation()
+                                )
+                                provenance.append(
+                                    {
+                                        "kind": "grounded_prosecutor_input_budget",
+                                        "receipt": budgeted_prompt.receipt,
+                                        "provider_called": True,
+                                    }
+                                )
+                                return output, raw, actual_model, attempts, provenance
+
+                            operation = grounded_operation_with_budget_receipt
                 result = self._stage(
                     stage="prosecutor_grounded",
                     chunk=chunk,
-                    inputs={"initial_key": records["prosecutor_initial"]["cache_key"], "research_key": records["research_prosecutor"]["cache_key"], "round_limit": configured_rounds, "prompt_digest": prompt_digest, "response_schema_digest": self._prompt_digest(json.dumps(response_schema, sort_keys=True)) if spec is not None else None},
+                    inputs={"initial_key": records["prosecutor_initial"]["cache_key"], "research_key": records["research_prosecutor"]["cache_key"], "round_limit": configured_rounds, "prompt_digest": prompt_digest, "input_budget": budgeted_prompt.receipt if spec is not None and configured_rounds >= 1 and initial.get("evidence_requests") else None, "response_schema_digest": self._prompt_digest(json.dumps(response_schema, sort_keys=True)) if spec is not None else None},
                     dependencies=[records["prosecutor_initial"], records["research_prosecutor"]],
                     operation=operation,
                     model=spec,

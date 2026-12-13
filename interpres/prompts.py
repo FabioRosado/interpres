@@ -11,6 +11,7 @@ from .tasks import TaskProfile, task_profile_from_chunk
 
 ADJUDICATOR_INPUT_BUDGET_POLICY_VERSION = 2
 PROSECUTOR_INPUT_BUDGET_POLICY_VERSION = 1
+GROUNDED_PROSECUTOR_INPUT_BUDGET_POLICY_VERSION = 1
 
 
 @dataclass(frozen=True)
@@ -923,9 +924,12 @@ def _prosecutor_annotations(chunk: dict[str, Any]) -> list[dict[str, Any]]:
                 "annotation_id",
                 "type",
                 "marker",
+                "attributes",
+                "content",
                 "reference",
                 "source_unit_id",
                 "clean_offset",
+                "clean_end",
                 "value",
             )
             if key in item
@@ -958,6 +962,11 @@ witness, or treat pretrained memory as evidence. Request precise evidence when
 an external claim matters.
 {_quorum_notice(witness_gate)}
 {_modernization_prosecutor_notice(task)}
+
+Edition annotations are editorial/source context, not Cassian's running text,
+not an independent witness, and not proof of a reading. Use them only as clues
+that must be checked against the authoritative Latin and other allowed evidence.
+An annotation may contain a reference or textual apparatus; do not assume which.
 
 Return minified VALID JSON with exactly: status
 (no_issue_found|insufficient_basis_to_challenge|requires_evidence|
@@ -995,7 +1004,7 @@ PRIORITIZED NON-PASS DETERMINISTIC FINDINGS:
 <<<
 {_compact_json(materials['flags'])}
 
-SOURCE ANNOTATION REFERENCES (source text omitted):
+EDITORIAL SOURCE CONTEXT (separate from running Latin and evidence receipts):
 <<<
 {_compact_json(materials['annotations'])}
 
@@ -1059,7 +1068,7 @@ def budgeted_prosecutor_prompt(
         # 25th high-value lexical record.
         "flags": [_prosecutor_flag(item) for item in mandatory_flags],
         "structural": relevant_structure[:16],
-        "annotations": _prosecutor_annotations(chunk)[:16],
+        "annotations": _prosecutor_annotations(chunk),
         "context_before": "",
         "context_after": "",
     }
@@ -1231,6 +1240,8 @@ from an unavailable subsystem. A retrieved source occurrence is evidence that
 text exists, but its interpretation may remain uncertain. CPDV is comparison
 help, not Latin authority. External research leads are not verified evidence.
 Withdraw or mark unresolved any allegation the receipts do not support.
+Because this round cannot make new requests, use `unresolved` rather than
+`requires_evidence` whenever a further request would otherwise be needed.
 {_modernization_prosecutor_notice(task)}
 
 Return the same VALID JSON prosecutor schema as minified one-line JSON, with
@@ -1246,10 +1257,72 @@ INITIAL PROSECUTOR REPORT:
 <<<
 {_compact_json(initial)}
 
+EDITORIAL SOURCE CONTEXT (not Cassian's running text or independent proof):
+<<<
+{_compact_json(chunk.get('annotations', []))}
+
 RETRIEVED EVIDENCE RECEIPTS:
 <<<
 {_compact_json(evidence)}
 """
+
+
+def budgeted_grounded_prosecutor_prompt(
+    chunk: dict[str, Any],
+    initial: dict[str, Any],
+    evidence: list[dict[str, Any]],
+    *,
+    response_schema: dict[str, Any],
+    budget: dict[str, Any],
+    task: TaskProfile | None = None,
+) -> BudgetedProsecutorPrompt:
+    """Build the bounded grounding request without dropping source annotations."""
+    task = task or task_profile_from_chunk(chunk)
+    max_prompt_bytes = int(budget.get("max_prompt_utf8_bytes", 44_000))
+    max_request_bytes = int(budget.get("max_request_utf8_bytes", 44_000))
+    max_tokens = int(budget.get("max_estimated_prompt_tokens", 16_000))
+    bytes_per_token = float(budget.get("estimator_bytes_per_token", 2.75))
+    if min(max_prompt_bytes, max_request_bytes, max_tokens) <= 0:
+        raise ValueError("Grounded prosecutor input budget limits must be positive")
+    if bytes_per_token <= 0:
+        raise ValueError(
+            "grounded_prosecutor_input_budget.estimator_bytes_per_token must be positive"
+        )
+
+    prompt = grounded_prosecutor_prompt(chunk, initial, evidence, task)
+    measurement = _prompt_measurement(
+        prompt,
+        response_schema=response_schema,
+        bytes_per_token=bytes_per_token,
+    )
+    limits = {
+        "max_prompt_utf8_bytes": max_prompt_bytes,
+        "max_request_utf8_bytes": max_request_bytes,
+        "max_estimated_prompt_tokens": max_tokens,
+        "estimator_bytes_per_token": bytes_per_token,
+    }
+    fits = (
+        measurement["prompt_utf8_bytes"] <= max_prompt_bytes
+        and measurement["request_utf8_bytes"] <= max_request_bytes
+        and measurement["estimated_prompt_tokens"] <= max_tokens
+    )
+    receipt: dict[str, Any] = {
+        "policy": "grounded_prosecutor_input_budget",
+        "policy_version": GROUNDED_PROSECUTOR_INPUT_BUDGET_POLICY_VERSION,
+        "limits": limits,
+        "final": measurement,
+        "included": {
+            "annotations": len(_prosecutor_annotations(chunk)),
+            "evidence_receipts": len(evidence),
+        },
+        "fits": fits,
+    }
+    if not fits:
+        receipt["failure_reason"] = (
+            "Grounded prosecutor prompt exceeds its configured safe input budget."
+        )
+        return BudgetedProsecutorPrompt(prompt=None, receipt=receipt)
+    return BudgetedProsecutorPrompt(prompt=prompt, receipt=receipt)
 
 
 def _render_adjudicator_prompt(
@@ -1405,6 +1478,14 @@ GROUNDED PROSECUTOR RESULT:
 COMPACT RELEVANT RETRIEVED EVIDENCE (full receipts are persisted separately):
 <<<
 {render_json(compact_evidence)}
+
+TEI notes may contain references or textual apparatus; do not assume which.
+Use them only as clues to check against authoritative Latin and allowed
+evidence. They cannot override the target text or settle a reading alone.
+
+EDITORIAL SOURCE CONTEXT (not the author's running text or independent proof):
+<<<
+{render_json(chunk.get('annotations', []))}
 """
 
 

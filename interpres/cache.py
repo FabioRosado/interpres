@@ -42,6 +42,7 @@ class StageCache:
         inputs: Any,
         dependencies: Iterable[dict[str, Any]] = (),
         model: dict[str, Any] | None = None,
+        source_identity_fingerprint: str | None = None,
     ) -> tuple[str, dict[str, Any]]:
         material = {
             "stage": stage,
@@ -65,6 +66,11 @@ class StageCache:
             ],
             "model": model,
         }
+        if source_identity_fingerprint is not None:
+            material["source_identity_fingerprint"] = source_identity_fingerprint
+            identity_material = dict(material)
+            identity_material["source_fingerprint"] = source_identity_fingerprint
+            return canonical_digest(identity_material), material
         return canonical_digest(material), material
 
     def path(self, stage: str, chunk_id: str, key: str) -> Path:

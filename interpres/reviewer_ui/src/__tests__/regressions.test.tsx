@@ -9,6 +9,7 @@ import { SourcePane } from '../components/SourcePane/SourcePane';
 import { MachineFinalPane } from '../components/MachineFinalPane/MachineFinalPane';
 import { AnnotatedText } from '../components/Annotations/AnnotatedText';
 import { EvidenceInspector } from '../components/Evidence/EvidenceInspector';
+import { ContextDrawer } from '../components/SourcePane/ContextDrawer';
 import { IssueNavigator } from '../components/IssueLedger/IssueNavigator';
 import { IssueLedger } from '../components/IssueLedger/IssueLedger';
 
@@ -169,6 +170,46 @@ describe('source and Machine Final mapping', () => {
     ] as AnnotationRecord[];
     const { container } = render(<AnnotatedText text="Isaiah" annotations={annotations} layers={{ deterministic: true, evidence: true }} />);
     expect(container.querySelector('[data-marker="2"]')).toBeTruthy();
+  });
+
+  it('shows linked edition notes and uncertainty markers as source context', () => {
+    const { getByText, container } = render(<ContextDrawer source={{
+      state: 'available',
+      target_latin: 'verba Latina',
+      context_before: null,
+      context_after: null,
+      units: [],
+      spans: [],
+      page_markers: [],
+      annotations: [{
+        annotation_id: 'ann-1',
+        type: 'source_note',
+        content: 'test-critical-apparatus-content',
+        source_unit_id: 'book06-chapter-013-section-002',
+        marker: 'note',
+        attributes: { type: 'footnote' },
+      }, {
+        annotation_id: 'ann-2',
+        type: 'source_uncertainty',
+        content: '',
+        source_unit_id: 'book06-chapter-013-section-002',
+        marker: 'unclear',
+        attributes: { reason: 'damage' },
+      }],
+    }} />);
+
+    expect(getByText('Edition/source context')).toBeTruthy();
+    expect(getByText(/not the author's running text/i)).toBeTruthy();
+    expect(getByText('Source note')).toBeTruthy();
+    expect(getByText('Source uncertainty')).toBeTruthy();
+    expect(getByText('test-critical-apparatus-content')).toBeTruthy();
+    expect(container.textContent).toContain('book06-chapter-013-section-002');
+    expect(container.textContent).toContain('unclear');
+    expect(container.textContent).toContain('damage');
+    expect(container.textContent).toContain('TEI attributes');
+    expect(container.textContent).toContain('Source unit');
+    expect(container.textContent).toContain('Empty marker; no text recorded');
+    expect(container.textContent).toContain('ann-1');
   });
 });
 
