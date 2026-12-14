@@ -180,6 +180,8 @@ class EvidenceRequestingProvider(FakeProvider):
         super().__init__()
         self.prosecutor_calls = 0
         self.adjudicator_calls = 0
+        self.grounded_prompts: list[str] = []
+        self.grounded_requests: list[tuple[str, dict | None]] = []
 
     def chat(
         self,
@@ -223,6 +225,8 @@ class EvidenceRequestingProvider(FakeProvider):
                     ],
                 }
             else:
+                self.grounded_prompts.append(prompt)
+                self.grounded_requests.append((prompt, response_schema))
                 value = {
                     "status": "grounded_challenge",
                     "summary": "The retrieved occurrence confirms inspectable usage.",
@@ -279,6 +283,26 @@ class EvidenceRequestingProvider(FakeProvider):
             attempts=[{"provider": "fake", "outcome": "complete"}],
             fallback_used=False,
         )
+
+
+class FixedReceiptEvidenceService:
+    """Test boundary for supplying deterministic retrieved receipts to the pipeline."""
+
+    def __init__(self, receipts):
+        self.receipts = receipts
+        self.scripture = None
+
+    def cache_identity(self):
+        return {"fixture": "fixed-receipts-v1"}
+
+    def execute_round(self, requests, *, requested_by, chunk):
+        return {
+            "requests": requests,
+            "request_limit": len(requests),
+            "executed_requests": requests,
+            "omitted_requests_count": 0,
+            "evidence": self.receipts,
+        }
 
 
 class EmptyGroundedRequestProvider(EvidenceRequestingProvider):
@@ -1846,6 +1870,333 @@ class PipelineVerticalTest(unittest.TestCase):
             self.assertNotIn(
                 "grounding_contract_correction", grounded_record.get("output") or {}
             )
+
+    def test_grounded_evidence_overflow_compacts_at_pipeline_boundary(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = load_config()
+            config_data = copy.deepcopy(base.data)
+            config_data["paths"]["cache"] = str(Path(directory) / "cache")
+            config_data["paths"]["concordance"] = str(Path(directory) / "missing.jsonl")
+            config_data["prosecutor_input_budget"] = {
+                "max_prompt_utf8_bytes": 44000,
+                "max_request_utf8_bytes": 44000,
+                "max_estimated_prompt_tokens": 16000,
+                "estimator_bytes_per_token": 2.75,
+            }
+            config = PipelineConfig(path=base.path, root=base.root, data=config_data)
+            receipts = [
+                {
+                    "evidence_id": f"ev-overflow-{receipt_index}",
+                    "request": {
+                        "kind": "corpus_related",
+                        "query": f"query {receipt_index}",
+                        "reason": "retain this request context",
+                    },
+                    "requested_by": "prosecutor",
+                    "retrieved_at": "2026-12-14T00:00:00Z",
+                    "source_annotation_verified": False,
+                    "textual_match_verified": False,
+                    "status": "found",
+                    "evidence_class": "related_corpus",
+                    "retrieval_method": "fixture-index",
+                    "results": [
+                        {
+                            "score": 1.0 - (result_index / 100),
+                            "lexical_score": 0.5,
+                            "latent_score": 0.5,
+                            "index_digest": "b" * 64,
+                            "match_kind": "related",
+                            "text": f"source text {receipt_index}-{result_index} "
+                            + ("context " * 65),
+                            "source_unit_id": f"unit-{receipt_index}-{result_index}",
+                            "book": 6,
+                            "annotation_detail": f"edition note {receipt_index}-{result_index}",
+                            "provenance": {
+                                "corpus": "CSEL",
+                                "work": "Cassian Institutes",
+                                "edition_locator": f"CSEL-locus-{receipt_index}-{result_index}",
+                                "source_unit_id": f"unit-{receipt_index}-{result_index}",
+                            },
+                        }
+                        for result_index in range(8)
+                    ],
+                }
+                for receipt_index in range(6)
+            ]
+            receipts.append({
+                "evidence_id": "ev-glossary-analyses",
+                "request": {
+                    "kind": "glossary",
+                    "query": " ".join(f"glossary-token-{i}" for i in range(8)),
+                },
+                "requested_by": "prosecutor",
+                "status": "found",
+                "evidence_class": "verified_evidence",
+                "provenance": {"backend": "fixture-lexicon", "contract": "v1"},
+                "results": [
+                    {
+                        "token": f"glossary-token-{analysis_index}",
+                        "found": True,
+                        "senses": [
+                            {
+                                "lemma": f"glossary-lemma-{analysis_index}",
+                                "gloss": f"meaning {analysis_index}",
+                            }
+                        ],
+                        "candidates": [
+                            {
+                                "lemma": f"glossary-candidate-{analysis_index}",
+                                "pos": "n",
+                                "inflection": f"case-{analysis_index}",
+                            }
+                        ],
+                    }
+                    for analysis_index in range(8)
+                ],
+            })
+            provider = EvidenceRequestingProvider()
+            pipeline = EvidenceFirstPipeline(
+                config, lexicon=FakeLexicon(), provider=provider
+            )
+            pipeline._evidence = FixedReceiptEvidenceService(receipts)
+
+            result = pipeline.run_chunk(self.chunk(), through="prosecutor_grounded")
+
+            grounded_record = result["records"].get("prosecutor_grounded")
+            self.assertIsNotNone(grounded_record, result)
+            self.assertEqual(result["failed_stage"], None, grounded_record)
+            self.assertEqual(grounded_record["status"], "complete")
+            self.assertEqual(len(provider.grounded_prompts), 1)
+            prompt = provider.grounded_prompts[0]
+            self.assertEqual(len(provider.grounded_requests), 1)
+            boundary_prompt, response_schema = provider.grounded_requests[0]
+            self.assertEqual(boundary_prompt, prompt)
+            self.assertIsInstance(response_schema, dict)
+            for receipt_index in range(6):
+                self.assertIn(f"ev-overflow-{receipt_index}", prompt)
+            budget_receipt = grounded_record["provenance"][-1]["receipt"]
+            self.assertTrue(budget_receipt["fits"], budget_receipt)
+            self.assertEqual(
+                budget_receipt["evidence_compaction"]["mode"],
+                "redundant_result_metadata_removed",
+            )
+            self.assertGreater(
+                budget_receipt["original"]["request_utf8_bytes"], 44000
+            )
+            self.assertEqual(
+                [
+                    entry["included_result_count"]
+                    for entry in budget_receipt["evidence_compaction"]["receipts"]
+                ],
+                [8] * 7,
+            )
+            # The pipeline must preserve every result, including later ordered
+            # lexical analyses that have no relevance ranking.
+            for receipt_index in range(6):
+                for result_index in range(8):
+                    self.assertIn(
+                        f'"source_unit_id":"unit-{receipt_index}-{result_index}"',
+                        prompt,
+                    )
+                    self.assertIn(
+                        f"source text {receipt_index}-{result_index}", prompt
+                    )
+            self.assertIn('"query":"query 0"', prompt)
+            self.assertIn('"reason":"retain this request context"', prompt)
+            self.assertIn('"source_annotation_verified":false', prompt)
+            self.assertIn('"textual_match_verified":false', prompt)
+            self.assertIn('"status":"found"', prompt)
+            self.assertIn('"evidence_class":"related_corpus"', prompt)
+            self.assertIn('"corpus":"CSEL"', prompt)
+            self.assertIn('"work":"Cassian Institutes"', prompt)
+            self.assertIn('"annotation_detail":"edition note 5-7"', prompt)
+            self.assertIn('"edition_locator":"CSEL-locus-5-7"', prompt)
+            self.assertIn('"backend":"fixture-lexicon"', prompt)
+            self.assertNotIn("lexical_score", prompt)
+            self.assertNotIn("latent_score", prompt)
+            self.assertNotIn('"index_digest"', prompt)
+            self.assertNotIn('"score":', prompt)
+            self.assertIn("ev-glossary-analyses", prompt)
+            for analysis_index in range(8):
+                self.assertIn(f'"token":"glossary-token-{analysis_index}"', prompt)
+                self.assertIn(f'"lemma":"glossary-lemma-{analysis_index}"', prompt)
+                self.assertIn(
+                    f'"gloss":"meaning {analysis_index}"', prompt
+                )
+                self.assertIn(
+                    f'"lemma":"glossary-candidate-{analysis_index}"', prompt
+                )
+            self.assertLessEqual(
+                budget_receipt["final"]["prompt_utf8_bytes"], 44000
+            )
+            self.assertLessEqual(
+                budget_receipt["final"]["request_utf8_bytes"], 44000
+            )
+            # Independently measure the prompt and schema captured at the
+            # provider boundary. Do not use the production budget receipt as
+            # the oracle for whether the request that would be sent fits.
+            boundary_prompt_bytes = len(boundary_prompt.encode("utf-8"))
+            boundary_schema_bytes = len(
+                json.dumps(
+                    response_schema,
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                    sort_keys=True,
+                ).encode("utf-8")
+            )
+            self.assertLessEqual(boundary_prompt_bytes, 44000)
+            independently_measured_request_bytes = (
+                boundary_prompt_bytes + boundary_schema_bytes
+            )
+            self.assertLessEqual(
+                independently_measured_request_bytes, 44000
+            )
+            self.assertEqual(
+                budget_receipt["final"]["request_utf8_bytes"],
+                independently_measured_request_bytes,
+            )
+            self.assertLessEqual(
+                budget_receipt["final"]["estimated_prompt_tokens"], 16000
+            )
+
+    def test_grounded_evidence_that_cannot_fit_fails_before_grounded_call(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = load_config()
+            config_data = copy.deepcopy(base.data)
+            config_data["paths"]["cache"] = str(Path(directory) / "cache")
+            config_data["paths"]["concordance"] = str(Path(directory) / "missing.jsonl")
+            config_data["prosecutor_input_budget"] = {
+                "max_prompt_utf8_bytes": 9000,
+                "max_request_utf8_bytes": 9000,
+                "max_estimated_prompt_tokens": 4000,
+                "estimator_bytes_per_token": 2.75,
+            }
+            config = PipelineConfig(path=base.path, root=base.root, data=config_data)
+            receipts = [{
+                "evidence_id": "ev-unfit",
+                "request": {"kind": "glossary", "query": "required Latin analysis"},
+                "status": "found",
+                "evidence_class": "verified_evidence",
+                "results": [
+                    {
+                        "token": f"unfit-token-{analysis_index}",
+                        "found": True,
+                        "senses": [{
+                            "lemma": f"unfit-lemma-{analysis_index}",
+                            "gloss": "required lexical evidence " * 100,
+                        }],
+                        "candidates": [],
+                    }
+                    for analysis_index in range(8)
+                ],
+            }]
+            provider = EvidenceRequestingProvider()
+            pipeline = EvidenceFirstPipeline(
+                config, lexicon=FakeLexicon(), provider=provider
+            )
+            pipeline._evidence = FixedReceiptEvidenceService(receipts)
+
+            result = pipeline.run_chunk(self.chunk(), through="prosecutor_grounded")
+
+            grounded_record = result["records"].get("prosecutor_grounded")
+            self.assertIsNotNone(grounded_record, result)
+            self.assertEqual(result["failed_stage"], "prosecutor_grounded")
+            self.assertEqual(grounded_record["status"], "failed")
+            self.assertFalse(grounded_record["output"]["input_budget"]["fits"])
+            self.assertEqual(
+                grounded_record["output"]["input_budget"]["evidence_compaction"]["receipts"][0]["original_result_count"],
+                8,
+            )
+            self.assertEqual(
+                grounded_record["output"]["input_budget"]["evidence_compaction"]["receipts"][0]["included_result_count"],
+                8,
+            )
+            self.assertEqual(
+                grounded_record["output"]["input_budget"]["evidence_compaction"]["mode"],
+                "redundant_result_metadata_removed",
+            )
+            self.assertEqual(provider.grounded_prompts, [])
+            self.assertEqual(grounded_record["provider_attempts"], [])
+
+    def test_grounded_byte_and_token_limits_fail_independently(self):
+        # Keep one dimension permissive in each subcase so the failure proves
+        # the other configured limit is enforced at the real pipeline boundary.
+        cases = (
+            {
+                "name": "request byte limit",
+                "budget": {
+                    "max_prompt_utf8_bytes": 100000,
+                    "max_request_utf8_bytes": 15000,
+                    "max_estimated_prompt_tokens": 50000,
+                    "estimator_bytes_per_token": 1000000,
+                },
+                "expected_overflow": "request_utf8_bytes",
+                "expected_limit": "max_request_utf8_bytes",
+                "expected_non_overflow": "estimated_prompt_tokens",
+                "expected_non_overflow_limit": "max_estimated_prompt_tokens",
+            },
+            {
+                "name": "estimated token limit",
+                "budget": {
+                    "max_prompt_utf8_bytes": 100000,
+                    "max_request_utf8_bytes": 100000,
+                    # Keep the initial prosecutor request admissible, while the
+                    # long retrieved query makes the grounded request exceed
+                    # this independent token cap.
+                    "max_estimated_prompt_tokens": 1000,
+                    "estimator_bytes_per_token": 1000000,
+                },
+                "expected_overflow": "estimated_prompt_tokens",
+                "expected_limit": "max_estimated_prompt_tokens",
+                "expected_non_overflow": "request_utf8_bytes",
+                "expected_non_overflow_limit": "max_request_utf8_bytes",
+            },
+        )
+        for case in cases:
+            with self.subTest(case=case["name"]), tempfile.TemporaryDirectory() as directory:
+                base = load_config()
+                config_data = copy.deepcopy(base.data)
+                config_data["paths"]["cache"] = str(Path(directory) / "cache")
+                config_data["paths"]["concordance"] = str(Path(directory) / "missing.jsonl")
+                config_data["prosecutor_input_budget"] = case["budget"]
+                config = PipelineConfig(path=base.path, root=base.root, data=config_data)
+                receipts = [{
+                    "evidence_id": f"ev-{case['name']}",
+                    "request": {"query": "required source query " + ("detail " * 1800)},
+                    "status": "found",
+                    "evidence_class": "related_corpus",
+                    "results": [],
+                }]
+                provider = EvidenceRequestingProvider()
+                pipeline = EvidenceFirstPipeline(
+                    config, lexicon=FakeLexicon(), provider=provider
+                )
+                pipeline._evidence = FixedReceiptEvidenceService(receipts)
+
+                result = pipeline.run_chunk(
+                    self.chunk(), through="prosecutor_grounded"
+                )
+
+                grounded_record = result["records"].get("prosecutor_grounded")
+                self.assertIsNotNone(grounded_record, result)
+                self.assertEqual(result["failed_stage"], "prosecutor_grounded")
+                self.assertEqual(grounded_record["status"], "failed")
+                measurement = grounded_record["output"]["input_budget"]["final"]
+                limits = grounded_record["output"]["input_budget"]["limits"]
+                self.assertGreater(
+                    measurement[case["expected_overflow"]],
+                    limits[case["expected_limit"]],
+                )
+                self.assertLessEqual(
+                    measurement[case["expected_non_overflow"]],
+                    limits[case["expected_non_overflow_limit"]],
+                )
+                self.assertLessEqual(
+                    measurement["prompt_utf8_bytes"],
+                    limits["max_prompt_utf8_bytes"],
+                )
+                self.assertEqual(provider.grounded_prompts, [])
+                self.assertEqual(grounded_record["provider_attempts"], [])
 
     def test_source_annotations_reach_review_prompt_but_not_blind_witness(self):
         chunk = self.chunk()

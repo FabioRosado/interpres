@@ -11,7 +11,7 @@ from .tasks import TaskProfile, task_profile_from_chunk
 
 ADJUDICATOR_INPUT_BUDGET_POLICY_VERSION = 2
 PROSECUTOR_INPUT_BUDGET_POLICY_VERSION = 1
-GROUNDED_PROSECUTOR_INPUT_BUDGET_POLICY_VERSION = 1
+GROUNDED_PROSECUTOR_INPUT_BUDGET_POLICY_VERSION = 3
 
 
 @dataclass(frozen=True)
@@ -1230,9 +1230,14 @@ def grounded_prosecutor_prompt(
     initial: dict[str, Any],
     evidence: list[dict[str, Any]],
     task: TaskProfile | None = None,
+    *,
+    compaction_notice: str | None = None,
 ) -> str:
     task = task or task_profile_from_chunk(chunk)
     brief = task.prosecutor_brief()
+    compaction_section = (
+        f"\n{compaction_notice}\n" if compaction_notice else ""
+    )
     return f"""Ground the earlier prosecutor report using ONLY the receipts supplied below.
 
 Do not treat a model assertion as evidence. Distinguish `no_evidence_found`
@@ -1264,7 +1269,63 @@ EDITORIAL SOURCE CONTEXT (not Cassian's running text or independent proof):
 RETRIEVED EVIDENCE RECEIPTS:
 <<<
 {_compact_json(evidence)}
+{compaction_section}
 """
+
+
+def _compact_grounded_prosecutor_evidence(
+    evidence: list[dict[str, Any]], *, remove_result_diagnostics: bool = False
+) -> list[dict[str, Any]]:
+    """Keep every receipt while removing retrieval diagnostics from model input.
+
+    Evidence records remain complete in the research stage cache. This projection
+    keeps receipt identity, request, verification state, source text, and source
+    provenance visible to the bounded grounding call.
+    """
+    compact: list[dict[str, Any]] = []
+    for receipt in evidence:
+        if not isinstance(receipt, dict):
+            continue
+        raw_results = receipt.get("results", [])
+        if not isinstance(raw_results, list):
+            raw_results = []
+        results: list[dict[str, Any]] = []
+        for result in raw_results:
+            if not isinstance(result, dict):
+                continue
+            # Keep the complete result shape by default. The explicitly named
+            # fields below are index diagnostics; unknown result fields may be
+            # part of a source annotation or lexical-analysis contract.
+            projected = {
+                key: value
+                for key, value in result.items()
+                if key not in {"lexical_score", "latent_score", "index_digest"}
+            }
+            if remove_result_diagnostics:
+                # Scores explain retrieval ranking but are not evidence about
+                # Cassian's wording. Keep all result records and source content.
+                projected.pop("score", None)
+            provenance = result.get("provenance")
+            if isinstance(provenance, dict):
+                projected_provenance = dict(provenance)
+                if remove_result_diagnostics:
+                    # Avoid repeating source identifiers already carried by
+                    # the result itself; retain any distinct provenance.
+                    projected_provenance = {
+                        key: value
+                        for key, value in projected_provenance.items()
+                        if projected.get(key) != value
+                    }
+                if projected_provenance:
+                    projected["provenance"] = projected_provenance
+            results.append(projected)
+        compact_receipt = {
+            key: value for key, value in receipt.items()
+            if key not in {"retrieved_at", "result_count", "included_result_count"}
+        }
+        compact_receipt["results"] = results
+        compact.append(compact_receipt)
+    return compact
 
 
 def budgeted_grounded_prosecutor_prompt(
@@ -1291,29 +1352,117 @@ def budgeted_grounded_prosecutor_prompt(
 
     prompt = grounded_prosecutor_prompt(chunk, initial, evidence, task)
     measurement = _prompt_measurement(
-        prompt,
-        response_schema=response_schema,
-        bytes_per_token=bytes_per_token,
+        prompt, response_schema=response_schema, bytes_per_token=bytes_per_token
     )
+    original_measurement = measurement
     limits = {
         "max_prompt_utf8_bytes": max_prompt_bytes,
         "max_request_utf8_bytes": max_request_bytes,
         "max_estimated_prompt_tokens": max_tokens,
         "estimator_bytes_per_token": bytes_per_token,
     }
-    fits = (
+
+    def fits_within_budget(value: dict[str, int]) -> bool:
+        return (
+            value["prompt_utf8_bytes"] <= max_prompt_bytes
+            and value["request_utf8_bytes"] <= max_request_bytes
+            and value["estimated_prompt_tokens"] <= max_tokens
+        )
+
+    fits = fits_within_budget(measurement)
+    compaction_mode = "none"
+    compaction_attempts: list[dict[str, Any]] = []
+    if not fits:
+        # Preserve every evidence result. First remove fields outside the
+        # evidence contract, then remove ranking diagnostics and provenance
+        # values duplicated on each result. If complete evidence still cannot
+        # fit, the stage fails closed rather than dropping analyses.
+        for mode, remove_result_diagnostics, notice in (
+            (
+                "receipt_diagnostics_removed",
+                False,
+                (
+                    "Budget compaction removed retrieval diagnostics; complete receipts "
+                    "remain in the research stage record."
+                ),
+            ),
+            (
+                "redundant_result_metadata_removed",
+                True,
+                (
+                    "Budget compaction removed retrieval scores and duplicate provenance; "
+                    "all evidence results remain in this request."
+                ),
+            ),
+        ):
+            candidate_evidence = _compact_grounded_prosecutor_evidence(
+                evidence, remove_result_diagnostics=remove_result_diagnostics
+            )
+            candidate_prompt = grounded_prosecutor_prompt(
+                chunk,
+                initial,
+                candidate_evidence,
+                task,
+                compaction_notice=notice,
+            )
+            candidate_measurement = _prompt_measurement(
+                candidate_prompt,
+                response_schema=response_schema,
+                bytes_per_token=bytes_per_token,
+            )
+            prompt = candidate_prompt
+            measurement = candidate_measurement
+            compaction_mode = mode
+            compaction_attempts.append(
+                {
+                    "mode": mode,
+                    "measurement": candidate_measurement,
+                    "fits": fits_within_budget(candidate_measurement),
+                }
+            )
+            candidate_fits = fits_within_budget(measurement)
+            if candidate_fits:
+                fits = True
+                break
+
+    fits = fits and (
         measurement["prompt_utf8_bytes"] <= max_prompt_bytes
         and measurement["request_utf8_bytes"] <= max_request_bytes
         and measurement["estimated_prompt_tokens"] <= max_tokens
+    )
+    receipt_evidence = (
+        _compact_grounded_prosecutor_evidence(
+            evidence,
+            remove_result_diagnostics=(
+                compaction_mode == "redundant_result_metadata_removed"
+            ),
+        )
+        if compaction_mode != "none"
+        else evidence
     )
     receipt: dict[str, Any] = {
         "policy": "grounded_prosecutor_input_budget",
         "policy_version": GROUNDED_PROSECUTOR_INPUT_BUDGET_POLICY_VERSION,
         "limits": limits,
+        "original": original_measurement,
         "final": measurement,
         "included": {
             "annotations": len(_prosecutor_annotations(chunk)),
             "evidence_receipts": len(evidence),
+        },
+        "evidence_compaction": {
+            "mode": compaction_mode,
+            "attempts": compaction_attempts,
+            "receipts": [
+                {
+                    "evidence_id": item.get("evidence_id"),
+                    "original_result_count": item.get(
+                        "result_count", len(item.get("results", []))
+                    ),
+                    "included_result_count": len(item.get("results", [])),
+                }
+                for item in receipt_evidence
+            ],
         },
         "fits": fits,
     }
@@ -1322,7 +1471,10 @@ def budgeted_grounded_prosecutor_prompt(
             "Grounded prosecutor prompt exceeds its configured safe input budget."
         )
         return BudgetedProsecutorPrompt(prompt=None, receipt=receipt)
-    return BudgetedProsecutorPrompt(prompt=prompt, receipt=receipt)
+    return BudgetedProsecutorPrompt(
+        prompt=prompt if fits else None,
+        receipt=receipt,
+    )
 
 
 def _render_adjudicator_prompt(
