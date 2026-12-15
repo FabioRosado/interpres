@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-bae6cec1-a6fb-4e23-afda-87d78b9f199d",
+  "revision_number": 1,
+  "created_at": "2026-09-29T11:35:43.173571Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-004.p002--homily-003-section-004.p002-03490fdad3",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "And so in order that you might learn that the polity of the latter people shone forth previously to the origin of the former, the child that has the hand stretched forth does not show itself entire, but draws it back again; and after his brother had glided forth whole, then he too appears entire. And this took place also with regard to the two nations. I mean, that after the polity of the Church had been manifested in the times of Abraham, and then had been withdrawn in the midst of its course, the Jewish people came, and the legal polity, and then the new people appeared entire with their own laws. Wherefore also the midwife says, \"Why was the hedge broken up for you?\" because the law coming in had broken in upon the freedom of the polity. For indeed the Scripture is ever wont to call the law a hedge; as the prophet says: \"You have broken down her hedge, so that all they which pass by the way do pluck off her grapes:\" and, \"I have set a hedge about it:\" and Paul, \"Having broken down the middle wall of the hedge.\" But others say, that the saying, \"Why was the hedge broken up for you?\" was spoken regarding the new people: for this at its coming put down the law.",
+    "final_draft_digest": "88d0b9d174abdaf71f19ae1071e3ed4c57a0da80a3c5599aa9367de41dca5559",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "11ef916216b19fad1c530f6ef9feb5a4a977d3fb1ecfc6c681045e2122807e13",
+    "final_artifact_id": "799bbcb89cee601691cd200b32895fbd9304b895ac7f210170fac4527a97e149"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "And so, in order that you might learn that the polity of the latter people shone forth before the origin of the former, the child who stretches forth his hand does not appear entirely, but draws it back again; and after his brother had come forth completely, then he too appears entire. And this also took place with regard to the two nations. I mean that, after the polity of the Church had been manifested in the times of Abraham and then withdrawn in the midst of its course, the Jewish people came, together with the polity of the Law; and then the new people appeared entire with their own laws. For this reason the midwife also says, “Why was the hedge broken up for you?” because the coming of the Law had broken in upon the freedom of the polity. For indeed Scripture is accustomed to call the Law a hedge, as the prophet says: “You have broken down her hedge, so that all they which pass by the way do pluck off her grapes”; and, “I have set a hedge about it”; and Paul, “Having broken down the middle wall of the hedge.” But others say that the saying, “Why was the hedge broken up for you?” was spoken regarding the new people: for this, at its coming, put down the Law.",
+    "translation_digest": "0416af263a284d5b8a0eefee0a1ea82a51b34fbbafce33d072cebb38b39b1691",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

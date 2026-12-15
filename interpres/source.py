@@ -358,6 +358,8 @@ def parse_csel_cts_source(
     *,
     book: int,
     metadata: dict[str, Any] | None = None,
+    corrections: list[dict[str, Any]] | None = None,
+    heading_corrections: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Parse the CSEL-dev EpiDoc/CTS TEI structure into chapter-section units.
 
@@ -386,6 +388,8 @@ def parse_csel_cts_source(
     )
     if book_division is None:
         raise SourceParseError(f"Could not find CSEL CTS book {book}")
+
+    applied_corrections: list[dict[str, Any]] = []
 
     def running_text_with_annotations(
         element: ET.Element,
@@ -436,9 +440,38 @@ def parse_csel_cts_source(
         visit(element)
         marked_text = re.sub(r"\s+", " ", "".join(fragments)).strip()
         marked_text = re.sub(r"\s+([,.;:!?])", r"\1", marked_text)
+        resolved_markers: set[str] = set()
+        for correction in corrections or []:
+            if correction["source_unit_id"] != source_unit_id:
+                continue
+            old, new = correction["old"], correction["new"]
+            resolved_marker = None
+            if "{unclear}" in old:
+                candidates = [
+                    marker
+                    for marker, annotation in markers
+                    if annotation["type"] == "source_uncertainty"
+                    and marked_text.count(old.replace("{unclear}", marker)) == 1
+                ]
+                if len(candidates) != 1:
+                    raise SourceParseError(
+                        f"Source correction {source_unit_id}: ambiguous unclear marker"
+                    )
+                resolved_marker = candidates[0]
+                old = old.replace("{unclear}", resolved_marker)
+            if not old or marked_text.count(old) != 1:
+                raise SourceParseError(
+                    f"Source correction {source_unit_id}: expected one occurrence of {old!r}"
+                )
+            marked_text = marked_text.replace(old, new, 1)
+            if resolved_marker:
+                resolved_markers.add(resolved_marker)
+            applied_corrections.append(correction)
         annotations: list[dict[str, Any]] = []
         text = marked_text
         for marker, annotation in markers:
+            if marker in resolved_markers:
+                continue
             marker_offset = text.find(marker)
             if marker_offset < 0:
                 raise SourceParseError("Could not preserve a CSEL source annotation anchor")
@@ -469,6 +502,20 @@ def parse_csel_cts_source(
         for child in book_division.findall(f"{CTS_TEI_NAMESPACE}div")
         if child.get("type") == "textpart" and child.get("subtype") == "chapter"
     ]
+    chapter_numbers = [
+        int(chapter.get("n")) for chapter in chapters if chapter.get("n", "").isdigit()
+    ]
+    expected_count = (metadata or {}).get("expected_chapter_count")
+    if len(chapter_numbers) != len(chapters) or chapter_numbers != list(
+        range(1, len(chapters) + 1)
+    ):
+        raise SourceParseError(
+            f"CSEL CTS book {book} has missing, duplicate, or unordered chapters: {chapter_numbers}"
+        )
+    if expected_count is not None and len(chapters) != int(expected_count):
+        raise SourceParseError(
+            f"CSEL CTS book {book} has {len(chapters)} chapters; expected {expected_count}"
+        )
     for chapter in chapters:
         chapter_number = chapter.get("n")
         if not chapter_number:
@@ -480,6 +527,15 @@ def parse_csel_cts_source(
         ]
         if not sections:
             raise SourceParseError(f"CSEL CTS chapter {chapter_number} has no sections")
+        section_numbers = [
+            int(section.get("n")) for section in sections if section.get("n", "").isdigit()
+        ]
+        if len(section_numbers) != len(sections) or section_numbers != list(
+            range(1, len(sections) + 1)
+        ):
+            raise SourceParseError(
+                f"CSEL CTS chapter {chapter_number} has missing, duplicate, or unordered sections: {section_numbers}"
+            )
         chapter_number_int = int(chapter_number)
 
         # CTS/EpiDoc may place chapter-opening prose directly in the chapter
@@ -568,6 +624,50 @@ def parse_csel_cts_source(
 
     if not chapters:
         raise SourceParseError(f"CSEL CTS book {book} contains no numbered chapters")
+    if len(applied_corrections) != len(corrections or []):
+        raise SourceParseError("A CSEL source correction did not match a source unit")
+    # Flag high-confidence OCR debris; keep the diplomatic reading intact for review.
+    suspicious_token = re.compile(r"\b[A-Z]{2,}\b|\b[A-Za-z]+-[.\\']?\s+[A-Za-z]+\b")
+    for unit in units:
+        for match in suspicious_token.finditer(unit["text"]):
+            annotations.append(
+                {
+                    "annotation_id": f"{unit['source_unit_id']}-ocr-{match.start():04d}",
+                    "type": "source_suspicion",
+                    "source_unit_id": unit["source_unit_id"],
+                    "content": match.group(0),
+                    "clean_offset": unit["clean_start"] + match.start(),
+                    "clean_end": unit["clean_start"] + match.end(),
+                }
+            )
+            unit["annotation_ids"].append(annotations[-1]["annotation_id"])
+    chapter_headings = []
+    applied_heading_corrections: list[dict[str, Any]] = []
+    toc_divisions = edition.findall(f"{CTS_TEI_NAMESPACE}div[@subtype='toc']")
+    if len(toc_divisions) >= book:
+        for paragraph in toc_divisions[book - 1].findall(f"{CTS_TEI_NAMESPACE}p"):
+            heading = re.sub(r"\s+", " ", "".join(paragraph.itertext())).strip()
+            numeral = re.match(r"^([IVXLCDM]+)\.\s+", heading)
+            if numeral:
+                chapter_headings.append(
+                    {"chapter": _roman_to_int(numeral.group(1)), "latin": heading}
+                )
+        if [item["chapter"] for item in chapter_headings] != chapter_numbers:
+            raise SourceParseError(
+                f"CSEL CTS book {book} TOC does not match the chapter sequence"
+            )
+    for correction in heading_corrections or []:
+        matches = [
+            item for item in chapter_headings
+            if item["chapter"] == correction["chapter"]
+            and item["latin"] == correction["old"]
+        ]
+        if len(matches) != 1:
+            raise SourceParseError(
+                f"CSEL CTS heading correction did not match chapter {correction['chapter']}"
+            )
+        matches[0]["latin"] = correction["new"]
+        applied_heading_corrections.append(correction)
     clean_text = "\n\n".join(clean_parts)
     return {
         "schema_version": 1,
@@ -580,6 +680,9 @@ def parse_csel_cts_source(
         "source_units": units,
         "page_markers": [],
         "annotations": annotations,
+        "source_corrections": applied_corrections,
+        "chapter_headings": chapter_headings,
+        "heading_corrections": applied_heading_corrections,
         "unmatched_footnote_definitions": {},
     }
 
@@ -1228,6 +1331,14 @@ def make_chunks(parsed: dict[str, Any], chunking: dict[str, Any]) -> list[dict[s
                 },
                 "source_text": target_source,
                 "target_latin": target_source,
+                "chapter_heading": next(
+                    (
+                        item["latin"]
+                        for item in parsed.get("chapter_headings", [])
+                        if item["chapter"] == selected[0].get("chapter_number")
+                    ),
+                    "",
+                ),
                 "context_before": context_before,
                 "context_after": context_after,
                 "latin": {
@@ -1263,6 +1374,32 @@ def parse_configured_source(config: PipelineConfig, book: int) -> dict[str, Any]
         raise SourceParseError(
             f"CSEL source file not found: {source_path}.{instruction}"
         )
+    if config.source_format == "csel_cts_tei":
+        source = config.section("source")
+        raw = source_path.read_text(encoding="utf-8")
+        metadata = source.get("metadata", {})
+        corrections_file = source.get("corrections")
+        if not corrections_file:
+            return parse_csel_cts_source(raw, book=book, metadata=metadata)
+        corrections_path = config.root / corrections_file
+        record = json.loads(corrections_path.read_text(encoding="utf-8"))
+        if record.get("source_sha256") != _sha256_text(raw):
+            raise SourceParseError("CSEL source correction record does not match the raw XML SHA-256")
+        transcribed = parse_csel_cts_source(raw, book=book, metadata=metadata)
+        parsed = parse_csel_cts_source(
+            raw,
+            book=book,
+            metadata=metadata,
+            corrections=record["corrections"],
+            heading_corrections=record.get("heading_corrections", []),
+        )
+        parsed["transcribed_text"] = transcribed["text"]
+        parsed["transcribed_fingerprint"] = transcribed["clean_fingerprint"]
+        parsed["transcribed_chapter_headings"] = transcribed["chapter_headings"]
+        parsed["source_corrections_fingerprint"] = _sha256_text(
+            corrections_path.read_text(encoding="utf-8")
+        )
+        return parsed
     if config.source_format == "homily_directory":
         source = config.section("source")
         raw_notes_path = source.get("notes_path")

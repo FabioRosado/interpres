@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-08d5afbf5eea0d92",
+  "revision_number": 1,
+  "created_at": "2026-09-01T20:39:44.293942Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-016--homily-001-section-016-038e8ff250",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "16. Moreover, when we speak of indifferent matters, if we see those in company do not pay attention, we call their behavior an insult; but do we consider that we are provoking God if, while He is discoursing on such things, we despise what is said and look away? Why does the one who has grown old and traveled over much country report to us with exactness the number of stadia, the locations of cities, their plans, harbors, and markets; yet we ourselves do not even know how far we are from the city in Heaven? For surely we should have endeavored to shorten the distance had we known it. That city is not only as far from us as Heaven is from the earth, but even much farther if we are negligent; just as, on the other hand, if we do our best, even in one instant we shall come to its gates. For these distances are defined not by local space but by moral disposition. But you know exactly the affairs of the world, both new and old, and such too as are quite ancient; you can number the princes under whom you have served in time past, the ruler of the games, those who gained the prize, and the leaders of armies—matters that are of no concern to you; but who has become ruler in this city, whether the first, second, or third, and for how long each of them, and what each has accomplished and brought to pass, you have not imagined even as in a dream. And the laws set in this city you will not endure to hear, nor attend to them, even when others tell you of them. How then, I pray you, do you expect to obtain the blessings that are promised when you do not even attend to what is said?",
+    "final_draft_digest": "e14a3132de285f10d8f4353d28e336abfbb0aed5d554ba34a2da3e1604115444",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "6989195ab14a78cc5e852320aaa96d7f0e31069a31f9ced0bb9db91ce82eefee",
+    "final_artifact_id": "39713ad13472d229c177bd1b3e513bc9dfd373afadd6b49027a331c02595e584"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "16. And besides, when we are talking of indifferent matters, if we see those who are in company do not pay attention, we call what they do an insult; but do we consider that we are provoking God if, while He is discoursing on such things as these, we despise what is said and look another way? Indeed, he who has grown old and travelled over much country reports to us with all exactness the number of stadia, and the locations of cities, their plans, and their harbours and markets; but we ourselves do not even know how far we are from the city that is in Heaven. For surely we should have endeavoured to shorten the distance, had we known the distance. That city is not only as far from us as Heaven is from the earth, but even much farther if we are negligent; just as, on the other hand, if we do our best, even in one instant we shall come to its gates. For not by local space but by moral disposition are these distances defined. But you know exactly the affairs of the world, both new and old, and such too as are quite ancient; you can number the princes under whom you have served in time past, the ruler of the games, those who gained the prize, and the leaders of armies—matters that are of no concern to you; but who became ruler in this city—the first, the second, or the third—and for how long each of them, and what each has accomplished and brought to pass, you have not imagined even as in a dream. And the laws set in this city you will not endure to hear, nor attend to them, even when others tell you of them. How then, I pray you, do you expect to obtain the blessings that are promised when you do not even attend to what is said?",
+    "translation_digest": "4a7e731cee242fd535c0fd3ef809c81b548c8896f5114204071ba25874835fdb",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

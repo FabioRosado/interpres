@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-aafe1200846dbeeb",
+  "revision_number": 1,
+  "created_at": "2026-09-06T20:27:48.619918Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-002.p002--homily-002-section-002.p002-3511890133",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "corrected",
+    "final_draft": "For what is even more amazing, there are those women, whom we have recently mentioned.",
+    "final_draft_digest": "93fed6af72c976c9d222acd49a69db71750faf46ffb220091ae66b48fbeedef9",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "17c6cd8ef44062d2691372ea75d1c93e3a803193241bb5b3ae413ee57df8e8c2",
+    "final_artifact_id": "4d29750f1a8d4e8ca6bebe765e26133801dbdd40689f95ddacbd37126524c539"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "For what is even more amazing, there are those women, whom we have recently mentioned.",
+    "translation_digest": "93fed6af72c976c9d222acd49a69db71750faf46ffb220091ae66b48fbeedef9",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

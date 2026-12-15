@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-604e5cd5893370ee",
+  "revision_number": 1,
+  "created_at": "2026-09-07T21:04:42.123817Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-007.p002--homily-002-section-007.p002-5b75089388",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "For if Joseph was of the house and lineage of David, he would not have taken his wife from another than that whence he himself was sprung. “What then,” one may say, “if he transgressed the law?” Why, for this cause he has by anticipation testified that Joseph was righteous, on purpose that you might not say this, but having been told his virtue, be sure also that he would not have transgressed the law. For he who was so benevolent and free from passion, as not to wish, even when urged by suspicion, to attempt inflicting punishment on the Virgin, how should he have transgressed the law for lust? He that showed wisdom and self-restraint beyond the law (for to put her away, and that privily, was to act with self-restraint beyond the law), how should he have done anything contrary to the law; and this when there was no cause to urge him?",
+    "final_draft_digest": "5aa3e97c6491bb7f7fa12800a55d798c73ccef73a13a1ca5cda4e67d623869d0",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "f837a1f14147ced75191824453be7234680166264cd36d2a87f4686b0288f244",
+    "final_artifact_id": "a2fd9fd45d49d4852fb3c643e9261ec10e2b4f86952209b04cb1ef857661f3b6"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "For if Joseph was of the house and lineage of David, he would not have taken his wife from any other lineage than that from which he himself was sprung. “What then,” one may say, “if he transgressed the law?” Why, for this cause he has by anticipation testified that Joseph was righteous, on purpose that you might not say this, but having been told his virtue, be sure also that he would not have transgressed the law. For he who was so benevolent and free from passion, as not to wish, even when urged by suspicion, to attempt inflicting punishment on the Virgin, how should he have transgressed the law for lust? He that showed wisdom and self-restraint beyond the law (for to put her away, and that privily, was to act with self-restraint beyond the law), how should he have done anything contrary to the law; and this when there was no cause to urge him?",
+    "translation_digest": "a996d7b153f12fb7b876cacb9989081541e2cf0fa763c19ebc7b68adf9e60981",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

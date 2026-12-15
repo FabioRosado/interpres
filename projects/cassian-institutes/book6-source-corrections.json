@@ -1,0 +1,292 @@
+{
+  "source_sha256": "6d03f79b95468fbbfe02fd435b7a4c31bdaa338c33553268ba031c1e62b6213e",
+  "edition": "Michael Petschenig, CSEL 17 (1888)",
+  "printed_scan": "https://archive.org/details/corpusscriptoru00wiengoog",
+  "corrections": [
+    {
+      "source_unit_id": "book06-chapter-002-section-001",
+      "old": "infest.ante",
+      "new": "infestante",
+      "printed_page": 116,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-004-section-002",
+      "old": "non dubitanus mus",
+      "new": "non dubitamus",
+      "printed_page": 118,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-004-section-002",
+      "old": "securos ant",
+      "new": "sustinent",
+      "printed_page": 118,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-004-section-002",
+      "old": "exting sunt",
+      "new": "extinguunt",
+      "printed_page": 118,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-004-section-002",
+      "old": "insauciatos tos",
+      "new": "insauciatos",
+      "printed_page": 118,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-004-section-002",
+      "old": "quem que",
+      "new": "quemque",
+      "printed_page": 118,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-004-section-002",
+      "old": "uin cat",
+      "new": "uincat",
+      "printed_page": 118,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-005-section-001",
+      "old": "cum. apostolo",
+      "new": "cum apostolo",
+      "printed_page": 118,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-006-section-001",
+      "old": "uictoria,,",
+      "new": "uictoria,",
+      "printed_page": 118,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-007-section-002",
+      "old": "co-. ronae",
+      "new": "coronae",
+      "printed_page": 119,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-007-section-002",
+      "old": "uoluptatis- Iuptais",
+      "new": "uoluptatis",
+      "printed_page": 119,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-008-section-001",
+      "old": "itA-praecipitur",
+      "new": "ita praecipitur",
+      "printed_page": 120,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-008-section-001",
+      "old": "integrit-atis",
+      "new": "integritatis",
+      "printed_page": 120,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-009-section-001",
+      "old": "sunt. latebrae primitus expaindae",
+      "new": "sunt latebrae primitus expiandae",
+      "printed_page": 120,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-010-section-001",
+      "old": "ualeat. excitare",
+      "new": "ualeat excitare",
+      "printed_page": 121,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-013-section-001",
+      "old": "ant,",
+      "new": "ut,",
+      "printed_page": 122,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-013-section-002",
+      "old": "uir- I tutum",
+      "new": "uirtutum",
+      "printed_page": 123,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-017-section-001",
+      "old": "cibanus",
+      "new": "clibanus",
+      "printed_page": 125,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-019-section-001",
+      "old": "in-\\' corruptam",
+      "new": "incorruptam",
+      "printed_page": 126,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-020-section-001",
+      "old": "DP",
+      "new": "ne",
+      "printed_page": 126,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-021-section-001",
+      "old": "num- i quam",
+      "new": "numquam",
+      "printed_page": 126,
+      "basis": "CSEL 17 printed page verified against the digitised scan"
+    },
+    {
+      "source_unit_id": "book06-chapter-013-section-001",
+      "old": "sg{unclear} gestionem",
+      "new": "suggestionem",
+      "printed_page": 122,
+      "basis": "Petschenig CSEL 17 text on p. 122, verified in the clean 2004 unchanged-text reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "source_unit_id": "book06-chapter-013-section-001",
+      "old": "recordati? ne",
+      "new": "recordatione",
+      "printed_page": 122,
+      "basis": "Petschenig CSEL 17 text on p. 122, verified in the clean 2004 unchanged-text reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "source_unit_id": "book06-chapter-013-section-001",
+      "old": "feminarm{unclear}",
+      "new": "feminarum",
+      "printed_page": 122,
+      "basis": "Petschenig CSEL 17 text on p. 122, verified in the clean 2004 unchanged-text reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "source_unit_id": "book06-chapter-013-section-001",
+      "old": "extrudere {unclear}e stinemus",
+      "new": "extrudere festinemus",
+      "printed_page": 122,
+      "basis": "Petschenig CSEL 17 text on p. 122, verified in the clean 2004 unchanged-text reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "source_unit_id": "book06-chapter-013-section-001",
+      "old": "occasione {unclear} sexus",
+      "new": "occasionem sexus",
+      "printed_page": 122,
+      "basis": "Petschenig CSEL 17 text on p. 122, verified in the clean 2004 unchanged-text reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "source_unit_id": "book06-chapter-013-section-001",
+      "old": "index malorum",
+      "new": "inlex malorum",
+      "printed_page": 122,
+      "basis": "Petschenig CSEL 17 text on p. 122, verified in the clean 2004 unchanged-text reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "source_unit_id": "book06-chapter-013-section-002",
+      "old": "sensus carnales, *",
+      "new": "sensus carnales,",
+      "printed_page": 122,
+      "basis": "Petschenig CSEL 17 text on p. 122, verified in the clean 2004 unchanged-text reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    }
+  ],
+  "heading_corrections": [
+    {
+      "chapter": 3,
+      "old": "III. Quantum ad superandum fornicationis uitium rem edii conferat cum continentia solitudo.",
+      "new": "III. Quantum ad superandum fornicationis uitium remedii conferat cum continentia solitudo.",
+      "printed_page": 114,
+      "basis": "Petschenig CSEL 17 printed TOC verified in the unchanged-text 2004 reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "chapter": 5,
+      "old": "V. Quod inpugnatio fornicationis solo humano studio on ? possit euinci.",
+      "new": "V. Quod inpugnatio fornicationis solo humano studio non possit euinci.",
+      "printed_page": 114,
+      "basis": "Petschenig CSEL 17 printed TOC verified in the unchanged-text 2004 reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "chapter": 7,
+      "old": "VII. Exemplum de agone mundiali secundum sermo ??? em apostoli.",
+      "new": "VII. Exemplum de agone mundiali secundum sermonem apostoli.",
+      "printed_page": 114,
+      "basis": "Petschenig CSEL 17 printed TOC verified in the unchanged-text 2004 reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "chapter": 8,
+      "old": "VIII. De conparatione purificationis eorum, qui in terr ?? no agone certamen habituri sunt.",
+      "new": "VIII. De conparatione purificationis eorum, qui in terreno agone certamen habituri sunt.",
+      "printed_page": 114,
+      "basis": "Petschenig CSEL 17 printed TOC verified in the unchanged-text 2004 reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "chapter": 10,
+      "old": "X. Quod sit indicium perfectae et integrae puritatis. ^",
+      "new": "X. Quod sit indicium perfectae et integrae puritatis.",
+      "printed_page": 114,
+      "basis": "Petschenig CSEL 17 printed TOC verified in the unchanged-text 2004 reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "chapter": 13,
+      "old": "XIII. Quae sit purgationis carnalis prima custodia. {",
+      "new": "XIII. Quae sit purgationis carnalis prima custodia.",
+      "printed_page": 114,
+      "basis": "Petschenig CSEL 17 printed TOC verified in the unchanged-text 2004 reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "chapter": 15,
+      "old": "XV. Quod specialiter castitatis uirtus ab apostolo sancti- nox monia nuncupetur. 1",
+      "new": "XV. Quod specialiter castitatis uirtus ab apostolo sanctimonia nuncupetur.",
+      "printed_page": 114,
+      "basis": "Petschenig CSEL 17 printed TOC verified in the unchanged-text 2004 reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "chapter": 16,
+      "old": "XVI. De alio apostoli testimonio super eadem sanctimonia 1 castitatis. I",
+      "new": "XVI. De alio apostoli testimonio super eadem sanctimonia castitatis.",
+      "printed_page": 114,
+      "basis": "Petschenig CSEL 17 printed TOC verified in the unchanged-text 2004 reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "chapter": 20,
+      "old": "XX. Qui finis uerae integritatis ac puritatis sit,",
+      "new": "XX. Qui finis uerae integritatis ac puritatis sit.",
+      "printed_page": 115,
+      "basis": "Petschenig CSEL 17 printed TOC verified in the unchanged-text 2004 reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    },
+    {
+      "chapter": 22,
+      "old": "XXII. Usque ad quem modum possit integritas corporis nostri puritas, uel quod indicium sit ad purum mentis excoctae.",
+      "new": "XXII. Usque ad quem modum possit integritas corporis nostri perduci, uel quod indicium sit ad purum mentis excoctae.",
+      "printed_page": 115,
+      "basis": "Petschenig CSEL 17 printed TOC verified in the unchanged-text 2004 reprint",
+      "reference_url": "https://www.austriaca.at/0xc1aa5572%200x000f2fcd.pdf"
+    }
+  ]
+}

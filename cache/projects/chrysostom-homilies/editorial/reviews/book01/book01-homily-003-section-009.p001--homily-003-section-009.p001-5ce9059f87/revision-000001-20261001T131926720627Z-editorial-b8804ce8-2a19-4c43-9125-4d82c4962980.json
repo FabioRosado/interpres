@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-b8804ce8-2a19-4c43-9125-4d82c4962980",
+  "revision_number": 1,
+  "created_at": "2026-10-01T13:19:26.717611Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-009.p001--homily-003-section-009.p001-5ce9059f87",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "9. \"But who,\" one may say, \"will be able thus to bruise his own heart?\" Listen to David, who became illustrious chiefly because of this, and see the contrition of his soul. How, after ten thousand good works, and when he was on the point of being deprived of country, home, and life itself, at the very season of his calamity, seeing a vile and outcast common soldier trample on the turn of his fortunes and revile him; so far from reviling him again, he utterly forbade one of his captains, who was desirous to have slain him, saying, \"Let him alone, for the Lord has bidden him.\" And again, when the priests desired to carry about the ark of God with him, he did not permit it; but what does he say? \"Let me set it down in the temple, and if God deliver me from the dangers that are before me, I shall see the beauty thereof; but if He say to me, I have no delight in thee, behold, here am I, let Him do to me as seemeth good to Him.\" And that which was done with regard to Saul, again and again, even oftentimes, what excellence of self-restraint does it not show? Yea, for he even surpassed the old law, and came near to the apostolic injunctions. For this cause he bore with contentedness all that came from the Lord's hands; not contending against what befell him, but aiming at one object alone, namely, in everything to obey, and follow the laws set by Him. And when after so many noble deeds on his part, he saw the tyrant, the parricide, the murderer of his own brother, that injurious, that frenzied one, possessing in his stead his own kingdom, not even so was he offended. But \"if this please God,\" he says, \"that I should be chased, and wander, and flee, and that he should be in honor, I acquiesce, and accept it, and do thank God for His many afflictions.\" Not like many of the shameless and impudent ones, who when they have not done, no not the least part of his good works, yet if they see any in prosperity, and themselves enduring a little discouragement, ruin their own souls by ten thousand blasphemies. But David was not such an one; rather he showed forth all modesty.",
+    "final_draft_digest": "fe9291221afec5508cdec1ca18c3242980333781d60256ab47301a3bf1556c88",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "a3f5b50df203bb7d4012b79d1433a48c9f1a1470e1e7d650167b00a9f9114203",
+    "final_artifact_id": "fb52d536790d3e4ada8f07e3620409ca4b84d36782662e182d397930254436e0"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "9. “But who,” one may say, “will be able thus to bruise his own heart?” Listen to David, who became illustrious chiefly because of this, and see the contrition of his soul. After ten thousand good works, when he was on the point of being deprived of country, home, and life itself, at the very height of his calamity, he saw a vile and outcast soldier trample upon his misfortune and revile him. Yet, far from reviling him in return, he utterly forbade one of his captains, who wished to kill him, saying, “Let him alone, for the Lord has bidden him.” And again, when the priests desired to carry the ark of God with him, he did not permit it. But what does he say? “Let me set it down in the temple, and if God delivers me from the dangers that are before me, I shall see its beauty; but if He says to me, ‘I have no delight in you,’ behold, here I am; let Him do to me as seems good to Him.” And what he did with regard to Saul, again and again, what excellence of self-restraint does it not show? Indeed, he even surpassed the old law and came near to the apostolic injunctions. For this reason he bore contentedly all that came from the Lord’s hands, not contending against what befell him, but aiming at one thing alone: in everything to obey and follow the laws set by Him. And when, after so many noble deeds on his part, he saw the tyrant, the parricide, the murderer of his own brother, that injurious and frenzied man, possessing his own kingdom in his place, not even then was he offended. But, “If this pleases God,” he says, “that I should be chased, wander, and flee, and that he should be held in honour, I acquiesce and accept it, and I thank God for His many afflictions.” Not like many of the shameless and impudent, who, though they have not done even the least part of his good works, yet if they see another prospering while they themselves endure a little discouragement, ruin their own souls by ten thousand blasphemies. But David was not such a man; rather, he showed complete forbearance.",
+    "translation_digest": "655fba838adbdb1a198e145386c641ebab472e4d8de3a3f83b6f2b114fe05fa6",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

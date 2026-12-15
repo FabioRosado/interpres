@@ -38,7 +38,6 @@ def _start_vite_dev(ui_dir: Path) -> subprocess.Popen | None:
         cwd=ui_dir,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
-        shell=True,
     )
 
 

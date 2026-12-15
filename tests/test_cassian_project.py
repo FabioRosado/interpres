@@ -6,13 +6,68 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from interpres.config import load_config
-from interpres.source import SourceParseError, parse_configured_source, preprocess_book
+from interpres.source import SourceParseError, make_chunks, parse_configured_source, preprocess_book
 
 
 PROJECT_DIR = Path(__file__).resolve().parents[1] / "projects" / "cassian-institutes"
 
 
 class CassianProjectConfigurationTest(unittest.TestCase):
+    def test_book_six_audit_fixtures_are_traceable(self):
+        corrections = json.loads((PROJECT_DIR / "book6-source-corrections.json").read_text())
+        cases = [
+            json.loads(line)
+            for line in (PROJECT_DIR / "benchmark" / "semantic-cases.jsonl").read_text().splitlines()
+        ]
+        preserved_path = PROJECT_DIR / "benchmark" / "original-pipeline-output.jsonl"
+        preserved = [json.loads(line) for line in preserved_path.read_text().splitlines()]
+        snapshot = json.loads((PROJECT_DIR / "benchmark" / "source-snapshot.json").read_text())
+        self.assertEqual(len(corrections["corrections"]), 28)
+        self.assertEqual(len(corrections["heading_corrections"]), 10)
+        self.assertEqual(snapshot["raw_xml_sha256"], corrections["source_sha256"])
+        self.assertEqual(
+            sum(a["type"] == "source_uncertainty"
+                for a in snapshot["transcribed_source_annotations"]), 4
+        )
+        self.assertFalse(
+            any(a["type"] == "source_uncertainty"
+                for a in snapshot["corrected_source_annotations"])
+        )
+        self.assertEqual({item["chapter"] for item in preserved}, set(range(1, 24)))
+        self.assertEqual(len({item["case_id"] for item in cases}), len(cases))
+        self.assertEqual({item["split"] for item in cases}, {"development", "held_out"})
+        self.assertTrue(
+            all(
+                item["old"] and item["new"] and item["printed_page"]
+                for item in corrections["corrections"]
+            )
+        )
+        by_chapter = {
+            number: " ".join(
+                snapshot["corrected_latin"][unit["clean_start"]:unit["clean_end"]]
+                for unit in snapshot["source_units"]
+                if unit["chapter_number"] == number
+            )
+            for number in range(1, 24)
+        }
+        self.assertTrue(all(case["latin"] in by_chapter[case["chapter"]] for case in cases))
+        raw = PROJECT_DIR / "book6.xml"
+        if raw.exists():
+            from hashlib import sha256
+
+            self.assertEqual(sha256(raw.read_bytes()).hexdigest(), corrections["source_sha256"])
+            parsed = parse_configured_source(load_config(PROJECT_DIR / "pipeline.yaml"), 6)
+            self.assertEqual(parsed["text"], snapshot["corrected_latin"])
+            self.assertEqual(parsed["chapter_headings"], snapshot["chapter_headings"])
+            self.assertEqual(
+                parsed["transcribed_chapter_headings"],
+                snapshot["transcribed_chapter_headings"],
+            )
+            chunks = make_chunks(parsed, load_config(PROJECT_DIR / "pipeline.yaml").section("chunking"))
+            self.assertEqual(len(chunks), 23)
+            self.assertIn("Quod spes sublimioris praemii", chunks[16]["chapter_heading"])
+            self.assertNotIn(chunks[16]["chapter_heading"], chunks[16]["target_latin"])
+
     def test_project_metadata_and_provider_configuration_are_loadable(self):
         config = load_config(PROJECT_DIR / "pipeline.yaml")
         project_yaml = (PROJECT_DIR / "project.yaml").read_text(encoding="utf-8-sig")
@@ -20,7 +75,11 @@ class CassianProjectConfigurationTest(unittest.TestCase):
         self.assertEqual(config.project_id, "cassian-institutes")
         self.assertEqual(config.source_format, "csel_cts_tei")
         self.assertEqual(config.source_path(6), PROJECT_DIR / "book6.xml")
-        self.assertEqual(config.section("source")["metadata"]["edition_volume"], "Corpus Scriptorum Ecclesiasticorum Latinorum 17")
+        self.assertEqual(config.section("source")["metadata"]["expected_chapter_count"], 23)
+        self.assertEqual(
+            config.section("source")["metadata"]["edition_volume"],
+            "Corpus Scriptorum Ecclesiasticorum Latinorum 17",
+        )
         self.assertIn("CC BY-SA 4.0", project_yaml)
         self.assertEqual(config.model("witness_a").provider, "ollama")
         self.assertEqual(config.model("prosecutor").provider, "openrouter")
@@ -59,6 +118,8 @@ class CassianProjectConfigurationTest(unittest.TestCase):
             source_path.write_text(tei_fixture, encoding="utf-8")
             artifact_root = temporary_path / "artifacts"
             config.data["source"]["books"]["6"] = str(source_path)
+            config.data["source"].pop("corrections")
+            config.data["source"]["metadata"]["expected_chapter_count"] = 2
             config.data["paths"]["artifacts"] = str(artifact_root)
             config.data["chunking"].update(
                 {
@@ -192,6 +253,8 @@ class CassianProjectConfigurationTest(unittest.TestCase):
             source_path = Path(temporary_directory) / "chapter.xml"
             source_path.write_text(tei_fixture, encoding="utf-8")
             config.data["source"]["books"]["6"] = str(source_path)
+            config.data["source"].pop("corrections")
+            config.data["source"]["metadata"]["expected_chapter_count"] = 1
             config.data["paths"]["artifacts"] = str(Path(temporary_directory) / "artifacts")
             config.data["chunking"].update({"max_chars": 55, "context_units": 0})
 

@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-ecdd14f22a6ee02c",
+  "revision_number": 1,
+  "created_at": "2026-09-08T16:36:43.501942Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-011--homily-002-section-011-ebefea82c1",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "11. In this way too Paul, when he found the Corinthians puffed up and inflamed, composed them and made them more considerate. For they were priding themselves on those very things about which they ought to have been ashamed and to have hidden their face. But after they had received the letter, hear the change in them, of which the Teacher himself has borne witness for them, saying as follows: \"This very thing, that you sorrowed after a godly sort, what carefulness it wrought in you, yea, what clearing of yourselves, yea, what indignation, yea, what zeal, yea, what revenge.\" In this way we bring to order servants and children, wives, and friends, and make our enemies friends. In this way the great men too, those who were dear to God, became better. David, for instance, after his sin, when he had received the benefit of certain words, then it was that he came to that most excellent repentance; and the apostles also by this means became what they did become, and drew after them the whole world. \"And what is the profit,\" one may say, \"when anyone hears but does not do what is said?\" No little will the profit be even from hearing. For he will go on to condemn himself, and to groan inwardly, and will come in time also to do the things that are spoken of. But he who does not even know that he has sinned, when will he cease from his negligence? When will he condemn himself? Let us not therefore despise the hearing of the divine Scriptures. For this is of Satan's devising; not suffering us to see the treasure, lest we should gain the riches. Therefore he says that hearing the divine laws is nothing, lest he should see us from the hearing acquiring the practice also. Knowing then this his evil art, let us fortify ourselves against him on all sides, that being fenced with this armor, we may both abide unconquered ourselves, and smite him on the head: and thus, having crowned ourselves with the glorious wreaths of victory, we may attain to the good things to come, by the grace and love towards man of our Lord Jesus Christ, to whom be glory and might for ever and ever. Amen.",
+    "final_draft_digest": "a55c13691c2eaed4374d93e2d4fa30862effd8ea86af55ffa624f37c924e698c",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "f7ce6b022adb5af605842ff5c4fb41c7b53713588925d8345c086abcd8c76c58",
+    "final_artifact_id": "fa0adb760788b8798e5d2bf12b620f11cc57ec04e9701c4c24cfbf15d1ce48cd"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "11. In this way too Paul, when he found the Corinthians puffed up and inflamed, corrected them and made them more considerate. For they were priding themselves on those very things of which they ought to have been ashamed and to have hidden their faces. But after they had received the letter, hear the change in them, to which the Teacher himself has borne witness, saying as follows: “This same idea, being sorrowful according to God, and what great solicitude it accomplishes in you: including protection, and indignation, and zeal, and vindication.” In this way we bring to order servants and children, wives and friends, and make our enemies friends. In this way too the great men, those who were dear to God, became better. David, for instance, after his sin, when he had received the benefit of certain words, came to that most excellent repentance; and the apostles also by this means became what they were and drew the whole world after them. “And what is the profit,” one may say, “when anyone hears but does not do what is said?” No little will the profit be even from hearing. For he will go on to condemn himself and groan inwardly, and in time will also come to do the things that are spoken of. But he who does not even know that he has sinned, when will he cease from his negligence? When will he condemn himself? Let us not therefore despise the hearing of the divine Scriptures. For this is of Satan’s devising: not allowing us to see the treasure, lest we should gain the riches. Therefore he says that hearing the divine laws is nothing, lest he should see us, through hearing, acquiring the practice also. Knowing then this evil art of his, let us fortify ourselves against him on all sides, that being fenced with this armour, we may both abide unconquered ourselves and smite him on the head.  And thus, having crowned ourselves with the glorious wreaths of victory, we may attain to the good things to come, by the grace and love towards man of our Lord Jesus Christ, to whom be glory and might for ever and ever. Amen.",
+    "translation_digest": "a530135207327d439a05ec6f8d210c9c52c689f476efcfa3b2e42fa9e9b8b7db",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

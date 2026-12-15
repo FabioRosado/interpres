@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-e10726531e14f9e6",
+  "revision_number": 1,
+  "created_at": "2026-09-01T19:57:25.033896Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-014.p002--homily-001-section-014.p002-a44b65d51e",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "For if, because they were exceedingly ungodly, he therefore passed by their names in silence, neither should he have mentioned the others, who were like them. And this again is another question: why, after having spoken of fourteen generations, has he not in the third division maintained the number? And wherefore Luke has made mention of other names, and not only not all of them the same, but also many more of them, while Matthew has both fewer and different, though he too has ended with Joseph, with whom Luke likewise concluded. You see how much wakeful attention is needed on our part, not only for explanation, but even that we may learn what things we have to explain. For neither is this a little matter, to be able to find out the difficulties; there being also this other hard point, how Elizabeth, who was of the Levitical tribe, was kinswoman to Mary.",
+    "final_draft_digest": "cdd669ad467b2ea543f7897a9b091f71cee1a108a05670c551a5df98c03b6981",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "0b37eaa4d7960b24f398a0db6f0ee8f097970d4d711248766550e2aad9395e30",
+    "final_artifact_id": "82347857259280aa0dfe8158ad3781bd5c8a257b92e94255e235c12e94d82d67"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "For if, because they were exceedingly ungodly, he therefore passed by their names in silence, neither should he have mentioned the others, who were like them. And this again is another question: why, after having spoken of fourteen generations, has he not in the third division maintained the number? And why Luke has made mention of other names, and not only not all of them the same, but also many more of them, while Matthew has both fewer and different, though he too has ended with Joseph, with whom Luke likewise concluded. You see how much wakeful attention is needed on our part, not only for explanation, but even that we may learn what things we have to explain. For this is no small matter, to be able to find out the difficulties; there being also this other hard point, how Elizabeth, who was of the Levitical tribe, was kinswoman to Mary.",
+    "translation_digest": "770234800e75e351ff9dca8d057e4725691762106ff7fc5387aeecb0d18ded00",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-3f9e4a0f9fb5c494",
+  "revision_number": 1,
+  "created_at": "2026-09-08T12:59:12.335747Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-009.p003--homily-002-section-009.p003-794251530a",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "Is it not then a disgrace and an extreme mockery that if we have a servant, we make use of him for the most part in things necessary, but being possessed of a tongue, we do not deal with our member so well even as with a slave, but on the contrary make use of it for unprofitable things and mere makeweights? And would it were only for makeweights: but now it is for what are contrary and hurtful and in no respect advantageous to us. For if the things that we spoke were profitable to us, they would assuredly be also pleasing to God. But as it is, whatever the devil may suggest, we speak it all, now laughing, and now speaking wittily; now cursing and insulting, and now swearing, lying, and taking false oaths; now murmuring, and now making vain babblings, and talking trifles more than old wives; uttering all things that are of no concern to us. For, tell me, who of you that stand here if he were required could repeat one Psalm or any other portion of the divine Scriptures? There is not one. And it is not this only that is the grievous thing, but that while ye are become so backward with respect to things spiritual, yet in regard of what belongs to Satan ye are more vehement than fire. Thus should any one be minded to ask of you songs of devils and impure effeminate melodies, he will find many that know these perfectly, and repeat them with much pleasure.",
+    "final_draft_digest": "365a67cc14e3336883184f982bb62e7d6ade730d234f1db1050211aa0f56c385",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "eeaaba3d008afe59c76769a2d83daea656bc919230ebfe70a0deaa6cd16f741d",
+    "final_artifact_id": "371008a3115875059e8f0a4384ebc05c551d40d3ff23f9570e5fe5e1f07b49ad"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "Is it not then a disgrace and an extreme mockery that, if we have a servant, we make use of him for the most part in necessary things, but being possessed of a tongue, we do not treat our own member so well even as a slave, but on the contrary make use of it for unprofitable things and mere fillers? And would that it were only for such things! But now we use it for things that are contrary and hurtful, and in no respect advantageous to us. For if the things that we spoke were profitable to us, they would assuredly also be pleasing to God. But as it is, whatever the devil may suggest, we speak it all: now laughing, now speaking wittily; now cursing and insulting, now swearing, lying, and taking false oaths; now murmuring, now engaging in vain chatter, and talking trifles more than old wives – uttering all things that are of no concern to us. For tell me, who of you standing here, if required, could repeat one Psalm or any other portion of the divine Scriptures? There is not one. And it is not this only that is grievous, but that while you have become so backward with respect to spiritual things, yet in regard to what belongs to Satan you are more vehement than fire. Thus, should anyone be minded to ask you for songs of devils and impure effeminate melodies, he will find many who know these perfectly and repeat them with much pleasure.",
+    "translation_digest": "06da93fa7b01f2accec1419e32f45bd6afca6f667967084d420eb8271475989f",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

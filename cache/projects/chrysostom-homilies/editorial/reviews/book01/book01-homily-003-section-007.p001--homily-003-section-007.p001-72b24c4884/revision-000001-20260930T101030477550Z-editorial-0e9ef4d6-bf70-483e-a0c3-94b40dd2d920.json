@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-0e9ef4d6-bf70-483e-a0c3-94b40dd2d920",
+  "revision_number": 1,
+  "created_at": "2026-09-30T10:10:30.477031Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-007.p001--homily-003-section-007.p001-72b24c4884",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "7. Therefore it is necessary to forget our good actions. \"Yet how is it possible,\" one may say, \"not to know these things with which we are well acquainted?\" How sayest thou? By offending your Lord perpetually, you live delicately, and laugh, and do not so much as know that you have sinned, but have consigned all to oblivion; and of your good actions can you not put away the memory? And yet fear is a stronger kind of thing. But we do the very contrary; on the one hand, whilst each day we are offending, we do not so much as put it before our mind; on the other, if we give a little money to a poor person, this we are ever revolving. This kind of conduct comes of utter madness, and it is a very great loss to him who so makes his reckoning. For the secure storehouse of good works is to forget our good works. And as with regard to clothing and gold, when we expose them in a marketplace, we attract many ill-meaning persons; but if we put them by at home and hide them, we shall deposit them all in security: even so with respect to our good deeds; if we are continually keeping them in memory, we provoke the Lord, we arm the enemy, we invite him to steal them away; but if no one knows of them, besides Him who alone ought to know, they will lie in safety. Be not therefore for ever parading them, lest someone should take them away. As was the case with the Pharisee, for bearing them about upon his lips; whence also the devil caught them away. And yet it was with thanksgiving he made mention of them, and referred the whole to God. But not even did this suffice Him. For it is not thanksgiving to revile others, to be vainglorious before many, to exalt oneself against those who have offended. Rather, if you are giving thanks to God, be content with Him only, and publish it not unto men, neither condemn your neighbor; for this is not thanksgiving. Wouldest thou learn words of thanksgiving? hearken unto the Three Children, saying, \"We have sinned, we have transgressed.\"",
+    "final_draft_digest": "c1f909d054643e3335a989ba520b61d323d036b988e4ea9b96d68dcabb7471f6",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "7f3482733e35b793160c5589d050ccb470ca7fc96d6efe715509f15619c4618e",
+    "final_artifact_id": "83528b4237442cfa10bd69210478f78798bf81fc9cdef05922ddb76477540055"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "7. Therefore it is necessary to forget our good actions. “Yet how is it possible,” one may say, “not to know these things with which we are well acquainted?” What do you mean? Though you continually offend your Lord, you live comfortably and laugh, and do not so much as recognise that you have sinned, but consign it all to oblivion; yet can you not put away the memory of your good actions? And yet fear is a stronger thing. But we do the very opposite: on the one hand, though each day we offend, we do not so much as bring it to mind; on the other, if we give a little money to a poor person, we are continually dwelling upon it. This kind of conduct comes from utter madness, and it is a very great loss to the one who reckons in this way. For the secure storehouse of good works is to forget our good works. And just as with clothing and gold, when we expose them in a marketplace, we attract many ill-intentioned persons, but if we put them away at home and hide them, we shall keep them all secure; even so with our good deeds: if we continually keep them in mind, we provoke the Lord, we arm the enemy, and invite him to steal them away; but if no one knows of them besides Him who alone ought to know, they will lie in safety. Do not therefore be forever parading them, lest someone should take them away, as happened with the Pharisee, who bore them about upon his lips, and so the devil snatched them away. And yet it was with thanksgiving that he mentioned them and referred the whole to God. But not even this was sufficient. For it is not thanksgiving to revile others, to boast before many, or to exalt oneself over those who have offended. Rather, if you are giving thanks to God, be content with Him alone, and do not proclaim it to others or condemn your neighbour; for this is not thanksgiving. Would you learn words of thanksgiving? Listen to the Three Children, saying, “We have sinned, we have transgressed.\"",
+    "translation_digest": "d3ee2632687b1d9beca448aef32a24d6a2f3d057e09016cc457184d5c3896a3f",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

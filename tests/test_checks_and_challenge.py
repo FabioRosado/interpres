@@ -16,6 +16,13 @@ class ChecksTest(unittest.TestCase):
             "annotations": [],
         }
 
+    def test_uncertain_source_reading_blocks_automatic_final_acceptance(self):
+        chunk = self._chunk("cibanus carnis")
+        chunk["annotations"] = [{"type": "source_uncertainty", "source_unit_id": "6.17.1", "content": "cibanus"}]
+        result = run_final_draft_checks(chunk, "the furnace of the flesh")
+        finding = next(item for item in result["findings"] if item["check"] == "source_suspicion")
+        self.assertEqual((finding["status"], finding["severity"]), ("warning", "high"))
+
     def test_negation_and_number_signals(self):
         result = run_deterministic_checks(
             self._chunk("non venit cum tribusque pueris"),

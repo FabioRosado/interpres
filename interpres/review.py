@@ -504,6 +504,8 @@ def _normalise_run_details(
         history_counts[stage] = history_counts.get(stage, 0) + 1
     details = []
     for stage in STAGE_ORDER:
+        if stage == "semantic_review" and stage not in records:
+            continue
         record = records.get(stage)
         state = _stage_state(record)
         model = _dict((record or {}).get("model"))
@@ -728,7 +730,9 @@ def build_review_view(
     final_record = records.get("finalize")
     final_state = _stage_state(final_record)
     final_output = _dict(_dict(final_record).get("output"))
-    final_draft = final_output.get("final_draft") or audit.get("final_draft")
+    semantic_record = records.get("semantic_review")
+    semantic_output = _dict(_dict(semantic_record).get("output"))
+    final_draft = semantic_output.get("final_draft") or final_output.get("final_draft") or audit.get("final_draft")
     decision = _dict(final_output.get("decision")) or adjudicator_output
     coverage = _dict(decision.get("coverage"))
     base_witness = coverage.get("base_witness")
@@ -795,7 +799,7 @@ def build_review_view(
             }
         )
 
-    final_status = final_output.get("final_status") or audit.get("final_status")
+    final_status = audit.get("final_status") or final_output.get("final_status")
     if final_status not in {
         "accepted",
         "corrected",
@@ -819,8 +823,9 @@ def build_review_view(
         if include_diff and isinstance(base_text, str) and isinstance(final_draft, str)
         else []
     )
-    final_source_mappings = _final_source_mappings(
-        final_output, final_draft, base_witness, witness_a, witness_b
+    final_source_mappings = (
+        [] if semantic_output.get("final_draft") not in {None, final_output.get("final_draft")}
+        else _final_source_mappings(final_output, final_draft, base_witness, witness_a, witness_b)
     )
 
     adjudicator_failure = _dict(_dict(adjudicator_record).get("error"))
@@ -836,6 +841,7 @@ def build_review_view(
             **_stage_state(records.get(stage)),
         }
         for stage in STAGE_ORDER
+        if stage != "semantic_review" or audit.get("semantic_review_required", False)
         if _stage_state(records.get(stage))["state"] != "complete"
     ]
     if incomplete_stages:
@@ -888,7 +894,7 @@ def build_review_view(
         "schema_version": audit.get("schema_version"),
         "execution_profile": audit.get("execution_profile"),
         "source_fingerprint": audit.get("source_fingerprint"),
-        "final_artifact_id": _dict(final_record).get("cache_key"),
+        "final_artifact_id": _dict(semantic_record or final_record).get("cache_key"),
     }
     expected_unit_ids = [str(unit.get("source_unit_id")) for unit in source_units if unit.get("source_unit_id")]
     witness_mapped_units = sorted(
@@ -996,6 +1002,8 @@ def build_review_view(
             "annotations": _list(audit.get("annotations")),
         },
         "machine": machine,
+        "semantic_review": semantic_output,
+        "publication": _dict(audit.get("publication")),
         "witness_quorum": {
             "recorded": bool(quorum),
             "quorum": quorum.get("quorum") or quorum.get("status"),
@@ -1245,14 +1253,20 @@ class ReviewRepository:
             and (
                 record.get("execution_profile", "production") == self.profile
                 or (
-                    self.profile == "smoke"
-                    and record.get("stage") == "morphology"
+                    record.get("stage") == "morphology"
                     and not record.get("model")
                 )
             )
         ]
         latest, missing_dependencies, lineage = active_dependency_lineage(selected)
         final = _dict(_dict(latest.get("finalize")).get("output"))
+        semantic = _dict(_dict(latest.get("semantic_review")).get("output"))
+        semantic_required = bool(self.config.section("semantic_review").get("enabled", False))
+        final_status = final.get("final_status", "incomplete")
+        if semantic_required and _stage_state(latest.get("semantic_review"))["state"] != "complete":
+            final_status = "incomplete"
+        elif semantic.get("semantic_status") in {"needs_review", "unvalidated_verifier"} and final_status in {"accepted", "corrected"}:
+            final_status = "human_review"
         return {
             "schema_version": self.config.schema_version,
             "pipeline_version": self.config.pipeline_version,
@@ -1285,8 +1299,19 @@ class ReviewRepository:
                     str(item.get("cache_key", "")),
                 ),
             ),
-            "final_draft": final.get("final_draft"),
-            "final_status": final.get("final_status", "incomplete"),
+            "final_draft": semantic.get("final_draft", final.get("final_draft")),
+            "final_status": final_status,
+            "semantic_review": semantic,
+            "semantic_review_required": semantic_required,
+            "publication": {
+                "source_ingested": bool(chunk.get("source_fingerprint")),
+                "translation_generated": bool(final.get("final_draft")),
+                "structural_validation_passed": bool(semantic.get("structural_validation_passed")),
+                "semantic_verification_completed": bool(semantic.get("semantic_verification_completed")),
+                "substantive_findings_resolved": semantic.get("semantic_status") == "verified_draft",
+                "human_editorial_review_completed": False,
+                "publication_approved": False,
+            },
             "human_review_requests": final.get("human_review_requests", []),
             "unresolved_issues": final.get("unresolved_issues", []),
         }
@@ -1324,6 +1349,16 @@ class ReviewRepository:
                     "based_on_current_machine_final": editorial[
                         "based_on_current_machine_final"
                     ],
+                }
+                summary["publication"] = {
+                    **_dict(view.get("publication")),
+                    "human_editorial_review_completed": (
+                        editorial["revision_count"] > 0
+                        and _dict(latest.get("editorial")).get("state") == "approved"
+                        and editorial["has_conflict"] is not True
+                        and editorial["based_on_current_machine_final"] is True
+                    ),
+                    "publication_approved": False,
                 }
                 items.append(summary)
             except ReviewArtifactError as exc:
@@ -1399,6 +1434,17 @@ class ReviewRepository:
             chunk_id,
             machine_final_digest=view["machine"]["final_draft_digest"],
         )
+        latest = _dict(view["editorial"].get("latest"))
+        view["publication"] = {
+            **_dict(view.get("publication")),
+            "human_editorial_review_completed": (
+                view["editorial"]["revision_count"] > 0
+                and _dict(latest.get("editorial")).get("state") == "approved"
+                and view["editorial"]["has_conflict"] is not True
+                and view["editorial"]["based_on_current_machine_final"] is True
+            ),
+            "publication_approved": False,
+        }
         view["sync"] = sync_status
         return view
 

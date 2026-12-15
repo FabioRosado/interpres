@@ -364,6 +364,45 @@ class CselCtsSourceParserTest(unittest.TestCase):
         with self.assertRaisesRegex(SourceParseError, "Could not find CSEL CTS book 7"):
             parse_csel_cts_source(self.FIXTURE, book=7)
 
+    def test_rejects_gaps_and_duplicate_chapter_or_section_numbers(self):
+        with self.assertRaisesRegex(SourceParseError, "missing, duplicate, or unordered chapters"):
+            parse_csel_cts_source(self.FIXTURE.replace('n="2" subtype="chapter"', 'n="3" subtype="chapter"'), book=6)
+        with self.assertRaisesRegex(SourceParseError, "missing, duplicate, or unordered sections"):
+            parse_csel_cts_source(self.FIXTURE.replace('n="2" subtype="section"', 'n="1" subtype="section"'), book=6)
+        with self.assertRaisesRegex(SourceParseError, "expected 23"):
+            parse_csel_cts_source(self.FIXTURE, book=6, metadata={"expected_chapter_count": 23})
+
+    def test_records_exact_source_correction_and_flags_remaining_ocr_debris(self):
+        xml = self.FIXTURE.replace("Secunda sententia", "DP sententia")
+        correction = {"source_unit_id": "book06-chapter-001-section-002", "old": "DP", "new": "Secunda"}
+        original = parse_csel_cts_source(xml, book=6)
+        corrected = parse_csel_cts_source(xml, book=6, corrections=[correction])
+        self.assertEqual(original["source_fingerprint"], corrected["source_fingerprint"])
+        self.assertNotEqual(original["clean_fingerprint"], corrected["clean_fingerprint"])
+        self.assertEqual(corrected["source_corrections"], [correction])
+        self.assertEqual(original["annotations"][-1]["type"], "source_suspicion")
+        self.assertFalse(any(a["type"] == "source_suspicion" for a in corrected["annotations"]))
+        with self.assertRaisesRegex(SourceParseError, "expected one occurrence"):
+            parse_csel_cts_source(xml, book=6, corrections=[{**correction, "old": "not present"}])
+        with self.assertRaisesRegex(SourceParseError, "did not match a source unit"):
+            parse_csel_cts_source(
+                xml, book=6, corrections=[{**correction, "source_unit_id": "missing-unit"}]
+            )
+
+    def test_print_verified_correction_can_resolve_an_unclear_marker(self):
+        xml = self.FIXTURE.replace("Secunda sententia", "Se<unclear/> cunda sententia")
+        correction = {
+            "source_unit_id": "book06-chapter-001-section-002",
+            "old": "Se{unclear} cunda",
+            "new": "Secunda",
+        }
+        transcribed = parse_csel_cts_source(xml, book=6)
+        corrected = parse_csel_cts_source(xml, book=6, corrections=[correction])
+        self.assertTrue(any(a["type"] == "source_uncertainty" for a in transcribed["annotations"]))
+        self.assertFalse(any(a["type"] == "source_uncertainty" for a in corrected["annotations"]))
+        self.assertIn("Secunda sententia", corrected["text"])
+        self.assertEqual(transcribed["source_fingerprint"], corrected["source_fingerprint"])
+
     def test_rejects_empty_section_instead_of_silently_dropping_it(self):
         xml = self.FIXTURE.replace(
             "Prima <lb/> sententia <hi>fidelis</hi> est.<note>apparatus text</note>",

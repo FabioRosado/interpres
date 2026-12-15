@@ -1,0 +1,74 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-d6e2a54b8e69b48d",
+  "revision_number": 2,
+  "created_at": "2026-09-01T19:16:58.110915Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-012.p002--homily-001-section-012.p002-3946242ed3",
+  "base_revision_id": "editorial-35d34938df654451",
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "Therefore, even after their death they may possibly do the greatest good to those governed. This republic is at war not with men, but with devils and those incorporeal powers. Wherefore also their captain is no one of men, nor of angels, but God Himself. And the armor too of these warriors suits the nature of the warfare, for it is not formed of hides and steel, but of truth and righteousness, and faith, and all true love of wisdom.",
+    "final_draft_digest": "31e1da17e798b80e013c35e4bdca405d478b42d54235b8774f3d9760b58ebcc7",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "9b606bcb6785775a50e01bc030884bf2bf9a7f391fd93af349b8fac6aa00ba2a",
+    "final_artifact_id": "48f8e4dac03f360c942841c7f79d6276b4de66e74a33ade4f825b32fa13d9836"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "Therefore, even after their death they may possibly do the greatest good to those governed. This republic is at war not with men, but with devils and those incorporeal powers. Therefore also their captain is is neither man nor angel, but God Himself. And the armour too of these warriors suits the nature of the warfare, for it is not formed of hides and steel, but of truth and righteousness, and faith, and all true love of wisdom.",
+    "translation_digest": "b7b9ab2c11e79f2a532653e32f66bff2166e05a7ae7022a111a6444a4589524f",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": [
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-dc77b71c77b9",
+        "origin": "prosecutor",
+        "type": "paraphrase",
+        "source_unit_ids": [],
+        "latin": "the governed",
+        "outcome": "accepted_as_is",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-dece654e23cf",
+        "origin": "prosecutor",
+        "type": "archaic_introduction",
+        "source_unit_ids": [],
+        "latin": "Therefore,",
+        "outcome": "accepted_as_is",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-541f5571d417",
+        "origin": "prosecutor",
+        "type": "omission",
+        "source_unit_ids": [],
+        "latin": "righteousness, and faith",
+        "outcome": "resolved",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-1de26398ca8c",
+        "origin": "prosecutor",
+        "type": "archaic_residue",
+        "source_unit_ids": [],
+        "latin": "incorporeal powers",
+        "outcome": "accepted_as_is",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      }
+    ]
+  }
+}

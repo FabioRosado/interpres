@@ -1,0 +1,85 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-52a1eefa94424635",
+  "revision_number": 2,
+  "created_at": "2026-09-01T19:13:02.139725Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-012.p001--homily-001-section-012.p001-8fc751c108",
+  "base_revision_id": "editorial-07f2608041c5701f",
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "12. But our lessons are not such; rather Christ has taught us what is just, what is seemly, and what is expedient, and all virtue in general, comprising it in few and plain words: at one time saying that, \"on two commandments hang the Law and the Prophets;\" that is to say, on the love of God and on the love of our neighbor; at another time, \"Whatsoever ye would that men should do to you, do ye also to them; for this is the Law and the Prophets.\" And these things even to a laborer, and to a servant, and to a widow woman, and to a very child, and to him that appears to be exceedingly slow of understanding, are all plain to comprehend and easy to learn. For the lessons of the truth are like this; and the actual result bears witness thereto. All at least have learned what things they are to do, and not learned only, but been emulous also of them; and not in the cities alone nor in the midst of the market places, but also in the summits of the mountains. Yea, for there you will see true wisdom abounding, and choirs of angels shining forth in a human body, and the commonwealth of Heaven manifested here on earth. For a commonwealth did these fishermen too write for us, not with commands that it should be embraced from childhood, like those others, nor making it a law that the virtuous man must be so many years old, but addressing their discourse generally to every age. For those lessons are children's toys, but these are the truth of things. And as a place for this their commonwealth they have assigned Heaven, and God they have brought in as the framer thereof, and as lawgiver of the statutes there set; as indeed was their duty. And the rewards in their commonwealth are not leaves of bay nor olive, nor an allowance of meat in the public hall, nor statues of brass, these cold and ordinary things, but a life which has no end, and to become children of God, to join the angels' choir, and to stand by the royal throne, and to be always with Christ. And the popular guides of this commonwealth are publicans, and fishermen, and tent-makers, not such as have lived for a short time, but such as are now living for ever.",
+    "final_draft_digest": "ddf75a9085681201693d52536e0e39ece5bc8c81744ab0f1ace46fc9babd1b0b",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "a623d298c197b684486c23aa355d329397528ed3c04783206cfb27a71b61fef6",
+    "final_artifact_id": "40d78b2c894d11b8c16dd5399aa7f668dc50fb85a8064b6302bc521bfb17c391"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "12. But our lessons are not such; rather Christ has taught us what is just, what is seemly, and what is expedient, and all virtue in general, comprising it in few and plain words: at one time saying that, \"on two commandments hang the Law and the Prophets;\" that is to say, on the love of God and on the love of our neighbour; at another time, \"So whatever you wish that men would do to you, do so to them; for this is the law and the prophets.\" And these things even to a labourer, and to a servant, and to a widow woman, and to a very child, and to him that appears to be exceedingly slow of understanding, are all plain to comprehend and easy to learn. For the lessons of the truth are like this; and the actual result bears witness to this. All at least have learned what they are to do, and not only learned, but also, been eager to emulate them; and not in the cities alone nor in the midst of the marketplaces, but also on the summits of the mountains. Indeed, for there you will see true wisdom abounding, and choirs of angels shining forth in a human body, and the commonwealth of Heaven manifested here on earth. For a commonwealth did these fishermen too write for us, not with commands that it should be embraced from childhood, like those others, nor making it a law that the virtuous man must be so many years old, but addressing their discourse generally to every age. For those lessons are children's toys, but these are the truth of things. And as a place for this their commonwealth they have assigned Heaven, and God they have brought in as its framer, and as lawgiver of the statutes there set; as indeed was their duty. And the rewards in their commonwealth are not leaves of bay nor olive, nor an allowance of meat in the public hall, nor statues of brass, these cold and ordinary things, but a life which has no end, and to become children of God, to join the angels' choir, and to stand by the royal throne, and to be always with Christ. And the popular guides of this commonwealth are publicans, and fishermen, and tent-makers, not such as have lived for a short time, but such as are now living for ever.",
+    "translation_digest": "57c4c22241fe20df8ee024775ba15c805ac59b366df19d06b7ea30d45a2074f4",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": [
+      {
+        "issue_id": "deterministic:deterministic-a64d1dd180f0",
+        "origin": "deterministic",
+        "type": "archaic_residue",
+        "source_unit_ids": [],
+        "latin": null,
+        "outcome": "resolved",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-a9ea4d39b632",
+        "origin": "prosecutor",
+        "type": "archaic_residue",
+        "source_unit_ids": [],
+        "latin": "\"Whatsoever ye would\"",
+        "outcome": "resolved",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "adjudicator:adjudicator-finding-b1ec9ae0bd35",
+        "origin": "adjudicator",
+        "type": "archaic_residue",
+        "source_unit_ids": [],
+        "latin": "\"Whatsoever ye would that men should do to you, do ye also to them;\"",
+        "outcome": "resolved",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "human_review:human-review-e82cf49006bf",
+        "origin": "human_review",
+        "type": null,
+        "source_unit_ids": [],
+        "latin": null,
+        "outcome": "accepted_as_is",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "human_review:human-review-5bae6aa20f71",
+        "origin": "human_review",
+        "type": null,
+        "source_unit_ids": [],
+        "latin": null,
+        "outcome": "accepted_as_is",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      }
+    ]
+  }
+}

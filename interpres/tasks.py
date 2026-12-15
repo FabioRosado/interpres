@@ -159,15 +159,19 @@ Priorities:
 - Preserve names, negation, number, chronology, and textual variants carefully.
 - If genuinely uncertain, mark `[UNCERTAIN: precise explanation]`.
 - Do not reconstruct quotations or references from memory.
-- No auxiliary Latin context is supplied. Translate all and only the target.
+- The chapter heading and adjacent Latin are read-only context. Translate all
+  and only TARGET_LATIN; never repeat adjacent passages in the English.
 - Return only the continuous English translation. Do not return JSON, headings,
   commentary, introductions, notes, source-unit markers, or Markdown fences.
 - Preserve an incomplete opening or terminal fragment as an incomplete English
   fragment. Do not complete a quotation or sentence from memory.
 
+<CHAPTER_HEADING translate="false">{chunk.get('chapter_heading') or '[None]'}</CHAPTER_HEADING>
+<CONTEXT_BEFORE translate="false">{chunk.get('context_before') or '[None]'}</CONTEXT_BEFORE>
 <TARGET_LATIN translate="all_and_only">
 {source}
 </TARGET_LATIN>
+<CONTEXT_AFTER translate="false">{chunk.get('context_after') or '[None]'}</CONTEXT_AFTER>
 
 The target above is the complete request. Do not infer or continue text beyond
 its beginning or end, even when a quotation or sentence fragment is incomplete.

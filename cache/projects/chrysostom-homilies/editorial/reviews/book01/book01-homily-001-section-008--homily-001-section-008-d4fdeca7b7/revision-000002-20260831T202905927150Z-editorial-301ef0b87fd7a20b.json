@@ -1,0 +1,52 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-301ef0b87fd7a20b",
+  "revision_number": 2,
+  "created_at": "2026-08-31T20:29:05.927150Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-008--homily-001-section-008-d4fdeca7b7",
+  "base_revision_id": "editorial-93ab126c36ce1607",
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "8. But we will establish the harmony between them both by the whole world, which has received their statements, and by the very enemies of the truth. For many sects have arisen since their time, holding opinions opposed to their words; some of these have received all that they have said, while others have cut off from the rest certain portions of their statements and so retain them for themselves. But if there were any hostility in their statements, neither would the sects, who maintain the contrary part, have received all, but only so much as seemed to harmonize with themselves; nor would those, which have parted off a portion, be utterly refuted by that portion; so that the very fragments cannot be hidden, but declare aloud their connection with the whole body. And just as if you should take any part from the side of an animal, even in that part you would find all the things out of which the whole is composed—nerves and veins, bones, arteries, and blood, and a sample, as one might say, of the whole lump;—so likewise with regard to the Scriptures; in each portion of what is there stated, one may see the connection with the whole clearly appearing. Whereas, if they were in discord, neither could this have been pointed out, and the doctrine itself had long since been brought to nought: \"for every kingdom,\" saith He, \"divided against itself shall not stand.\" But now even in this shines forth the might of the Spirit, namely, in that it prevailed on these men, engaged as they were in those things which are more necessary and very urgent, to take no hurt at all from these little matters. Now, where each one was abiding when he wrote, it is not right for us to affirm very positively. But that they are not opposed to each other, this we will endeavor to prove, throughout the whole work. And you, in accusing them of disagreement, are doing just the same as if you were to insist upon their using the same words and forms of speech.",
+    "final_draft_digest": "8f4c418529b9f85241702511311a597b2080f9ff1b80da2bb15f4b75a8c75f29",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "8ad91ead63fbd39456f249ac0bd83f356c23fb61cdce7d1a4902d709e3898ae0",
+    "final_artifact_id": "98304e8ea62367882099ac17f36dc659ce2a9dabd2a86fa9e58ade6d8a40bbc3"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "8. But we will establish the harmony between them both by the whole world, which has received their statements, and by the very enemies of the truth. For many sects have arisen since their time, holding opinions opposed to their words; some of these have received all that they have said, while others have cut off from the rest certain portions of their statements and so retain them for themselves. But if there were any hostility in their statements, neither would the sects, who maintain the contrary part, have received all, but only so much as seemed to harmonize with themselves; nor would those, which have parted off a portion, be utterly refuted by that portion; so that the very fragments cannot be hidden, but declare aloud their connection with the whole body. And just as if you should take any part from the side of an animal, even in that part you would find all the things out of which the whole is composed—nerves and veins, bones, arteries, and blood, and a sample, as one might say, of the whole lump;—so likewise with regard to the Scriptures; in each portion of what is there stated, one may see the connection with the whole clearly appearing. Whereas, if they were in disagreement, this could not have been pointed out, and the doctrine itself would long since have been brought to nothing: \"for every kingdom,\" He says, \"divided against itself shall not stand.\" But now even in this shines forth the might of the Spirit, namely, in that it prevailed on these men, engaged as they were in those things which are more necessary and very urgent, to suffer no harm at all from these little matters. Now, where each one was living when he wrote, it is not right for us to state with certainty. But that they are not opposed to each other, this we will endeavour to prove, throughout the whole work. And you, in accusing them of disagreement, are doing just the same as if you were to insist upon their using the same words and forms of speech.",
+    "translation_digest": "ffd4ef1f73e6743cc642b9628b1d894ec4251eedf3320a2f9ef6c2b5a8df3ae7",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": [
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-c2366e8b39e6",
+        "origin": "prosecutor",
+        "type": "reverse_modernization",
+        "source_unit_ids": [],
+        "latin": "\"for every kingdom,\" saith He",
+        "outcome": "resolved",
+        "note": "should be updated",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "adjudicator:adjudicator-finding-edb906f97be4",
+        "origin": "adjudicator",
+        "type": "archaic_residue",
+        "source_unit_ids": [],
+        "latin": "\"for every kingdom,\" saith He",
+        "outcome": "resolved",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      }
+    ]
+  }
+}

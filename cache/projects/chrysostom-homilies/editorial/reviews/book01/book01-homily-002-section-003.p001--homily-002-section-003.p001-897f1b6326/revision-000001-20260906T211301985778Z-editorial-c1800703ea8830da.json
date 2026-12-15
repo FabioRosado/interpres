@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-c1800703ea8830da",
+  "revision_number": 1,
+  "created_at": "2026-09-06T21:13:01.985778Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-003.p001--homily-002-section-003.p001-897f1b6326",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "3. Hearing these things, arise and surmise nothing low; but rather marvel most of all at this very thing: that being the Son of the Unoriginate God and His true Son, He allowed Himself to be called also the Son of David, so that He might make you the Son of God. He allowed a slave to be father to Him, so that He might make the Lord Father to you a slave. Do you see at once from the beginning what nature the Gospels are? If you doubt concerning the things that pertain to you, believe these also from what belongs to Him. For it is far more difficult, judging by human reason, for God to become man than for a man to be declared a Son of God. When therefore you are told that the Son of God is the Son of David and of Abraham, do not doubt any longer that you too, the son of Adam, shall be the son of God. For not at random nor in vain did He abase Himself so greatly; only He was minded to exalt us. Thus He was born after the flesh, so that you might be born after the Spirit; He was born of a woman, so that you might cease to be the son of a woman. Wherefore the birth was twofold: both made like unto us and also surpassing ours. For to be born of a woman indeed was our lot, but \"to be born not of blood, nor of the will of flesh, nor of man,\" but of the Holy Ghost, was to proclaim beforehand the birth surpassing us, the birth to come which He was about freely to give us of the Spirit. And everything else too was like this. Thus His baptism also was of the same kind, for it partook of the old and it partook also of the new. To be baptized by the prophet marked the old, but the coming down of the Spirit shadowed out the new. And just as if anyone were to place himself in the space between any two persons that were standing apart, stretching forth both his hands to lay hold on either side and tie them together; even so He has done, joining the old covenant with the new, God's nature with man's, the things that are His with ours. Do you see the flashing brightness of the city, with how great a splendor it has dazzled you from the very beginning? How it has straightway shown the King in your own form; as though in a camp?",
+    "final_draft_digest": "e7be06fc84498924da972a8cc7f2936cccc4bbfa4c1a22fb8639a3d57933cc2d",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "e73a2b1845b3db1b0482d1f1d9d5a7df7674b8b38b165d6cb8bf76a56ef9715f",
+    "final_artifact_id": "721cd5bcc7eb6a2798d8be33cfcc4d9d198d9e25ab56f9075fdaf758c7e8f8d1"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "3. Hearing these things, arise and think nothing low; but rather marvel most of all at this very thing: that being the Son of the Unoriginated God and His true Son, He allowed Himself also to be called the Son of David, so that He might make you the Son of God. He allowed a slave to be father to Him, so that He might make the Lord Father to you, a slave. Do you see at once from the beginning what nature the Gospels are? If you doubt concerning the things that pertain to you, believe also these from what belongs to Him. For it is far more difficult, judging by human reason, for God to become man than for a man to be declared a Son of God. When therefore you are told that the Son of God is the Son of David and of Abraham, do not doubt any longer that you too, the son of Adam, shall be the son of God. For not at random nor in vain did He abase Himself so greatly. His purpose was to exalt us. Thus He was born after the flesh, so that you might be born after the Spirit. He was born of a woman, so that you might cease to be the son of a woman. Therefore, the birth was twofold: both like ours and surpassing ours. For to be born of a woman indeed was our lot, but “to be born not of blood, nor of the will of flesh, nor of man,” but of the Holy Spirit, proclaimed beforehand the birth surpassing ours – the birth to come, which He was about to freely give us of the Spirit. And everything else too was like this. Thus His baptism also was of the same kind, for it partook of the old and also of the new. To be baptized by the prophet marked the old, but the coming down of the Spirit foreshadowed the new. And just as if anyone were to place himself in the space between two persons standing apart, stretching forth both his hands to take hold of either side and bind them together, even so He has done, joining the old covenant with the new, God’s nature with man’s, the things that are His with ours. Do you see the flashing brightness of the city, with how great a splendour it has dazzled you from the very beginning? How it has straightaway shown the King in your own form, as though in a camp?",
+    "translation_digest": "4cb05632b6497e6596750a7916d3afd2223029eeef2c19784c77996a6166d3d1",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

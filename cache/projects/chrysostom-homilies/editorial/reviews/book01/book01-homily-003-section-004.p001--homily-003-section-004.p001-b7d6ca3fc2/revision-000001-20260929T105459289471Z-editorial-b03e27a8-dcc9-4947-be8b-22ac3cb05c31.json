@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-b03e27a8-dcc9-4947-be8b-22ac3cb05c31",
+  "revision_number": 1,
+  "created_at": "2026-09-29T10:54:59.289471Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-004.p001--homily-003-section-004.p001-b7d6ca3fc2",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "4. But besides what we have said, there is another cause also for which he mentioned this history; for to be sure, Zara's name was not cast at random on that of Phares. (For indeed it was irrelevant and superfluous, when he had mentioned Phares, from whom he was to trace Christ's genealogy, to mention Zara also.) Wherefore then did he mention him? When Thamar was on the point of giving birth to them, the pangs having come upon her, Zara put forth his hand first. Then the midwife, when she saw this, in order that the first should be known, bound his hand with scarlet; but the child, when he was bound, drew in his hand, and when he had drawn it in, Phares came forth first, and then Zara. The midwife when she saw this said, \"Why was the hedge broken up for you?\" Seest you the dark expression of mysteries? For it was not without purpose that these things were recorded for us: since neither was it worth our study to learn what the midwife said; nor was it worth a narrative to know that he who came out second put forth his hand first. What then is the mysterious lesson? First, from the name of the child we learn what is inquired, for Phares is \"a division\" and \"a breach.\" And moreover from the thing itself which took place; for it was not in the order of nature that, having thrust out his hand, he should draw it in again when bound; these things neither belonged to a movement directed by reason nor did they take place in the way of natural consequence. For after the hand had found its way out, that another child should come forth before was perhaps not unnatural; but that he should draw it back and give a passage for another was no longer after the manner of children at birth, but the grace of God was present with the children, ordering these things and sketching out for us by them a sort of image of the things that were to come. What then? Some of those who have examined these things accurately say that these children are a type of the two nations.",
+    "final_draft_digest": "a548a86028f6038cd68bf1197d1ce439f9f387f0c46d6ddb80414da292b6bab8",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "b49e15608ecf6e1d3a0114af58d8c54fa4f00d26cd4c536be3d424c9bbcca5b4",
+    "final_artifact_id": "f1ccfb500a9b34bbfa7e1d4c2c0df7023d1bed4c1597eb04de4a30ba8400a8e7"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "4. But besides what we have said, there is also another reason for which he mentioned this history; for certainly, Zara's name was not included alongside that of Phares at random. (For indeed it was irrelevant and superfluous, when he had mentioned Phares, from whom he was to trace Christ's genealogy, to mention Zara also.) Why then did he mention him? When Thamar was on the point of giving birth to them, the labour pains having come upon her, Zara put forth his hand first. Then the midwife, when she saw this, in order that the first should be known, bound his hand with scarlet; but the child, when he was bound, drew in his hand, and when he had drawn it in, Phares came forth first, and then Zara. The midwife, when she saw this, said, “Why was the hedge broken up for you?” Do you see the obscure expression of mysteries? For it was not without purpose that these things were recorded for us, since neither was it worth our study to learn what the midwife said, nor was it worth a narrative to know that he who came out second put forth his hand first. What then is the mysterious lesson? First, from the name of the child we learn what is inquired, for Phares is “a division” and “a breach.” And moreover from the thing itself which took place; for it was not in the order of nature that, having thrust out his hand, he should draw it in again when bound. These things neither belonged to a movement directed by reason, nor did they take place in the way of natural consequence. For after the hand had found its way out, that another child should come forth before him was perhaps not unnatural; but that he should draw it back and give passage to another was no longer according to the ordinary course of birth. Rather, the grace of God was present with the children, ordering these things and sketching out for us through them a sort of image of the things that were to come. What then? Some of those who have examined these things accurately say that these children are a type of the two nations.",
+    "translation_digest": "c669488847d45216493f5bc18ceaa8642fcc02cfcad3217d79444202d7377e97",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

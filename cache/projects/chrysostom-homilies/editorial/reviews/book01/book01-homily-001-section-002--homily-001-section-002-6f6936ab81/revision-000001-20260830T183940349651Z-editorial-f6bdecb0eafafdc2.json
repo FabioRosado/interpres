@@ -1,0 +1,96 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-f6bdecb0eafafdc2",
+  "revision_number": 1,
+  "created_at": "2026-08-30T18:39:40.348641Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-002--homily-001-section-002-6f6936ab81",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "2. Reflect then how great an evil it is for us, who ought to live so purely as not even to need written words, but to yield up our hearts, as books, to the Spirit; now that we have lost that honor, and come to need these, to fail again in duly employing even this second remedy. For if it is a blame to stand in need of written words, and not to have brought down on ourselves the grace of the Spirit; consider how heavy the charge of not choosing to profit even after this assistance, but rather treating what is written with neglect, as if it were cast forth without purpose, and at random, and so bringing down upon ourselves our punishment with increase. But that no such effect may ensue, let us give strict heed to the things that are written; and let us learn how the Old Law was given on the one hand, how on the other the New Covenant.",
+    "final_draft_digest": "931c357a241a59a88ddee576f76236970791b620f7a9c020d7ca472863d4dcd3",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "61a5484e8fab40da45b01c0d00e32112e12d79a8000e00b603e8245783f28656",
+    "final_artifact_id": "38bf480ae96adf9694170069a67621b360d5c1c0dff6537750581d9860576b63"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "2. Reflect then how great an evil it is for us, who ought to live so purely as not even to need written words, but to yield up our hearts, as books, to the Spirit; now that we have lost that honour, and come to need these, to fail again in duly employing even this second remedy. For if it is a blame to stand in need of written words, and not to have brought down on ourselves the grace of the Spirit; consider how heavy the charge of not choosing to profit even after this assistance, but rather treating what is written with neglect, as if it were cast forth without purpose, and at random, and so bringing down upon ourselves our punishment with increase. But that no such effect may ensue, let us give strict heed to the things that are written; and let us learn how the Old Law was given on the one hand, how on the other the New Covenant.",
+    "translation_digest": "58abb80cda196e3f5aa1a0494f39e137f84027f6246b440dd8ee6c69cc4963e3",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": [
+      {
+        "issue_id": "deterministic:deterministic-4d8a4cf39d88",
+        "origin": "deterministic",
+        "type": "numbers",
+        "source_unit_ids": [],
+        "latin": null,
+        "outcome": "accepted_as_is",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-58ef75405314",
+        "origin": "prosecutor",
+        "type": "archaic_introduction",
+        "source_unit_ids": [],
+        "latin": "are come",
+        "outcome": "resolved",
+        "note": "accepted witness A change",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-dc7342e39a9b",
+        "origin": "prosecutor",
+        "type": "omission",
+        "source_unit_ids": [],
+        "latin": "2.",
+        "outcome": "accepted_as_is",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "prosecutor:prosecutor_grounded-finding-6605d7641f51",
+        "origin": "prosecutor",
+        "type": "archaic_introduction",
+        "source_unit_ids": [],
+        "latin": "to have need",
+        "outcome": "resolved",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "adjudicator:adjudicator-finding-75fee0d42528",
+        "origin": "adjudicator",
+        "type": "archaic_residue",
+        "source_unit_ids": [],
+        "latin": "and are come to have need",
+        "outcome": "resolved",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      },
+      {
+        "issue_id": "human_review:human-review-4ea3a35cb7a0",
+        "origin": "human_review",
+        "type": null,
+        "source_unit_ids": [],
+        "latin": null,
+        "outcome": "accepted_as_is",
+        "note": "",
+        "reusable": false,
+        "approved_english": null
+      }
+    ]
+  }
+}

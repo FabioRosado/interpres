@@ -29,6 +29,19 @@ class TranslationTaskPromptTest(unittest.TestCase):
         self.assertIn("do not force an uncertain term", prompt)
         self.assertNotIn("St Jerome", prompt)
 
+    def test_witness_context_is_marked_read_only_and_outside_target(self):
+        prompt = self.task.witness_prompt({
+            "target_latin": "Verba Latina.",
+            "chapter_heading": "De titulo.",
+            "context_before": "Praecedentia.",
+            "context_after": "Sequentia.",
+        })
+        self.assertIn('<CHAPTER_HEADING translate="false">De titulo.', prompt)
+        self.assertIn('<CONTEXT_BEFORE translate="false">Praecedentia.', prompt)
+        self.assertIn('<TARGET_LATIN translate="all_and_only">\nVerba Latina.', prompt)
+        self.assertIn('<CONTEXT_AFTER translate="false">Sequentia.', prompt)
+        self.assertIn('never repeat adjacent passages', prompt)
+
     def test_generic_translation_review_roles_do_not_assume_jerome(self):
         prosecutor = self.task.prosecutor_brief()
         adjudicator = self.task.adjudicator_brief()

@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-ba2908af11169f5d",
+  "revision_number": 1,
+  "created_at": "2026-08-31T20:57:47.775444Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-010--homily-001-section-010-548f12ba72",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "10. For if this were not so, how could the publican, the fisherman, and the unlearned attain such philosophy? For things which those outside have never been able to imagine, not even in a dream, are by these men with great certainty both published and made convincing, not only in their lives but even after death: neither to two men, nor twenty men, nor a hundred, nor a thousand, nor ten thousand, but to cities, nations, and peoples, both on land and sea, in the lands of Greeks and barbarians, both inhabited and desert; and all concerning things far beyond our nature. For leaving the earth, their discourse is entirely about the things in heaven, while they bring us another principle of life, another manner of living: both wealth and poverty, freedom and slavery, life and death, our world and our polity, all changed. Not like Plato, who composed that ridiculous Republic, or Zeno, or if there be any one else who has written a polity, or framed laws. For indeed, regarding all these things, it has been made manifest by themselves that an evil spirit, and some cruel demon at war with our race, a foe to modesty, and an enemy to good order, overturning all things, has made his voice be heard in their souls. When, for example, they make their women common to all, and strip virgins naked in the palaestra, bringing them into the gaze of men; and when they establish secret marriages, mingling all things together and confounding them, and overturning the limits of nature, what else is there to say? For that these their sayings are all inventions of devils, and contrary to nature, even nature herself would testify, not tolerating what we have mentioned; and this, though they write not amidst persecutions, nor dangers, nor fightings, but in all security and freedom, and deck it out with many ornaments from many sources. But these doctrines of the fishermen, chased as they were, scourged and in jeopardy, both learned and unlearned, both bond and free, both kings and private soldiers, both barbarians and Greeks, have received with all good will.",
+    "final_draft_digest": "9141a26fbf9f626a127aa12e7f50431344b60dc151f6940f80ee9968ac35780f",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "58579374817b7e9ad9aee9569184591657cc9c674eee528acd42a3793f213254",
+    "final_artifact_id": "edcc82169cc07b206f086dd25a50458821d5fb6c37f7b3f6ca0a523d05f10482"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "10. For if this were not so, how could the publican, the fisherman, and the unlearned attain such philosophy? For things which those outside have never been able to imagine, not even in a dream, are by these men with great certainty both published and made convincing, not only during their lives but even after their death: neither to two men, nor twenty men, nor a hundred, nor a thousand, nor ten thousand, but to cities, nations, and peoples, both on land and sea, in the lands of Greeks and barbarians, both inhabited and desert; and all concerning things far beyond our nature. For leaving the earth, their discourse is entirely about the things in heaven, while they bring us another principle of life, another manner of living: both wealth and poverty, freedom and slavery, life and death, our world and our polity, all changed. Not like Plato, who composed that ridiculous Republic, or Zeno, or if there be any one else who has written a polity, or framed laws. For indeed, regarding all these things, it has been made manifest by themselves that an evil spirit, and some cruel demon at war with our race, a foe to modesty, and an enemy to good order, overturning all things, has made his voice be heard in their souls. When, for example, they make their women common to all, and strip virgins naked in the palaestra, bringing them into the gaze of men; and when they establish secret marriages, mingling all things together and confounding them, and overturning the limits of nature, what else is there to say? For that these their sayings are all inventions of devils, and contrary to nature, even nature herself would testify, not tolerating what we have mentioned; and this, though they write not amidst persecutions, nor dangers, nor fightings, but in all security and freedom, and deck it out with many ornaments from many sources. But these doctrines of the fishermen, chased as they were, scourged and in jeopardy, both learned and unlearned, both bond and free, both kings and private soldiers, both barbarians and Greeks, have received with all good will.",
+    "translation_digest": "4378157d856b3900368ea86787386b2cb345c22b78eadb02d4e95340d14dadfa",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

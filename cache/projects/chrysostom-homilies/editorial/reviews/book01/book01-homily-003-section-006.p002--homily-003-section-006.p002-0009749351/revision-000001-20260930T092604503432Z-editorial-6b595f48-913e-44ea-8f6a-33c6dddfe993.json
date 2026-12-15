@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-6b595f48-913e-44ea-8f6a-33c6dddfe993",
+  "revision_number": 1,
+  "created_at": "2026-09-30T09:26:04.502426Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-006.p002--homily-003-section-006.p002-0009749351",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "For this reason, even if you work only at the eleventh hour of the day, He gives your wages in full; and even if you afford no ground of salvation, He says, \"I do it for my own sake, that my name not be profaned:\" even if you sigh only, or weep only, He quickly catches hold of all these things as an occasion for saving you. Therefore, let us not lift ourselves up, but let us declare ourselves unprofitable, so that we may become profitable. For if you call yourself approved, you have become unprofitable, even though you were approved; but if useless, you have become profitable, even though you were reprobate.",
+    "final_draft_digest": "5e62b6ca933524d1aa8375d3a74b756d91163777a5a6d5ac8ba69abaec8e440e",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "8951a4a8229da7f293033d1cdd176677cd20f8202e6677d51b6c240cb62d8e1f",
+    "final_artifact_id": "1cc9ee50617aa677207fd9ced3d709778b0be2eae876e1a4e1891c53810c66bf"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "For this reason, even if you work only at the eleventh hour of the day, He gives your wages in full; and even if you afford no ground of salvation, He says, “I do it for my own sake, that my name may not be profaned.” Even if you sigh only, or weep only, He quickly catches hold of all these things as an occasion for saving you. Therefore, let us not lift ourselves up, but let us declare ourselves unprofitable, so that we may become profitable. For if you call yourself approved, you have become unprofitable, even though you were approved; but if you call yourself useless, you have become profitable, even though you were reprobate.",
+    "translation_digest": "8e1918899f9597a4f59ceec1915f12ed9673703f2408159e0af64d6af92b9344",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

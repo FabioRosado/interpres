@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-af14e199-ac21-489a-aecc-a212cc03307d",
+  "revision_number": 1,
+  "created_at": "2026-12-13T20:29:08.136884Z",
+  "book": 6,
+  "chunk_id": "book06-chapter-001-section-001--chapter-001-section-001-da7b48b059",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "According to the tradition of the fathers for us, the struggle against the spirit of fornication is a battle that is longer than others and more enduring, and one that is conquered to purity by very few. It is a monstrous war, and one that, since it begins to assail the human race from the first time of puberty, is not extinguished until the other vices are first overcome. For the assault is twofold, rising to battle armed with a twofold vice. And therefore, similarly, resistance must be made with a twofold line, since, just as the disease, being combined with the flesh and the soul, acquires strength, so it cannot be defeated unless both are fought together. Nor does bodily fasting alone suffice for conquering or possessing the purity of perfect chastity, unless there has preceded contrition of the spirit and persevering prayer against this most unclean spirit, then continued meditation on the Scriptures, to which spiritual knowledge has been joined, also the labor and work of the hands, restraining and recalling the unstable wanderings of the heart, and above all true humility has been established, without which the triumph of no vice can ever be acquired.",
+    "final_draft_digest": "5975e460f4cc1c1d9ec7add54ead0470594ec5ed264ce60fe178c81d529361e7",
+    "pipeline_version": "5.0.0-evidence-first",
+    "prompt_version": "2026-08-25.4",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "9532a0a3a5e8186c77ca2f3c4ee3b05f7e7750cb36290d5d45bc2f382c36066f",
+    "final_artifact_id": "44d653edcd73660b13a7fdc3d52b2e5badc44c6b026892fc6ef3479de8dffa3c"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "Our second struggle, according to the tradition of the fathers, is against the spirit of fornication. It is a longer and more enduring struggle than the others, and one that very few have completely overcome. It is a formidable war which, though it begins to assail the human race from the onset of puberty, is not extinguished until the other vices have first been overcome. For the assault is twofold, rising to battle armed with a twofold vice. Therefore, it must likewise be resisted on two fronts. Just as it gains strength by being joined to the disease of both flesh and soul, it cannot be overcome unless both flesh and soul fight together. For bodily fasting alone is not sufficient to acquire or possess the purity of perfect chastity, unless it is preceded by contrition of spirit and persevering prayer against this most unclean spirit, followed by continual meditation on the Scriptures, joined with spiritual knowledge, and also by labour and the work of the hands, restraining and recalling the restless wanderings of the heart. Above all, true humility must be firmly established, without which no triumph over any vice can ever be attained.",
+    "translation_digest": "f11d4d807af638f054d65ddc2bfcd3f813832dd1729b8fb22336281239d1d0b9",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

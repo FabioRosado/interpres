@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-78234c91-64ff-4ae7-b4c7-be10f6ecbb26",
+  "revision_number": 1,
+  "created_at": "2026-09-30T09:18:45.383376Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-006.p001--homily-003-section-006.p001-ff8234b7c4",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "6. Let no one therefore be high-minded on account of these matters, but let him consider the forefathers of the Lord, and put away all his haughtiness, and let good actions be his pride; or rather, not even these. For thus it was that the Pharisee came to be inferior to the Publican. Thus, if you would show the good work to be great, have no high thought, and you have proved it so much the greater. Make account that you have done nothing, and then you have done all. For if, being sinners, when we account ourselves to be what we are, we become righteous, as indeed the Publican did; how much more, when being righteous we account ourselves to be sinners. Since if out of sinners men are made righteous by a lowly mind (although this were not to be lowly-minded but to be right-minded); if then to be right-minded avails so much in the case of sinners, consider what lowliness of mind will do with respect to righteous men. Do not then mar your labors, nor cast away from you the fruits of your toils, neither run you in vain, making frustrate all your labor after the many courses you have run. Nay, for your Lord knows your good works better than you do. Though you give but a cup of cold water, not even this does He overlook; though you contribute but a farthing, though you should utter a sigh only, He receives it all with great favor and is mindful thereof, and assigns for it great rewards. But wherefore dost thou search out thine own doings, and bring them out before us continually? Knowest thou not, that if thou praise thyself, God will no more praise thee? even as if you bewail yourself, He will not cease proclaiming thee before all. For it is not at all His will that your labors should be disparaged. Why do I say, disparaged? Nay, He is doing and contriving all things, so that even for little He may crown thee; and He goes about seeking excuses, whereby you may be delivered from hell.",
+    "final_draft_digest": "df8332749c98317c4eb3a3f777b6072b534c53d1c9618fb6c2c41e5eb4a86461",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "a982d100c787f20112d2ca2272354d274e39d2be1636428ad6f92dea627d3044",
+    "final_artifact_id": "e6fd51dc1c405d757a2bd624810e5bc2bf31dddb75747b96340f8c608830a185"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "6. Let no one, therefore, be proud on account of these matters, but let him consider the forefathers of the Lord, put away all his haughtiness, and let good actions be his pride - or rather, not even these. For it was thus that the Pharisee came to be inferior to the Publican. Thus, if you would show the good work to be great, have no high opinion of yourself, and you have proved it so much the greater. Consider that you have done nothing, and then you have done all. For if, being sinners, when we account ourselves to be what we are, we become righteous, as indeed the Publican did, how much more when, being righteous, we account ourselves to be sinners? For if sinners are made righteous by a lowly mind - although this would not be to be lowly-minded, but to be right-minded - if, then, to be right-minded avails so much in the case of sinners, consider what lowliness of mind will do with respect to righteous men. Do not spoil your labours, nor cast away the fruits of your toils; neither run in vain, making all your labour fruitless after the many courses you have run. For your Lord knows your good works better than you do. Though you give but a cup of cold water, not even this does He overlook; though you contribute but a farthing, though you should utter only a sigh, He receives it all with great favour, is mindful of it, and assigns great rewards for it. But why do you search out your own deeds and bring them before us continually? Do you not know that, if you praise yourself, God will no longer praise you? Even as, if you bewail yourself, He will not cease proclaiming you before all. For it is not at all His will that your labours should be disparaged. Why do I say, disparaged? No, He is doing and contriving all things so that even for little He may crown you; and He goes about seeking occasions whereby you may be delivered from hell.",
+    "translation_digest": "51f04ede33ac18ffeecce63d269915316eb434cc5e68ca182020f2308bffed43",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

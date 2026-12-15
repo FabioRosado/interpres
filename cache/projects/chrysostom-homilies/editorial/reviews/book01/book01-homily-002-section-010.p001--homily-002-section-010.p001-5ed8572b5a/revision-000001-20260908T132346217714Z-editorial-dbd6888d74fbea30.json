@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-dbd6888d74fbea30",
+  "revision_number": 1,
+  "created_at": "2026-09-08T13:23:46.217208Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-010.p001--homily-002-section-010.p001-5ed8572b5a",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "10. But what is the answer to these charges? “I am not,” you will say, “one of the monks, but I have both a wife and children, and the care of a household.” Why, this is what has ruined all, your supposing that the reading of the divine Scriptures pertains to those only, when you need it much more than they. For those that dwell in the world, and each day receive wounds, these have most need of medicines. So that it is far worse than not reading, to account the thing even “superfluous:” for these are the words of diabolical invention. Do you not hear Paul saying, “that all these things are written for our admonition”? And you, if you had to take up a Gospel, would not choose to do so with hands unwashed; but the things that are laid up within it, do you not think to be highly necessary? It is because of this, that all things are turned upside down. For if you would learn how great is the profit of the Scriptures, examine yourself, what you become by hearing Psalms, and what by listening to a song of Satan; and how you are disposed when staying in a Church, and how when sitting in a theatre; and you will see that great is the difference between this soul and that, although both be one. Therefore Paul said, “Evil communications corrupt good manners.” For this cause we have need continually of those songs, which serve as charms from the Spirit. Yes, for this it is whereby we excel the irrational creatures, since with respect to all other things, we are even exceedingly inferior to them. This is a soul’s food, this its ornament, this its security; even as not to hear is famine and wasting; for “I will give them,” He says, “not a famine of bread, nor a thirst of water, but a famine of hearing the word of the Lord.” What then can be more wretched? when the very evil, which God threatens in the way of punishment, this you are drawing upon your head of your own accord, bringing into your soul a sort of grievous famine, and making it the feeblest thing in the world? For it is its nature both to be wasted and to be saved by words.",
+    "final_draft_digest": "d19caea54b0c269eadb867a1e907c44c0f0522c74bb04393d10cf17e2e070e6f",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "87dad955ea309065fa9c4c344c478e261237cd70c8383a1e9df707264467ceae",
+    "final_artifact_id": "0672a41681a3fe2cba4b6017942f52f5ec96dc000e36075c9845ecc8dc3f6d91"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "10. But what is the answer to these charges? “I am not,” you will say, “one of the monks, but I have both a wife and children, and the care of a household.” Why, this is what has ruined everything: your supposing that the reading of the divine Scriptures pertains only to them, when you need it much more than they do. For those who dwell in the world and each day receive wounds have the greatest need of medicines. So it is far worse than not reading to account the thing even “superfluous:” for these are words of diabolical invention. Do you not hear Paul saying “that all these things are written for our admonition”? And you, if you had to take up a Gospel, would not choose to do so with unwashed hands; but the things laid up within it, do you not think them highly necessary? It is because of this that all things are turned upside down. For if you would learn how great the profit of the Scriptures is, examine yourself: what you become by hearing Psalms, and what by listening to a song of Satan; how you are disposed when staying in a church, and how when sitting in a theatre. And you will see how great the difference is between this soul and that, although both are one. Therefore Paul said, “Evil communications corrupt good manners.” For this cause we continually have need of those songs which serve as charms from the Spirit. Yes, for it is by this that we excel the irrational creatures, since with respect to all other things we are exceedingly inferior to them. This is the soul’s food, this its ornament, this its security; even as not to hear is famine and wasting. For “I will give them,” He says, “not a famine of bread, nor a thirst for water, but a famine of hearing the word of the Lord.” What then can be more wretched? When the very evil which God threatens as punishment you are drawing upon your own head, bringing into your soul a kind of grievous famine and making it the feeblest thing in the world? For it is the soul’s nature both to be wasted and to be saved by words",
+    "translation_digest": "0ecce6d4f8f5943c89bba0427c728a0addcadb98e1b08b0067197a9e14c7a394",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

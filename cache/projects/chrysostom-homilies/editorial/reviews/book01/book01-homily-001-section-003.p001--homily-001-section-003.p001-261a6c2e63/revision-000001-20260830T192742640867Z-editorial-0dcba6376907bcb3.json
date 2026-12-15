@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-0dcba6376907bcb3",
+  "revision_number": 1,
+  "created_at": "2026-08-30T19:27:42.637787Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-003.p001--homily-001-section-003.p001-261a6c2e63",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "3. How then was that law given in time past, and when, and where? After the destruction of the Egyptians, in the wilderness, on Mount Sinai, when smoke and fire were rising up out of the mountain, a trumpet sounding, thunders and lightnings, and Moses entering into the very depth of the cloud. But in the new covenant not so,—neither in a wilderness, nor in a mountain, nor with smoke and darkness and cloud and tempest; but at the beginning of the day, in a house, while all were sitting together, with great quietness, all took place. For to those, being more unreasonable, and hard to guide, there was need of outward pomp, as of a wilderness, a mountain, a smoke, a sound of trumpet, and the other like things: but they who were of a higher character, and submissive, and who had risen above mere corporeal imaginations, Yea, for it was removal of punishment, and remission of sins, and “righteousness, and sanctification, and redemption,” and adoption, and an inheritance of Heaven, and a relationship to the Son of God, which he came declaring to all; to enemies, to the perverse, to them that were sitting in darkness. What then could ever be equal to these good tidings? God on earth, man in Heaven; and all became mingled together, angels joined the choirs of men, men had fellowship with the angels, and with the other powers above: and one might see the long war brought to an end, and reconciliation made between God and our nature, the devil brought to shame, demons in flight, death destroyed, Paradise opened, the curse blotted out, sin put out of the way, error driven off, truth returning, the word of godliness everywhere sown, and flourishing in its growth, the polity of those above planted on the earth, those powers in secure intercourse with us, and on earth angels continually haunting, and hope abundant touching things to come.",
+    "final_draft_digest": "16f400fdc5eeb80b8e5f45a1cc07692cfae46093fe185f026e4e340710d55afc",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "1a283e0c1817341133c51a41a7ba39078c0cb9bf0809148e15a85ce6ef28500c",
+    "final_artifact_id": "6e8fcc524f5c9506c45dd2948a917231ee6c8593646b60bed0858a049c4b0019"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "3. How then was that law given in time past, and when, and where? After the destruction of the Egyptians, in the wilderness, on Mount Sinai, when smoke and fire were rising up out of the mountain, a trumpet sounding, thunders and lightnings, and Moses entering into the very depth of the cloud. But in the new covenant not so, neither in a wilderness, nor in a mountain, nor with smoke and darkness and cloud and tempest; but at the beginning of the day, in a house, while all were sitting together, with great quietness, all took place. For to those, being more unreasonable, and hard to guide, there was need of outward pomp, as of a wilderness, a mountain, a smoke, a sound of trumpet, and the other like things: but they who were of a higher character, and submissive, and who had risen above merely bodily conceptions. Indeed, it was removal of punishment, and remission of sins, and “righteousness, and sanctification, and redemption,” and adoption, and an inheritance of Heaven, and a relationship to the Son of God, which he came declaring to all; to enemies, to the perverse, to them that were sitting in darkness. What then could ever be equal to these good tidings? God on earth, man in Heaven; and all became mingled together, angels joined the choirs of men, men had fellowship with the angels, and with the other powers above: and one might see the long war brought to an end, and reconciliation made between God and our nature, the devil brought to shame, demons in flight, death destroyed, Paradise opened, the curse blotted out, sin put out of the way, error driven off, truth returning, the word of godliness everywhere sown, and flourishing in its growth, the polity of those above planted on the earth, those powers in secure intercourse with us, and on earth angels continually haunting, and hope abundant touching things to come.",
+    "translation_digest": "dc017c34acb716df2c8f389d3a8f91a97a65142433d555bf5c1ed97bc82058f5",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

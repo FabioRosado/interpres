@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-08b1fce834a7d9ef",
+  "revision_number": 1,
+  "created_at": "2026-09-06T20:12:09.940912Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-002.p001--homily-002-section-002.p001-a2f54e0da2",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "2. But what is this vestibule? \"The book of the generation of Jesus Christ, Son of David, Son of Abraham.\" \"What do you say? Did you not promise to discourse of the Only-begotten Son of God, and do you make mention of David, a man born after a thousand generations, and say that he is both father and ancestor?\" Stay, seek not to learn all at once, but gently and by little and little. Why, it is in the vestibule that you are standing, by the very porch; why then do you hasten towards the inner shrine? As yet you have not well marked all without. For neither for a while do I declare unto you that other generation: or rather not even this which cometh after, for it is unutterable, and unspeakable. And before me the Prophet Isaiah hath told you this; where when proclaiming His passion, and His great care for the world, and admiring who He was, and what He became, and whither He descended, he cried out loud and clear, saying thus, \"Who shall declare His generation?\" It is not then of that we are now to speak, but of this beneath, this which took place on earth, which was amongst ten thousand witnesses. And concerning this again we will relate in such wise as it may be possible for us, having received the grace of the Spirit. For not even this may any one set forth altogether plainly, forasmuch as this too is most awful. Think not, therefore, it is of small things you are hearing, when you hear of this birth, but rouse up your mind, and straightway tremble, being told that God hath come upon earth. For so marvellous was this, and beyond expectation, that because of these things the very angels formed a choir, and in behalf of the world offered up their praise for them, and the prophets from the first were amazed at this, that \"He was seen upon earth, and conversed with men.\" Yea, for it is far beyond all thought to hear that God the Unspeakable, the Unutterable, the Incomprehensible, and He that is equal to the Father, hath passed through a virgin's womb, and hath vouchsafed to be born of a woman, and to have Abraham and David for forefathers. But why do I say Abraham and David?",
+    "final_draft_digest": "f748589f6291ee5ad2c740beafefda4052e4b6af3b689f1eba2023de596a28d9",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "2a30c33d28814d905ac581837765cbb06148a1a1471ebcb53a561da07b8a73ee",
+    "final_artifact_id": "f37b342878b4f2c9bfff556c9255301322244a0db543787546b7f4228f147b56"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "2. But what is this vestibule? \"The book of the generation of Jesus Christ, Son of David, Son of Abraham.\" \"What do you say? Did you not promise to discourse of the Only-begotten Son of God, and do you make mention of David, a man born after a thousand generations, and say that he is both father and ancestor?\" Stay, seek not to learn all at once, but gently and little by little. Why, it is in the vestibule that you are standing, by the very porch. Why then do you hasten towards the inner shrine? As yet you have not properly observed all that is outside. For I will not yet speak to you of that other generation; or rather, not even of this one which follows, for it is unutterable and unspeakable. And before me the Prophet Isaiah has told you this. For when proclaiming His passion and His great care for the world, and marvelling at who He was, what He became, and where He descended, he cried out loud and clear: “Who shall declare His generation?” It is not, then, of that generation that we are now to speak, but of this one below – that which took place on earth, among ten thousand witnesses. And concerning this again we will speak as far as we are able, having received the grace of the Spirit. For not even this can anyone set forth altogether plainly, because this too is most worthy of awe. Think not, therefore, that you are hearing of small things when you hear of this birth, but rouse up your mind and straightaway tremble, being told that God has come upon earth. For so marvellous was this, and beyond expectation, that because of these things the very angels formed a choir, and in behalf of the world offered up their praise for them, and the prophets from the first were amazed at this, that \"He was seen upon earth, and conversed with men.\" Indeed, for it is far beyond all thought to hear that God the Unspeakable, the Unutterable, the Incomprehensible, and He that is equal to the Father has passed through a virgin's womb, and has graciously chosen to be born of a woman, and to have Abraham and David for forefathers. But why do I say Abraham and David?",
+    "translation_digest": "7ad3b1ea24d74ec7e5c05322df8c4461fcba1f84257c988b1f9af67d8537f23d",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

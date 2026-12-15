@@ -11,7 +11,7 @@ WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ]+")
 ARABIC_RE = re.compile(r"(?<!\w)\d+(?!\w)")
 ROMAN_RE = re.compile(r"(?<![A-Za-z])[IVXLCDM]{2,}(?![A-Za-z])")
 CHECKS_VERSION = 11
-FINAL_CHECKS_VERSION = 8
+FINAL_CHECKS_VERSION = 9
 MAX_AUTOMATIC_EDIT_WORDS = 48
 MAX_SOURCE_COPY_WORDS = 7
 LATIN_NEGATIONS = {"non", "nec", "neque", "nihil", "numquam", "nunquam", "nullus", "nemo"}
@@ -967,6 +967,27 @@ def run_final_draft_checks(
         if task.is_modernization
         else _translation_checks(source_text, final_draft, "final_draft")
     )
+    source_suspicions = [
+        item
+        for item in chunk.get("annotations", [])
+        if item.get("type") in {"source_suspicion", "source_uncertainty"}
+    ]
+    if source_suspicions:
+        findings.append(
+            _finding(
+                "source_suspicion",
+                "warning",
+                "high",
+                "final_draft: an uncertain or suspicious source reading requires human review",
+                evidence={
+                    "source_phrase": ", ".join(
+                        f"{item['source_unit_id']}: {item.get('content') or '[unreadable]'}"
+                        for item in source_suspicions
+                    ),
+                    "annotations": source_suspicions,
+                },
+            )
+        )
     if task.is_modernization:
         source_matches = []
         final_matches = []

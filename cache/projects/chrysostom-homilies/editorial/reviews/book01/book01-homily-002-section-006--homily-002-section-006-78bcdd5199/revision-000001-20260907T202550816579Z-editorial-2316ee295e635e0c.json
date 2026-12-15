@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-2316ee295e635e0c",
+  "revision_number": 1,
+  "created_at": "2026-09-07T20:25:50.816579Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-006--homily-002-section-006-78bcdd5199",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "6. But why did he not say, \"the Son of Abraham,\" and then \"the Son of David\"? It is not, as some suppose, that he means to proceed upward from the lower point, since then he would have done the same as Luke, but now he does the contrary. Why then has he made mention of David? The man was in the mouths of all, both because of his distinction and because of the time, for he had not been so very long since dead, like Abraham. And though God made promises to both, yet the one, as old, was passed over in silence, while the other, as fresh and recent, was repeated by all. They themselves, for instance, say, \"Doth not Christ come of the seed of David, and out of Bethlehem, the town where David was?\" And no man called Him Son of Abraham, but all Son of David; and that because this last was more in the recollection of all, both on account of the time, as I have already said, and because of his royalty. On this principle again all the kings whom they had in honor after his time were named from him, both by the people themselves and by God. For both Ezekiel and other prophets besides speak of David as coming and rising again; not meaning him that was dead, but those who were emulating his virtue. And to Hezekiah He says, \"I will defend this city, for mine own sake and for my servant David's sake.\" And to Solomon too He said, that for David's sake He did not rent the kingdom during his lifetime. For great was the glory of the man, both with God and with men. On account of this he makes the beginning at once from him who was more known, and then runs up to his father; accounting it superfluous, as far as regards the Jews, to carry the genealogy higher up. For these were principally the persons held in admiration; the one as a prophet and a king, the other as a patriarch and a prophet.",
+    "final_draft_digest": "4c6aa573f748a852560a061fe688bb9e6783e983418c1cd08c2fc8537c7efe76",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "225466fae482f5a2ae30fcdd087a842a017468b7a5a3e377a3fc528de52d734a",
+    "final_artifact_id": "1d9fa8d7c6ff0cdc53f1fa1fc1347109b0c2c37ece92338a9aa33ebb670ec232"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "6. But why did he not say, \"the Son of Abraham,\" and then \"the Son of David\"? It is not, as some suppose, that he means to proceed upward from the lower point, since then he would have done the same as Luke, but now he does the contrary. Why then has he made mention of David? The man was in the mouths of all, both because of his distinction and because of the time, for he had not been dead very long, like Abraham. And though God made promises to both, yet the one, as old, was passed over in silence, while the other, as fresh and recent, was repeated by all. They themselves, for instance, say, \"Does not Christ come of the seed of David, and out of Bethlehem, the town where David was?\" And no man called Him Son of Abraham, but all Son of David. And that because this last was more in the recollection of all, both on account of the time, as I have already said, and because of his royalty. On this principle again all the kings whom they had in honour after his time were named from him, both by the people themselves and by God. For both Ezekiel and other prophets, speak of David as coming and rising again. Not meaning him that was dead, but those who were emulating his virtue. And to Hezekiah He says, \"I will defend this city, for mine own sake and for my servant David's sake.\" And to Solomon too He said, that for David's sake He did not rent the kingdom during his lifetime. For great was the glory of the man, both with God and with men. On account of this he makes the beginning at once from him who was more known, and then runs up to his father; accounting it superfluous, as far as regards the Jews, to carry the genealogy higher up. For these were principally the persons held in admiration. The one as a prophet and a king, the other as a patriarch and a prophet.",
+    "translation_digest": "58192a9799562da477eaa0455b2b2f64f6a59461f7a6a596239dbef619132cfc",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

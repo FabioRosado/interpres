@@ -5,6 +5,7 @@ pipeline:
 
 source:
   format: "csel_cts_tei"
+  corrections: "book6-source-corrections.json"
   books:
     "6": "book6.xml"
   metadata:
@@ -15,6 +16,7 @@ source:
     edition_volume: "Corpus Scriptorum Ecclesiasticorum Latinorum 17"
     digital_witness: "Open Greek and Latin csel-dev, urn:cts:latinLit:stoa0076c.stoa002.opp-lat2"
     digital_witness_revision: "2813e3a52b4206df0324299e5110e5bd0d95cee4"
+    expected_chapter_count: 23
     digital_witness_license: "CC BY-SA 4.0"
     digital_witness_notes: "OCR of the printed edition, corrected by machine; the digital transcription may contain errors and is not equivalent to a fresh collation."
     source_url: "https://github.com/OpenGreekAndLatin/csel-dev/tree/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/stoa0076c/stoa002"

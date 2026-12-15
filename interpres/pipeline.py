@@ -68,6 +68,15 @@ from .schemas import (
     validate_prosecutor,
 )
 from .source import split_sentences
+from .semantic_review import (
+    CORRECTION_SCHEMA,
+    REVIEW_POLICY_VERSION,
+    VERIFICATION_SCHEMA,
+    correction_prompt,
+    run_semantic_review,
+    validate_verification,
+    verification_prompt,
+)
 from .tasks import TaskProfile, task_profile_from_chunk
 from .witnesses import (
     WITNESS_QUORUM_POLICY_VERSION,
@@ -94,8 +103,9 @@ STAGE_ORDER = [
     "research_adjudicator",
     "adjudicator",
     "finalize",
+    "semantic_review",
 ]
-FINALIZATION_POLICY_VERSION = 7
+FINALIZATION_POLICY_VERSION = 8
 
 
 def active_dependency_lineage(
@@ -1415,6 +1425,29 @@ class EvidenceFirstPipeline:
             base_witness_text=base_witness_text,
             edit_budget=edit_budget,
         )
+        witness_uncertainties = [
+            {"witness": label, "marker": marker}
+            for label, text in (("a", witness_a), ("b", witness_b))
+            if isinstance(text, str)
+            for marker in re.findall(r"\[UNCERTAIN:[^\]]+\]", text)
+        ]
+        dropped_uncertainties = [
+            item for item in witness_uncertainties
+            if item["marker"] not in decision["final_draft"]
+        ]
+        decision["uncertainty_disposition"] = {
+            "witness_markers": witness_uncertainties,
+            "dropped_markers": dropped_uncertainties,
+        }
+        if dropped_uncertainties:
+            decision["status"] = "human_review"
+            decision.setdefault("human_review_requests", []).append({
+                "latin": "",
+                "english": "",
+                "issue": "A witness uncertainty marker disappeared in consolidation.",
+                "action": "Resolve the marked source phrase against the Latin and record the reason before approval.",
+                "markers": dropped_uncertainties,
+            })
         blocking = [
             finding
             for finding in final_checks["findings"]
@@ -2677,6 +2710,100 @@ class EvidenceFirstPipeline:
                     retry_failed=retry_failed,
                 )
                 records["finalize"] = result.record
+            if should_run("semantic_review"):
+                finalized = records["finalize"]["output"]
+                draft = str(finalized.get("final_draft") or "")
+                semantic_config = self.config.section("semantic_review")
+                enabled = bool(semantic_config.get("enabled", False) and self.task.is_translation)
+                if enabled:
+                    verifier_spec = self._model("semantic_verifier")
+                    corrector_spec = self._model("semantic_corrector")
+                    max_attempts = int(semantic_config.get("max_correction_attempts", 1))
+                    max_changed_words = int(semantic_config.get("max_changed_words", 60))
+                    raw_calls: list[dict[str, Any]] = []
+                    attempts: list[dict[str, Any]] = []
+
+                    def call(spec: ModelSpec, prompt: str, validator, schema):
+                        try:
+                            value, raw, _used_model, call_attempts, _provenance = self._structured_call(
+                                spec, prompt, validator, response_schema=schema
+                            )
+                        except ModelOutputError as exc:
+                            raw_calls.append({"role": spec.role, "response": exc.raw_response,
+                                              "error": str(exc)})
+                            attempts.extend(exc.response.attempts)
+                            raise
+                        except ProviderCallError as exc:
+                            raw_calls.append({"role": spec.role, "error": str(exc)})
+                            attempts.extend(exc.attempts)
+                            raise
+                        raw_calls.append({"role": spec.role, "response": raw})
+                        attempts.extend(call_attempts)
+                        return value
+
+                    def semantic_operation():
+                        output = run_semantic_review(
+                            chunk,
+                            draft,
+                            lambda english: call(
+                                verifier_spec,
+                                verification_prompt(chunk, english),
+                                lambda value: validate_verification(value, source_text, english),
+                                VERIFICATION_SCHEMA,
+                            ),
+                            lambda english, findings: call(
+                                corrector_spec,
+                                correction_prompt(chunk, english, findings),
+                                lambda value: value,
+                                CORRECTION_SCHEMA,
+                            ),
+                            max_attempts=max_attempts,
+                            max_changed_words=max_changed_words,
+                            validated_verifier=bool(semantic_config.get("validated_for_publication", False)),
+                        )
+                        output["source_ingested"] = True
+                        output["translation_generated"] = bool(draft)
+                        output["structural_validation_passed"] = not any(
+                            item.get("severity") == "high"
+                            for item in (finalized.get("final_checks") or {}).get("findings", [])
+                            if item.get("status") != "pass"
+                        )
+                        output["semantic_verification_completed"] = True
+                        output["model_calls"] = len(raw_calls)
+                        return output, json.dumps(raw_calls, ensure_ascii=False), verifier_spec.cache_identity(), attempts, []
+                else:
+                    verifier_spec = None
+                    corrector_spec = None
+                    max_attempts = 0
+                    max_changed_words = 0
+
+                    def semantic_operation():
+                        return ({"semantic_status": "disabled", "final_draft": draft,
+                                 "automated_semantic_ready": False,
+                                 "human_editorial_approved": False,
+                                 "publication_approved": False}, None, None, [], [])
+
+                result = self._stage(
+                    stage="semantic_review",
+                    chunk=chunk,
+                    inputs={
+                        "policy_version": REVIEW_POLICY_VERSION,
+                        "enabled": enabled,
+                        "final_draft": draft,
+                        "verifier": verifier_spec.cache_identity() if verifier_spec else None,
+                        "corrector": corrector_spec.cache_identity() if corrector_spec else None,
+                        "max_attempts": max_attempts,
+                        "max_changed_words": max_changed_words,
+                        "validated_for_publication": bool(semantic_config.get("validated_for_publication", False)),
+                        "initial_prompt_digest": self._prompt_digest(verification_prompt(chunk, draft)) if enabled else None,
+                    },
+                    dependencies=[records["finalize"]],
+                    operation=semantic_operation,
+                    model=verifier_spec,
+                    force=force("semantic_review"),
+                    retry_failed=retry_failed,
+                )
+                records["semantic_review"] = result.record
             self._record_shadow_final_outcome(
                 run_id=self.shadow_run_id,
                 chunk=chunk,
@@ -2789,12 +2916,17 @@ class EvidenceFirstPipeline:
         error: str | None = None,
     ) -> dict[str, Any]:
         final = records.get("finalize", {}).get("output")
+        semantic = records.get("semantic_review", {}).get("output")
+        status = (final or {}).get("final_status", "partial")
+        if (semantic or {}).get("semantic_status") in {"needs_review", "unvalidated_verifier"} and status in {"accepted", "corrected"}:
+            status = "human_review"
         return {
             "chunk_id": chunk["chunk_id"],
-            "status": "incomplete" if incomplete else (final or {}).get("final_status", "partial"),
+            "status": "incomplete" if incomplete else status,
             "completed_stages": [name for name in STAGE_ORDER if records.get(name, {}).get("status") == "complete"],
             "failed_stage": next((name for name, value in records.items() if value.get("status") != "complete"), None),
             "error": error,
+            "semantic_status": (semantic or {}).get("semantic_status"),
             "records": records,
         }
 
@@ -2816,14 +2948,14 @@ class EvidenceFirstPipeline:
             and (
                 record.get("execution_profile", "production") == selected_profile
                 or (
-                    selected_profile == "smoke"
-                    and record.get("stage") == "morphology"
+                    record.get("stage") == "morphology"
                     and not record.get("model")
                 )
             )
         ]
         latest, missing_dependencies, lineage = active_dependency_lineage(records)
         final = latest.get("finalize", {}).get("output", {})
+        semantic = latest.get("semantic_review", {}).get("output", {})
         witness_quorum = latest.get("witness_gate", {}).get("output", {})
         # A locally re-finalized historical run may deliberately carry an
         # incomplete witness_gate while still exposing its immutable old draft
@@ -2832,6 +2964,7 @@ class EvidenceFirstPipeline:
             latest.get(stage, {}).get("status")
             in ({"complete", "incomplete"} if stage == "witness_gate" else {"complete"})
             for stage in STAGE_ORDER
+            if stage != "semantic_review" or self.config.section("semantic_review").get("enabled", False)
         ) and not missing_dependencies
         return {
             "schema_version": self.config.schema_version,
@@ -2874,17 +3007,48 @@ class EvidenceFirstPipeline:
                     item.get("cache_key", ""),
                 ),
             ),
-            "final_draft": final.get("final_draft") if pipeline_complete else None,
+            "final_draft": (
+                semantic.get("final_draft", final.get("final_draft")) if pipeline_complete else None
+            ),
+            "semantic_review": semantic,
+            "semantic_review_required": bool(self.config.section("semantic_review").get("enabled", False)),
+            "publication": {
+                "source_ingested": bool(chunk.get("source_fingerprint")),
+                "translation_generated": bool(final.get("final_draft")),
+                "structural_validation_passed": bool(semantic.get("structural_validation_passed")),
+                "semantic_verification_completed": bool(semantic.get("semantic_verification_completed")),
+                "substantive_findings_resolved": semantic.get("semantic_status") == "verified_draft",
+                "human_editorial_review_completed": False,
+                "publication_approved": False,
+            },
             "final_status": (
-                final.get("final_status", "incomplete")
+                (
+                    "human_review"
+                    if semantic.get("semantic_status") in {"needs_review", "unvalidated_verifier"}
+                    and final.get("final_status") in {"accepted", "corrected"}
+                    else final.get("final_status", "incomplete")
+                )
                 if pipeline_complete
                 else "incomplete"
             ),
             "human_review_requests": (
-                final.get("human_review_requests", []) if pipeline_complete else []
+                final.get("human_review_requests", []) + [
+                    {"latin": item["latin"], "english": item["english"],
+                     "issue": item["explanation"], "action": "Review the semantic verifier finding against the Latin."}
+                    for item in semantic.get("unresolved_findings", [])
+                ] + ([{"latin": "", "english": "",
+                       "issue": "The local semantic verifier missed known substantive Book VI errors.",
+                       "action": "Obtain qualified editorial review before publication."}]
+                     if semantic.get("semantic_status") == "unvalidated_verifier" else [])
+                if pipeline_complete else []
             ),
             "unresolved_issues": (
-                final.get("unresolved_issues", []) if pipeline_complete else []
+                final.get("unresolved_issues", []) + [
+                    {"latin": item["latin"], "english": item["english"],
+                     "alternatives": [item["proposed"]] if item["proposed"] else [],
+                     "missing_evidence": item["explanation"]}
+                    for item in semantic.get("unresolved_findings", [])
+                ] if pipeline_complete else []
             ),
         }
 

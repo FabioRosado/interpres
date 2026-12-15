@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-7db66b6c-dd07-4f73-979c-af9b4ebe30fe",
+  "revision_number": 1,
+  "created_at": "2026-09-24T19:47:34.832647Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-001.p001--homily-003-section-001.p001-584862328b",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "Homily III. Matt. 1:1. \"The book of the generation of Jesus Christ, the Son of David, the Son of Abraham.\" Behold a third discourse, and we have not yet made an end of the prefatory matter. It was not then for nought that I said, It is the nature of these thoughts to have a great depth. Come, then, let us speak to-day what remains. What is it then that is now required? Why is Joseph's genealogy traced, who had no part in the birth? And one cause we have mentioned already; but it is necessary to mention likewise the other, that which is more mystical and secret than the first. What then is this? He would not that it should be manifest to the Jews, at the time of the birth, that Christ was born of a virgin. Nay, be not troubled at the strangeness of the saying. For it is no statement of mine, but of our fathers, wonderful and illustrious men. For if He disguised many things from the first, calling Himself Son of Man, and has not everywhere clearly unfolded to us even His equality with the Father; why do you wonder at His having for a time disguised this also, taking order as He was for a certain great and marvellous purpose? and would have condemned her for adultery. For if in regard to the other matters, for which they had frequent precedents likewise in the old dispensation, they were quite shameless in their obstinacy (for so, because He had cast out devils, they called Him possessed; and because He healed on the Sabbath day, they supposed Him to be an adversary of God; and yet oftentimes even before this had the Sabbath been broken), what would they not have said, if this had been told them? Especially as they had all time before this on their side, in that it never had produced any such thing. For if after so many miracles they still called Him son of Joseph, how before the miracles would they have believed that He was born of a virgin? It is then for this reason that both Joseph has his genealogy traced, and the Virgin betrothed to him.",
+    "final_draft_digest": "5c8cc01d71ef8088b775c5d0a381675aeaba304082101afb482d6c342b3905e7",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "4fec4c60c0fcab26e9a2af030a06ecd029c3b3b25b64fe1b55f2f0a1a7e1a19a",
+    "final_artifact_id": "fa5667173497595812b6824336bd6e9f8790b0548cd25b7b385c4318071f9140"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "Homily III. Matt. 1:1. \"The book of the generation of Jesus Christ, the Son of David, the Son of Abraham.\" Behold a third discourse, and we have not yet made an end of the prefatory matter. It was not then for nothing that I said, “It is the nature of these thoughts to have a great depth.” Come, then, let us speak today of what remains. What is it, then, that now remains to be considered? Why Joseph’s genealogy is traced, when he had no part in the birth. One reason we have mentioned already; but it is likewise necessary to mention the other, which is more mystical and secret than the first. What is it, then? He did not wish it to be made known to the Jews, at the time of the birth, that Christ was born of a virgin. No, do not be troubled at the strangeness of the saying. For it is no statement of mine, but of our fathers, wonderful and illustrious men. For if He disguised many things from the first, calling Himself Son of Man, and has not everywhere clearly unfolded to us even His equality with the Father, why do you wonder that He also disguised this for a time, ordering things as He did for a certain great and marvellous purpose? And would have condemned her for adultery. For if, in regard to the other matters for which they had frequent precedents in the old dispensation, they were quite shameless in their obstinacy – because He cast out devils, they called Him possessed; and because He healed on the Sabbath day, they supposed Him to be an adversary of God, although often even before this the Sabbath had been broken – what would they not have said if this had been told them? Especially since they had all former time on their side, in that it had never produced any such thing. For if, after so many miracles, they still called Him the son of Joseph, how before the miracles would they have believed that He was born of a virgin? It is for this reason, then, that both Joseph has his genealogy traced and the Virgin is betrothed to him.",
+    "translation_digest": "4ddae25850af2e0f33f0b163d56385a5ea240887ec9620ee66b3163b07c76d54",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

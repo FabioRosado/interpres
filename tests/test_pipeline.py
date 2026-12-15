@@ -1488,6 +1488,28 @@ class PipelineVerticalTest(unittest.TestCase):
         self.assertEqual(corrected_output["final_status"], "human_review")
         self.assertFalse(corrected_output["automatic_acceptance_allowed"])
 
+    def test_witness_uncertainty_cannot_disappear_without_review(self):
+        decision = {
+            "status": "accepted",
+            "final_draft": "The heart remains pure.",
+            "summary": "Selected witness A.",
+            "coverage": {"all_clauses_accounted_for": True, "omissions_corrected": [],
+                         "base_witness": "a", "applied_edits": []},
+            "findings": [], "unresolved_issues": [], "human_review_requests": [],
+            "evidence_requests": [], "decision_basis": [],
+        }
+        output = EvidenceFirstPipeline._finalize_output(
+            self.chunk(), decision, [], [],
+            {"quorum": "both_valid", "mode": "normal",
+             "allowed_base_witnesses": ["a", "b"],
+             "automatic_acceptance_allowed": True, "invalid_witnesses": []},
+            "The heart remains pure.",
+            "The heart remains [UNCERTAIN: broken word] pure.",
+        )
+        self.assertEqual(output["final_status"], "human_review")
+        self.assertFalse(output["publication_eligible"])
+        self.assertEqual(len(output["decision"]["uncertainty_disposition"]["dropped_markers"]), 1)
+
     def test_cumulative_small_edits_block_automatic_normal_quorum(self):
         chunk = self.chunk()
         chunk["target_latin"] = "venit"

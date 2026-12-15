@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-c4c00ba8-1d11-44c3-9432-87fe49f00b29",
+  "revision_number": 1,
+  "created_at": "2026-10-01T13:27:15.602458Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-009.p002--homily-003-section-009.p002-c1595e97a9",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "Wherefore also God said, \"I have found David, the son of Jesse, a man after my own heart.\" Let us too acquire such a spirit, and whatever we may suffer we shall bear it easily; before the Kingdom, we shall reap here the gain accruing from lowliness of mind. Thus \"learn,\" He says, \"of me, for I am meek and lowly in heart, and you shall find rest for your souls.\" Therefore, in order that we may enjoy rest both here and hereafter, let us with great diligence implant in our souls the mother of all things that are good, I mean humility. For thus we shall be enabled both to pass over the sea of this life without waves, and to end our voyage in that calm harbor; by the grace and love towards man of our Lord Jesus Christ, to whom be glory and might for ever and ever. Amen.",
+    "final_draft_digest": "11c796741b7c06d10e686e26402a16c30239cce3316a0e365cff91059cecdbea",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "f9686d5efb953008ee81c61b24deacab1d2b2fb24e13f8cfe73dc50639283f2c",
+    "final_artifact_id": "4bd3e4eb374fbe1c2fe0f2798bd83d12999c8c699df4ff3669a69184afb789c5"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "Therefore God said, “I have found David, the son of Jesse, a man after my own heart.” Let us too acquire such a spirit, and whatever we may suffer, we shall bear it easily; and even before the Kingdom, we shall reap here the gain that comes from lowliness of mind. Thus He says, “Learn from me, for I am meek and lowly in heart, and you shall find rest for your souls.” Therefore, in order that we may enjoy rest both here and hereafter, let us with great diligence implant in our souls the mother of all things that are good - I mean humility. For thus we shall be enabled both to pass over the sea of this life without waves and to end our voyage in that calm harbour, by the grace and love for mankind of our Lord Jesus Christ, to whom be glory and might for ever and ever. Amen.",
+    "translation_digest": "44e45fdf8c247696d1e5f256910c834a287019734c9e939cb7a484cf85cf731b",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

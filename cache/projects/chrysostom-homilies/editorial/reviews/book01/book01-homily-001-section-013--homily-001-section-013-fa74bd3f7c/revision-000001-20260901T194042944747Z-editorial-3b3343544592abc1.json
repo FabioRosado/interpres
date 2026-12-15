@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-3b3343544592abc1",
+  "revision_number": 1,
+  "created_at": "2026-09-01T19:40:42.944747Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-013--homily-001-section-013-fa74bd3f7c",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "13. Since then the aforementioned republic is both the subject on which this book was written and it is now proposed for us to speak thereof, let us give careful heed to Matthew, discoursing plainly concerning this: for what he says is not his own, but all Christ's, who has made the laws of this city. Let us give heed, I say, that we may be capable of enrolment therein, and of shining forth among those that have already become citizens thereof, and are awaiting those incorruptible crowns. To many, however, this discourse seems to be easy, while the prophetic writings are difficult. But this again is the view of men who know not the depth of the thoughts laid up therein. Wherefore I entreat you to follow us with much diligence, so as to enter into the very ocean of the things written, with Christ for our guide at this our entering in. But in order that the word may be the more easy to learn, we pray and entreat you, as we have done also with respect to the other Scriptures, to take up beforehand that portion of the Scripture which we may be going to explain, that your reading may prepare the way for your understanding (as also was the case with the eunuch), and so may greatly facilitate our task.",
+    "final_draft_digest": "9091222ffdf95d23dfedc8c51948f0f747060b9d9ad1544e76080897c3b3098e",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "5754da0bfa264a2bfd30849ee557a715b26132212d31364ceddab0bacc4153d5",
+    "final_artifact_id": "3f8a20bc5a42080cec23e3b4403ce7477330666dbe229af49ed86218efc3de8a"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "13. Since then the aforementioned republic is both the subject on which this book was written, and it is now proposed for us to speak of it, let us give careful heed to Matthew, discoursing plainly concerning this: for what he says is not his own, but all Christ’s, who has made the laws of this city. Let us give heed, I say, that we may be capable of enrolment in it, and of shining forth among those who have already become its citizens, and are awaiting those incorruptible crowns. To many, however, this discourse seems to be easy, while the prophetic writings are difficult. But this again is the view of men who do not know the depth of the thoughts laid up in it. Therefore I entreat you to follow us with much diligence, so as to enter into the very ocean of the things written, with Christ for our guide as we enter in. But in order that the word may be easier to learn, we pray and entreat you, as we have done also with respect to the other Scriptures, to read beforehand that portion of Scripture which we are going to explain, so that your reading may prepare the way for your understanding (as was also the case with the eunuch), and so may greatly facilitate our task.",
+    "translation_digest": "6905f5043d6ff71b8fe0414d1ed4567328506e32f35849ed2d4e855a4c421bd3",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

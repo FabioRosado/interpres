@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-7a611c0c-cfe5-4aba-beb2-ef2458616480",
+  "revision_number": 1,
+  "created_at": "2026-09-28T10:05:57.816610Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-003.p002--homily-003-section-003.p002-00d54cf1a3",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "At least their patriarch and namesake is shown to have committed no small sin, for Tamar stands against him to accuse his whoredom. And David too had Solomon by the wife whom he corrupted. But if the law was not fulfilled by the great ones, it was much less so by the lesser ones. And if it was not fulfilled, all have sinned, and Christ's coming has become necessary. For this cause he also mentioned the twelve patriarchs, thereby again bringing down their pride regarding the noble birth of their fathers. Because many of these were also born of women who were slaves; but nevertheless the difference of the parents did not make a difference in the children. For all were equally both patriarchs and heads of tribes. For this is the precedence of the Church, this the prerogative of the nobility among us, taking its type from the beginning. So that whether you be bond or free, you have from thence nothing more nor less; but the question is all about one thing only, namely, the mind and the disposition of the soul.",
+    "final_draft_digest": "ba0f31af38658455d69a59e4392e76e2c88a28da7436eb631c6fa47b258db9fd",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "e646b824fabf8b9934f8aa8fc75d271c6e0d5d34f95a6234c65f388ee4f45761",
+    "final_artifact_id": "a21b095346525c775a393491fe16cba7e0fe27fc029e3a728d07c8e26515ab17"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "At least their patriarch and namesake is shown to have committed no small sin, for Tamar stands against him to accuse his whoredom. And David too had Solomon by the wife whom he corrupted. But if the law was not fulfilled by the great ones, it was much less so by the lesser ones. And if it was not fulfilled, all have sinned, and Christ's coming has become necessary. For this reason he also mentioned the twelve patriarchs, thereby again bringing down their pride regarding the noble birth of their fathers. Because many of these were also born of women who were slaves; but nevertheless the difference of the parents did not make a difference in the children. For all were equally both patriarchs and heads of tribes. For this is the precedence of the Church, this the prerogative of the nobility among us, taking its type from the beginning. So that whether you be bond or free, you have from thence nothing more nor less; but the question is all about one thing only, namely, the mind and the disposition of the soul.",
+    "translation_digest": "71788413d79cd223cd2186a7283ca1f6c3a911b9506361cf50ffd9adf08b9063",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

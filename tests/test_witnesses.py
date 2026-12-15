@@ -595,9 +595,11 @@ class WitnessBoundaryRegressionTest(unittest.TestCase):
         self.assertIn("</TARGET_LATIN>", prompt)
         self.assertNotIn("<SOURCE_UNIT", prompt)
         self.assertIn(current["target_latin"], prompt)
-        self.assertNotIn("speciem vel visionem", prompt)
-        self.assertNotIn("filii David", prompt)
-        self.assertNotIn("READ_ONLY_CONTEXT", prompt)
+        self.assertIn('<CONTEXT_BEFORE translate="false">speciem vel visionem', prompt)
+        self.assertIn('<CONTEXT_AFTER translate="false">Christi, filii David', prompt)
+        target = prompt.split('<TARGET_LATIN translate="all_and_only">', 1)[1].split('</TARGET_LATIN>', 1)[0]
+        self.assertNotIn("speciem vel visionem", target)
+        self.assertNotIn("filii David", target)
         self.assertIn("Do not return JSON", prompt)
         self.assertIn("Do not infer or continue text beyond", prompt)
 

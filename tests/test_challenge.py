@@ -194,7 +194,7 @@ class ChallengePipelineTest(unittest.TestCase):
         cases = load_challenges(challenge_path)
         by_id = {case["case_id"]: case for case in cases}
         targets = {
-            "secundum_certamen": "preposition",
+            "secundum_certamen": "omission",
             "utrisque_pariter_dimicantibus": "subject_object",
             "nullius_vitii_triumphus": "meaning_shift",
         }
@@ -205,12 +205,12 @@ class ChallengePipelineTest(unittest.TestCase):
             "nullius_vitii_triumphus": "nullius penitus uitii",
         }
         reviewed_candidates = {
-            "cassian_book06_secundum_ordinal_error": (
-                "Our second struggle, after the tradition of the fathers, is against the spirit of fornication, longer and more prolonged than the others.",
+            "cassian_book06_second_struggle_omitted": (
+                "Following the tradition of the fathers, our struggle against the spirit of fornication is longer and more prolonged than the others.",
                 False,
             ),
-            "cassian_book06_secundum_faithful_control": (
-                "Following the tradition of the fathers, our struggle against the spirit of fornication is longer and more prolonged than the others.",
+            "cassian_book06_second_struggle_faithful_control": (
+                "According to the tradition of the fathers, our second struggle is against the spirit of fornication, longer and more prolonged than the others.",
                 True,
             ),
             "cassian_book06_ablative_absolute_agent_error": (
@@ -235,8 +235,8 @@ class ChallengePipelineTest(unittest.TestCase):
             self.assertEqual(by_id[case_id]["candidate_english"], candidate)
             self.assertEqual(by_id[case_id]["clean"], is_control)
         self.assertEqual(
-            by_id["cassian_book06_secundum_ordinal_error"]["evaluation_target"]["relationship"],
-            "secundum introduces the fathers' tradition (prepositional sense); it does not make certamen an ordinal second struggle",
+            by_id["cassian_book06_second_struggle_omitted"]["evaluation_target"]["relationship"],
+            "secundum is the nominative neuter adjective agreeing with certamen: the struggle is second in the sequence of vices; traditione patrum is an ablative phrase",
         )
         self.assertEqual(
             by_id["cassian_book06_ablative_absolute_agent_error"]["evaluation_target"]["relationship"],
@@ -264,7 +264,7 @@ class ChallengePipelineTest(unittest.TestCase):
                 self.assertIn("source_text", case)
                 self.assertIn(source_markers[construction_id], case["source_text"])
 
-        corrupted_case = copy.deepcopy(by_id["cassian_book06_secundum_ordinal_error"])
+        corrupted_case = copy.deepcopy(by_id["cassian_book06_second_struggle_omitted"])
         corrupted_case["evaluation_target"]["error_type"] = "subject_object"
         with tempfile.TemporaryDirectory() as directory:
             corrupted_path = Path(directory) / "invalid-challenge.jsonl"
@@ -310,9 +310,9 @@ class ChallengePipelineTest(unittest.TestCase):
         cases = load_challenges(challenge_path)
         wrong_candidates = {
             (
-                "Our second struggle, after the tradition of the fathers, is against "
-                "the spirit of fornication, longer and more prolonged than the others."
-            ): "preposition",
+                "Following the tradition of the fathers, our struggle against "
+                "the spirit of fornication is longer and more prolonged than the others."
+            ): "omission",
             "Thus it cannot be overcome unless both are fought together.": "subject_object",
             "Without true humility, no vice could ever achieve victory.": "meaning_shift",
         }

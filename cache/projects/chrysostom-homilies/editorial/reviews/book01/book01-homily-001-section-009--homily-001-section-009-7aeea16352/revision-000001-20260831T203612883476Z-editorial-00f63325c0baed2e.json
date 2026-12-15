@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-00f63325c0baed2e",
+  "revision_number": 1,
+  "created_at": "2026-08-31T20:36:12.881952Z",
+  "book": 1,
+  "chunk_id": "book01-homily-001-section-009--homily-001-section-009-7aeea16352",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "9. And I do not yet say that those likewise who glory greatly in rhetoric and philosophy, having many of them written many books about the same matters, have not merely expressed themselves differently, but have even spoken in opposition to one another (for it is one thing to speak differently and another to speak at variance); none of these things do I say. Far be it from me to frame our defense from the frenzy of those men, neither am I willing out of falsehood to make recommendations for the truth. But this I would be glad to inquire: how were the differing accounts believed? how did they prevail? how was it that, while saying opposite things, they were admired, were believed, were celebrated everywhere in the world? And yet the witnesses of what they said were many, and many too were the adversaries and enemies thereof. For they did not write these things in one corner and bury them, but everywhere, by sea and by land, they unfolded them in the ears of all, and these things were read in the presence of enemies, even as they are now, and none of the things which they said offended any one. And very naturally, for it was a divine power that pervaded all, and made it to prosper with all men.",
+    "final_draft_digest": "2a959ced95cc43ac69dedff5906b413eda7573cff9212be190fbffeed7ca69db",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "d5d00fa7af451404ac908b552862e75d51d8429b86f27ed0f298d133427e5137",
+    "final_artifact_id": "e4f599319fb7fa8f0f4eebd20342042dfc35707518abd861889ab31b3f271362"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "9. And I do not yet say, that those likewise who glory greatly in rhetoric and philosophy, having many of them written many books about the same matters, have not merely expressed themselves differently, but have even spoken in opposition to one another (for it is one thing to speak differently and another to speak at variance); none of these things do I say. Far be it from me to frame our defence from the frenzy of those men, neither am I willing out of falsehood to make recommendations for the truth. But this I would be glad to inquire: how were the differing accounts believed? how did they prevail? how was it that, while saying opposite things, they were admired, were believed, were celebrated everywhere in the world? And yet the witnesses of what they said were many, and many too were their adversaries and enemies. For they did not write these things in one corner and bury them, but everywhere, by sea and by land, they unfolded them in the ears of all, and these things were read in the presence of enemies, even as they are now, and none of the things which they said offended any one. And very naturally, for it was a divine power that pervaded all, and made it to prosper among all men.",
+    "translation_digest": "82bc2542bc185420a7ef628a6523fe61030b887e6c779cf48c22187eec04dd06",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-9eede52a-e433-469f-908f-10ba7661c9fa",
+  "revision_number": 1,
+  "created_at": "2026-09-28T09:32:40.266870Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-003.p001--homily-003-section-003.p001-0d4394f4d5",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "3. “And Judas begat Phares and Zara of Thamar.” “What are you doing, O man, bringing us to mind of a history that contains an unlawful union?” But why is this said? Since, if we were recounting the race of a mere man, one might naturally have been silent about these things; but if of God Incarnate, so far from being silent, one ought to make a glory of them, showing forth His tender care and His power. Yea, it was for this cause He came, not to escape our disgraces, but to bear them away. Therefore as He is the more admired, in that He not only died, but was even crucified (though the thing be opprobrious, yet the more opprobrious the more does it show Him full of love to man), so likewise may we speak about His birth; it is not only because He took flesh upon Him and became man that we justly stand amazed at Him, but because He vouchsafed to have also such kinsfolk, being in no respect ashamed of our evils. And this He was proclaiming from the very beginnings of His birth, that He is ashamed of none of those things that belong to us; while He teaches us also hereby, never to hide our face at our forefathers’ wickedness, but to seek after one thing alone, even virtue. For such a man, though he have an alien for his ancestor, though he have a mother who is a prostitute, or what you will, can take no hurt thereby. For if the whoremonger himself, being changed, is nothing disgraced by his former life, much more will the wickedness of his ancestry have no power to bring to shame him that is sprung of an harlot or an adulteress, if he be virtuous. But He did these things not only to instruct us, but also to bring down the haughtiness of the Jews. For since they, negligent about virtue in their own souls, were parading the name of Abraham, thinking they had for a plea their forefathers’ virtue; He shows from the very beginning that it is not in these things men ought to glory, but in their own good deeds. Besides this, He is establishing another point also, to show that all are under sin, even their forefathers themselves.",
+    "final_draft_digest": "7309eaf44485ea25455fee61c86e66da1ec72b5c7673d2c7a4d210e85840d387",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "235f19aeb894805376abf184cbd72eea120f3503389948bd07e75d9e9477bab4",
+    "final_artifact_id": "d42100ddc3dff90cfc2f780aee9ca25b04aa5d357dd2782987726f6ba403b2fb"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "3. “And Judas begat Phares and Zara of Thamar.” “What are you doing, O man, bringing to our minds a history that contains an unlawful union?” But why is this said? Since, if we were recounting the race of a mere man, one might naturally have been silent about these things; but if of God Incarnate, so far from being silent, one ought to glory in them, showing forth His tender care and His power. Indeed, it was for this reason He came, not to escape our disgraces, but to bear them away. Therefore, as He is the more admired in that He not only died, but was even crucified (though the thing be shameful, yet the more shameful it is, the more it shows His love for mankind), so likewise may we speak about His birth. It is not only because He took flesh upon Him and became man that we justly stand amazed at Him, but because He deigned to have such relatives, being in no respect ashamed of our evils. This He was proclaiming from the very beginning of His birth: that He is ashamed of none of the things that belong to us. By this He also teaches us never to be ashamed of our forefathers’ wickedness, but to seek after one thing alone: virtue. For such a man, though he have a foreigner for his ancestor, though he have a mother who is a prostitute, or whatever else, can suffer no harm from it.  For if the fornicator himself, having changed, is in no way disgraced by his former life, much less will the wickedness of his ancestry have any power to bring shame upon one who is descended from a prostitute or an adulteress, if he be virtuous. But He did these things not only to instruct us, but also to bring down the haughtiness of the Jews. For since they, neglecting virtue in their own souls, were parading the name of Abraham, thinking that their forefathers’ virtue provided them with a defence, He shows from the very beginning that it is not in these things that men ought to glory, but in their own good deeds. Besides this, He is establishing another point also: to show that all are under sin, even their forefathers themselves.",
+    "translation_digest": "b9cbdaf33b8cd2d15014d9c1cd8328f748a3e11e946c555955eaef5d3c4b571e",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

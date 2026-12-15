@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-99aacbd7d26dc5ae",
+  "revision_number": 1,
+  "created_at": "2026-09-06T21:15:31.565765Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-003.p002--homily-002-section-003.p002-005d08b7c6",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "For neither does the king always appear bearing his proper dignity; but laying aside the purple and the diadem, he often disguises himself in the garb of a common soldier. But there it is, lest by being known he should draw the enemy upon himself; but here on the contrary, lest, if He were known, He should cause the enemy to fly from the conflict with Him, and lest He should confound all His own people: for His purpose was to save, not to dismay.",
+    "final_draft_digest": "2ca5269f8c056c652a798c1e259c8f07c154fbcf542ac99453187025584bcf6c",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "aaf8d4320d7f81080b759623e820b8769df3ea6aa4ac69687dc4eed8eb0c379d",
+    "final_artifact_id": "2be7bf78ea42a2a120fa568104bddca83b37bd47e80de9427295eaecb2a4ac68"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "For neither does the king always appear bearing his proper dignity, but laying aside the purple and the diadem, he often disguises himself in the garb of a common soldier. But there it is, lest by being known he should draw the enemy upon himself. But here on the contrary, lest, if He were known, He should cause the enemy to flee from the conflict with Him, and lest He should confound all His own people. For His purpose was to save, not to dismay.",
+    "translation_digest": "d1ef2ddacbf64dbe90203a634bb4e73c156e41fc471f885d3c48e5f8193dd72c",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

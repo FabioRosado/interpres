@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-07d8e0ff3417624d",
+  "revision_number": 1,
+  "created_at": "2026-09-08T09:10:35.772474Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-008--homily-002-section-008-dfbcbef8b0",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "8. Now that the Virgin was of the race of David is indeed evident from these things; but why he gave her no genealogy, but Joseph's, requires explanation. For what cause was it then? It was not the law among the Jews that the genealogy of women should be traced. In order then that he might keep the custom, and not seem to be making alterations from the beginning, and yet make the Virgin known to us, for this cause he has passed over her ancestors in silence, and traced the genealogy of Joseph. For if he had done this with respect to the Virgin, he would have seemed to be introducing novelties; and if he had passed over Joseph in silence, we should not have known the Virgin's forefathers. In order therefore that we might learn, about Mary, who she was, and of what origin, and that the laws might remain undisturbed, he has traced the genealogy of her espoused husband, and shown him to be of the house of David. For when this has been clearly proved, that other fact is demonstrated with it, namely, that the Virgin likewise is sprung from thence, by reason that this righteous man, even as I have already said, would not have endured to take a wife from another race. There is also another reason, which one might mention, of a more mystical nature, because of which the Virgin's forefathers were passed over in silence; but this it were not seasonable now to declare, because so much has been already said.",
+    "final_draft_digest": "0ef039877fbe7f94d579a341096a77a437811582c96fbc56db349b7ced4152c5",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "a867515c23031d82c20d4039813608f23f2796c31011b10a8522156073f29d76",
+    "final_artifact_id": "0f93a4f5de6e1dca65b0288302280c1dbfccd7920db350ec54cc48f053480e58"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "8. Now that the Virgin was of the race of David is indeed evident from these things. But why he gave her no genealogy, but Joseph's, requires explanation. For what reason was it, then? It was not the law, among the Jews, that the genealogy of women should be traced. In order then that he might keep the custom, and not seem to be making alterations from the beginning, and yet make the Virgin known to us, for this reason he has passed over her ancestors in silence, and traced the genealogy of Joseph. For if he had done this with respect to the Virgin, he would have seemed to be introducing novelties; and if he had passed over Joseph in silence, we should not have known the Virgin's forefathers. Therefore, in order that we might learn, about Mary, who she was, and of what origin, and that the laws might remain undisturbed, he has traced the genealogy of her espoused husband, and shown him to be of the house of David. For when this has been clearly proved, that other fact is demonstrated with it, namely, that the Virgin likewise is sprung from the same lineage, because this righteous man, even as I have already said, would not have endured to take a wife from another race. There is also another reason which one might mention, of a more mystical nature, because of which the Virgin's forefathers were passed over in silence; but this it would not be fitting now to declare, because so much has already been said.",
+    "translation_digest": "7142572a4c28ecc84b1198d95f201abc92907c76d91587c1b19b8018a6d8bd17",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

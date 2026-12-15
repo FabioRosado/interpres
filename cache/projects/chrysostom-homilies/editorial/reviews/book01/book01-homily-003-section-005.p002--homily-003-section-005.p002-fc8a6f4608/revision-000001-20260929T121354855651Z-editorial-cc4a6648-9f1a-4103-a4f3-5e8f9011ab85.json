@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-cc4a6648-9f1a-4103-a4f3-5e8f9011ab85",
+  "revision_number": 1,
+  "created_at": "2026-09-29T12:13:54.855651Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-005.p002--homily-003-section-005.p002-fc8a6f4608",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "corrected",
+    "final_draft": "For it cannot, nay, it cannot be that a man should be good or bad, obscure or glorious, either by the virtue or by the vice of his forefathers; but if one must say something even paradoxical, he shines forth the more who, not being of worthy ancestors, has yet become excellent.",
+    "final_draft_digest": "45984e1c0a0a3724892ca0d96cbda3610aa9a0ba87ec54dacd7941d83528cbe4",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "50181549e51fd616065a6e67cfe30bd4606060096f05d09d497fbc95fe087d9f",
+    "final_artifact_id": "f6770d6fc132d5c4d3bdc10320013c6de6c4bd6113e5f3872630f40723bbef89"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "For it cannot - no, it cannot be - that a man should be good or bad, obscure or glorious, because of the virtue or vice of his forefathers. But if one may say something even paradoxical, he shines forth all the more who, though not descended from worthy ancestors, has nevertheless become excellent.",
+    "translation_digest": "b0243e7aec92db3d3f0693af30e4445f12cb8503e637f334a7e07356df726c0b",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

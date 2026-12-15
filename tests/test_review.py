@@ -1146,8 +1146,9 @@ class ProjectAwareReviewRegressionTest(unittest.TestCase):
         self.assertEqual(self.project_config.pipeline_version, "5.0.0-evidence-first")
         self.assertEqual(self.project_config.schema_version, 1)
         self.assertEqual(self.project_config.prompt_version, "2026-08-25.4")
-        expected_cache = Path("C:/Users/FabioRosado/Desktop/translation/.cache/jerome").resolve()
-        expected_artifacts = Path("C:/Users/FabioRosado/Desktop/translation/artifacts").resolve()
+        repository_root = Path(__file__).resolve().parents[1]
+        expected_cache = (repository_root / ".cache" / "jerome").resolve()
+        expected_artifacts = (repository_root / "artifacts").resolve()
         self.assertEqual(self.project_config.path_value("cache").resolve(), expected_cache)
         self.assertEqual(self.project_config.path_value("artifacts").resolve(), expected_artifacts)
 
@@ -1186,6 +1187,10 @@ class ProjectAwareReviewRegressionTest(unittest.TestCase):
     def test_project_aware_path_exposes_existing_lineage(self):
         """The project-aware path must expose chunks with active lineage
         from the shared Jerome cache."""
+        if not self.project_config.path_value("cache").exists() or not (
+            self.project_config.path_value("artifacts") / "book01" / "chunks.jsonl"
+        ).is_file():
+            self.skipTest("Local Jerome cache and chunk artifacts are not installed")
         repo = ReviewRepository(self.project_config, book=1, profile="production")
         overview = repo.list_chunks()
         chunks_with_lineage = [

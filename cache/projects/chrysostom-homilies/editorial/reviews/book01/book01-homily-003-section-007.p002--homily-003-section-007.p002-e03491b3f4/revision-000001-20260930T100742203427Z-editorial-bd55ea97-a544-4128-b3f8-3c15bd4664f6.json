@@ -1,0 +1,30 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-bd55ea97-a544-4128-b3f8-3c15bd4664f6",
+  "revision_number": 1,
+  "created_at": "2026-09-30T10:07:42.202922Z",
+  "book": 1,
+  "chunk_id": "book01-homily-003-section-007.p002--homily-003-section-007.p002-e03491b3f4",
+  "base_revision_id": null,
+  "parent_revision_ids": [],
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "\"You are righteous, O Lord, in all that you have done to us, because you have brought all things upon us by a true judgment.\" For to confess one's own sins is to give thanks with confession to God: a kind of thing which implies one to be guilty of numberless offenses, yet not to have the due penalty exacted. This man most of all is the giver of thanks.",
+    "final_draft_digest": "eb79907d02f60270b5620c4840be4e0352dbc68dd4305f026edb9ffdd0ee8d97",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "9349e418bde980c99e2e9c3f3d29f57db682410f011f045f35411660f1446dca",
+    "final_artifact_id": "225782190e840e8c01381f8d65590d531d2320d0d2a3473b45263c83353ca343"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "\"You are righteous, O Lord, in all that you have done to us, because you have brought all things upon us by a true judgement.\" For to confess one’s own sins is to give thanks with confession to God: this implies that one is guilty of countless offences, yet has not suffered the punishment that is due. Such a person, above all, is the one who gives thanks.",
+    "translation_digest": "745e65cc1d9328a1c017d2f209e520aea21511acf18172d3ac8a405c73ad4621",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}

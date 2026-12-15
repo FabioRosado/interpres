@@ -1,0 +1,29 @@
+{
+  "schema_version": "jerome-editorial-revision-v1",
+  "revision_id": "editorial-4739007d8d60496f",
+  "revision_number": 1,
+  "created_at": "2026-09-07T20:05:10.188339Z",
+  "book": 1,
+  "chunk_id": "book01-homily-002-section-005--homily-002-section-005-327ed67db8",
+  "base_revision_id": null,
+  "machine": {
+    "immutable": true,
+    "final_status": "human_review",
+    "final_draft": "5. But why does he call it a \"book of the generation of Jesus Christ,\" while this book has not only the birth but the whole dispensation? Because this is the sum of the whole dispensation and serves as the origin and root of all our blessings. As then Moses calls it the book of heaven and earth, although he has not discoursed of heaven and earth only, but also of all things that are in the midst thereof; so also this man has named his book from that which is the sum of all the great things done. For that which teems with astonishment, and is beyond hope and all expectation, is that God should become man. But this having come to pass, all afterwards follows in reasonable consequence.",
+    "final_draft_digest": "df643f3abcd18e345c91d14193a16a32d5f54ca7d6358ef6ab722a1d2b00f06a",
+    "pipeline_version": "5.1.0-evidence-first-multitask",
+    "prompt_version": "2026-08-28.5",
+    "schema_version": 1,
+    "execution_profile": "production",
+    "source_fingerprint": "71b5621311cb8cd8dc3b0e3177cee6ac2c3b3413588647c6344450f09bb271be",
+    "final_artifact_id": "af7b304ac7b9c095f755de98b901b71690203fb4c1f7e513192901a99c3b8097"
+  },
+  "editorial": {
+    "state": "approved",
+    "translation": "5. But why does he call it a \"book of the generation of Jesus Christ,\" while this book has not only the birth but the whole dispensation? Because this is the sum of the whole dispensation and serves as the origin and root of all our blessings. As then Moses calls it the book of heaven and earth, although he has spoken not only of heaven and earth, but also of all things that are in the midst of them. So also this man has named his book from that which is the sum of all the great things done. For that which is full of wonder, and beyond hope and all expectation, is that God should become man. But this having come to pass, all that follows comes as a reasonable consequence.",
+    "translation_digest": "45f4623e1cc5b9cee739c1ea507917f5456036c49a44b2a91fde84b15eb33b07",
+    "content_format": "markdown",
+    "annotations": [],
+    "issue_resolutions": []
+  }
+}
